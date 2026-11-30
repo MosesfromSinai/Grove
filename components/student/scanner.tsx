@@ -4,7 +4,7 @@
 // and moving scan line, the REDEEMING bar with the deal title, the location pill, and the
 // store PIN sheet. The flashlight button shows only when the phone's camera supports torch.
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { getDeal, redeem } from "@/lib/supabase";
 import type { DealDetail, ErrorCode, Redemption } from "@/lib/supabase";
@@ -34,7 +34,6 @@ export function Scanner() {
   const [deal, setDeal] = useState<DealDetail | null>(null);
   const [pinOpen, setPinOpen] = useState(false);
   const [torch, setTorch] = useState<Torch>(null);
-  const torchApply = useRef<((on: boolean) => Promise<void>) | null>(null);
 
   useEffect(() => {
     if (!dealId) return;
@@ -101,7 +100,6 @@ export function Scanner() {
         try {
           const feature = scanner.getRunningTrackCameraCapabilities().torchFeature();
           if (!cancelled && feature.isSupported()) {
-            torchApply.current = (on) => feature.apply(on);
             setTorch({ on: false, set: (on) => feature.apply(on) });
           }
         } catch {
@@ -114,7 +112,6 @@ export function Scanner() {
 
     return () => {
       cancelled = true;
-      torchApply.current = null;
       setTorch(null);
       scanner?.stop().then(() => scanner?.clear()).catch(() => {});
     };
@@ -141,3 +138,47 @@ export function Scanner() {
     setPhase("locating");
     locate();
   }
+
+  const message =
+    phase === "locating" ? "Checking your location…"
+    : phase === "redeeming" ? "Checking your visit…"
+    : phase === "denied" ? errorMessages.LOCATION_REQUIRED
+    : phase === "camera-error" ? "We couldn't open your camera. Allow camera access in your browser settings and try again."
+    : phase === "failed" ? "Something went wrong checking your visit. Check your connection and try again."
+    : phase === "error" && error ? errorMessages[error]
+    : null;
+  const canRetry = phase === "denied" || phase === "camera-error" || phase === "failed" || phase === "error";
+
+  return (
+    <div className="fixed inset-0 z-40 overflow-hidden bg-ink text-white">
+      {/* Camera feed fills the screen; the library renders the video into this element. */}
+      <div id="qr-reader" className="absolute inset-0 [&_video]:!h-full [&_video]:!w-full [&_video]:object-cover" />
+
+      <div className="absolute top-[30dvh] left-1/2 size-[260px] -translate-x-1/2 overflow-hidden rounded-[28px] shadow-[0_0_0_100vmax_rgba(8,10,8,0.55)]" aria-hidden="true">
+        <span className="absolute top-0 left-0 size-11 rounded-tl-[28px] border-t-[5px] border-l-[5px] border-orange" />
+        <span className="absolute top-0 right-0 size-11 rounded-tr-[28px] border-t-[5px] border-r-[5px] border-orange" />
+        <span className="absolute bottom-0 left-0 size-11 rounded-bl-[28px] border-b-[5px] border-l-[5px] border-orange" />
+        <span className="absolute right-0 bottom-0 size-11 rounded-br-[28px] border-r-[5px] border-b-[5px] border-orange" />
+        {phase === "scanning" && <span className="grove-scan absolute inset-x-4 top-3 h-[3px] rounded-sm bg-orange-light shadow-[0_0_14px_3px_rgba(255,138,31,0.6)]" />}
+      </div>
+
+      <div className="absolute inset-x-4 top-[max(16px,env(safe-area-inset-top))] flex items-center justify-between gap-2.5">
+        <Link href={`/deals/${dealId}`} aria-label="Close scanner" className={glass}>
+          <svg width="20" height="20" viewBox="0 0 24 24" {...stroke} strokeWidth="2.4"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </Link>
+        <span className="flex min-w-0 flex-col items-center gap-0.5 rounded-[18px] bg-white/15 px-4 py-2 text-center">
+          <span className="text-[11px] font-bold tracking-[0.8px] text-border-strong">REDEEMING</span>
+          {deal && <span className="max-w-56 truncate text-[15px] font-extrabold">{deal.title}</span>}
+        </span>
+        {torch ? (
+          <button type="button" aria-label={torch.on ? "Turn off flashlight" : "Turn on flashlight"} aria-pressed={torch.on}
+            onClick={() => { const on = !torch.on; void torch.set(on).then(() => setTorch({ ...torch, on })).catch(() => {}); }}
+            className={`${glass} ${torch.on ? "!bg-orange-light text-ink" : ""}`}>
+            <svg width="20" height="20" viewBox="0 0 24 24" {...stroke} strokeWidth="2.2"><path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z" /><path d="M6 6h12M12 12v.01" /></svg>
+          </button>
+        ) : <span className="size-11 shrink-0" aria-hidden="true" />}
+      </div>
+
+    </div>
+  );
+}
