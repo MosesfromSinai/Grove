@@ -57,22 +57,22 @@ export default function SignInForm() {
           <p className="font-heading text-[26px] leading-[1.15] font-bold tracking-[-0.5px] text-orange-light">Where food finds its campus.</p>
         </div>
       </div>
-      <div className="rounded-t-card bg-bg-student px-6 pt-8 pb-10">
-        <h1 className="text-3xl">Deals from the spots around campus, made for students.</h1>
-        {errorMessage && <p role="alert" className="mt-4 text-sm text-destructive">{errorMessage}</p>}
+      <section aria-label="Sign in" className="flex flex-col gap-4 rounded-t-[32px] bg-bg-student px-6 pt-8 pb-10">
+        <h1 className="text-[26px] leading-[1.15] tracking-[-0.5px]">Deals from the spots around campus, made for students.</h1>
+        {errorMessage && <p role="alert" className="text-sm text-destructive">{errorMessage}</p>}
         <button
           onClick={handleSignIn}
-          className="mt-6 flex min-h-14 w-full items-center justify-center gap-2.5 rounded-button bg-ink px-3 text-[15px] font-extrabold text-white hover:bg-ink/90"
+          className="mt-2 flex h-[60px] w-full items-center justify-center gap-3 rounded-[18px] bg-ink px-3 text-[15px] font-extrabold whitespace-nowrap text-white hover:bg-ink/90"
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z" /><path d="M6 12v5c3 2 9 2 12 0v-5" /></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 9 12 4l10 5-10 5z" /><path d="M6 11v5c3 2.5 9 2.5 12 0v-5" /><path d="M22 9v6" /></svg>
           Sign in with your school Google account
         </button>
-        <p className="mt-4 flex items-center justify-center gap-2 text-ink-muted">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-green" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+        <p className="flex items-center justify-center gap-1.5 text-sm font-semibold text-ink-muted">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="text-green" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m3 7 9 6 9-6" /></svg>
           Use your @ucr.edu email.
         </p>
-        <p className="mt-4 text-center text-sm text-ink-fine">Restaurant owners: sign in with the Google account Grove invited.</p>
-      </div>
+        <p className="mt-2 text-center text-xs leading-normal text-ink-fine">Restaurant owners: sign in with the Google account Grove invited.</p>
+      </section>
     </>
   );
 }
