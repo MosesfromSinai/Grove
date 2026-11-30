@@ -4,7 +4,7 @@
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { getBusinessBySlug, getDealsNearby } from "@/lib/supabase";
+import { getBusinessBySlug, getDealsNearby, liveUntil } from "@/lib/supabase";
 import { distanceLabel, untilLabel } from "@/components/student/format";
 import type { LiveDeal } from "@/components/student/deal-card";
 import { SpotTile } from "@/components/brand/spot-tile";
@@ -90,3 +90,29 @@ function StickerView({ business, liveDeals }: Found) {
     return () => { cancelled = true; };
   }, [business, liveDeals.length]);
   const empty = liveDeals.length === 0;
+
+  return (
+    <div className="flex flex-col">
+      <div className="flex items-center justify-between gap-2">
+        <Link href="/map" aria-label="Close" className="flex size-11 items-center justify-center rounded-full border border-border bg-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </Link>
+        <span className="truncate text-[13px] font-bold text-ink-muted">Scanned at {business.name}</span>
+        <span className="size-11 shrink-0" aria-hidden="true" />
+      </div>
+
+      {empty && (
+        <div className="mt-8 flex flex-col items-center gap-[18px] px-2 text-center">
+          <div className="flex size-[150px] items-center justify-center rounded-full bg-green-tint">
+            <svg width="96" height="96" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 28h48a24 22 0 0 1-48 0z" fill="#FFFDF8" stroke="#1A2019" strokeWidth="2.2" strokeLinejoin="round" /><path d="M20 50h24" stroke="#1A2019" strokeWidth="2.2" strokeLinecap="round" /><path d="M24 22c0-4 3-6 3-10M33 22c0-4 3-6 3-10" fill="none" stroke="#7FB892" strokeWidth="2.4" strokeLinecap="round" /></svg>
+          </div>
+          <div className="flex flex-col gap-2">
+            <h1 className="text-[30px] leading-[1.1] tracking-[-0.8px]">No deals right now at this spot.</h1>
+            <p className="text-[15px] leading-normal text-ink-muted">Check back soon, or grab one of the deals nearby.</p>
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}
