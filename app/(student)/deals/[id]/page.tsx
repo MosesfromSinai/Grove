@@ -65,6 +65,8 @@ function DealView({ deal }: { deal: DealDetail }) {
   const until = deal.status === "live" ? liveUntil(deal, new Date(now)) : null;
   const hours = hoursTodayLabel(deal.business.hours, now);
   const canRedeem = deal.status === "live" && !deal.redeemed_today;
+  const left = until ? countdownLabel(until, now) : null; // "2:19 left", "8d left" or "Ending now"
+  const leftValue = left?.endsWith(" left") ? left.slice(0, -5) : null;
 
   return (
     <div className="-mx-4 -mt-4 pb-40 lg:mx-0 lg:mt-0 lg:pb-0">
@@ -83,12 +85,54 @@ function DealView({ deal }: { deal: DealDetail }) {
         {until && (
           <span className="absolute bottom-4 left-4 flex items-center gap-1.5 rounded-pill bg-ink py-[7px] pr-3 pl-2.5 text-[13px] font-bold whitespace-nowrap text-white" suppressHydrationWarning>
             <svg {...icon} width={14} height={14} strokeWidth={2.6} className="text-orange-light"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2" /><path d="M9 2h6" /></svg>
-            <span className="tabular-nums">{countdownLabel(until, now).replace(" left", "")}</span>
-            <span className="font-medium text-border-strong">left</span>
+            <span className="tabular-nums">{leftValue ?? left}</span>
+            {leftValue && <span className="font-medium text-border-strong">left</span>}
           </span>
         )}
       </div>
 
+      <div className="flex flex-col gap-4 px-5 pt-5 lg:px-0">
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm font-bold text-ink-muted">{deal.business.name}{deal.business.is_truck ? " · food truck" : ""}</span>
+            {deal.students_only && (
+              <span className="flex items-center gap-1 rounded-pill bg-peach px-[9px] py-[3px] text-xs font-extrabold whitespace-nowrap text-brown">
+                <svg {...icon} width={12} height={12} strokeWidth={2.6}><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /></svg>
+                UCR students only
+              </span>
+            )}
+          </div>
+          <h1 className="text-[34px] leading-[1.05] tracking-[-1px]">{deal.title}</h1>
+          {deal.description && <p className="text-[15px] leading-normal text-ink-muted">{deal.description}</p>}
+        </div>
+
+        <ul className="flex flex-col divide-y divide-border-soft rounded-[20px] bg-surface">
+          <InfoRow tone="green" title={deal.business.address} detail={deal.business.is_truck ? "Food truck · spot can change" : null}>
+            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" />
+          </InfoRow>
+          <InfoRow tone="green" title={hours ? `Open today ${hours}` : "Closed today"} detail={deal.business.open_now ? "Open now" : "Closed now"} strong={deal.business.open_now}>
+            <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+          </InfoRow>
+          <InfoRow tone="peach" title={dealRunsLabel(deal, now)} detail={left ? (leftValue ? `Ends in ${leftValue}` : left) : deal.status === "scheduled" ? "Not live yet" : "Not live right now"}>
+            <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" />
+          </InfoRow>
+        </ul>
+      </div>
+
     </div>
+  );
+}
+
+function InfoRow({ tone, title, detail, strong = false, children }: { tone: "green" | "peach"; title: string; detail: string | null; strong?: boolean; children: React.ReactNode }) {
+  return (
+    <li className="flex gap-3 px-4 py-3.5">
+      <span className={`flex size-9 shrink-0 items-center justify-center rounded-xl ${tone === "green" ? "bg-green-tint text-green-dark" : "bg-peach text-brown"}`}>
+        <svg {...icon}>{children}</svg>
+      </span>
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="text-[15px] font-bold [overflow-wrap:anywhere]">{title}</span>
+        {detail && <span className={`text-[13px] ${strong ? "font-bold text-green-dark" : "text-ink-muted"}`}>{detail}</span>}
+      </span>
+    </li>
   );
 }
