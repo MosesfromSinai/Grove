@@ -6,6 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { getDeal, liveUntil, type DealDetail } from "@/lib/supabase";
+import { BackButton } from "@/components/student/back-button";
 import { countdownLabel, dealRunsLabel, hoursTodayLabel } from "@/components/student/format";
 
 export default function DealPage() {
@@ -79,9 +80,7 @@ function DealView({ deal }: { deal: DealDetail }) {
         ) : (
           <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="relative text-brown" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>
         )}
-        <Link href="/feed" aria-label="Back to deals" className="absolute top-4 left-4 flex size-11 items-center justify-center rounded-full bg-surface shadow-card">
-          <svg {...icon} width={20} height={20} strokeWidth={2.4}><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>
-        </Link>
+        <BackButton className="absolute top-[max(16px,env(safe-area-inset-top))] left-4" />
         {until && (
           <span className="absolute bottom-4 left-4 flex items-center gap-1.5 rounded-pill bg-ink py-[7px] pr-3 pl-2.5 text-[13px] font-bold whitespace-nowrap text-white" suppressHydrationWarning>
             <svg {...icon} width={14} height={14} strokeWidth={2.6} className="text-orange-light"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2" /><path d="M9 2h6" /></svg>
