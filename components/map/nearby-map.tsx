@@ -119,14 +119,15 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
     const lngs = points.map((p) => p.lng);
     const lats = points.map((p) => p.lat);
     const desktop = window.matchMedia("(min-width: 1024px)").matches;
-    const camera = map.current.cameraForBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], {
-      padding: desktop ? { top: 120, bottom: 64, left: 64, right: 64 } : { top: 184, bottom: Math.round(window.innerHeight * 0.46) + 81, left: 48, right: 48 },
-      maxZoom: 16,
-    });
-    if (!camera) return;
+    const padding = desktop ? { top: 120, bottom: 64, left: 64, right: 64 } : { top: 184, bottom: Math.round(window.innerHeight * 0.46) + 81, left: 48, right: 48 };
+    const bounds: [[number, number], [number, number]] = [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]];
+    const camera = map.current.cameraForBounds(bounds, { padding, maxZoom: 16 });
+    // Ease to the middle of the spots with the same padding, so the open area stays centered
+    // even when the zoom is clamped (a wide spread would otherwise zoom out past 13.5).
     map.current.easeTo({
-      center: camera.center,
-      zoom: Math.min(16, Math.max(13.5, camera.zoom ?? 14)),
+      center: [(bounds[0][0] + bounds[1][0]) / 2, (bounds[0][1] + bounds[1][1]) / 2],
+      zoom: Math.min(16, Math.max(13.5, camera?.zoom ?? 14)),
+      padding,
       duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500,
     });
   }, [center, businesses, fitKey, ready, failed]);
