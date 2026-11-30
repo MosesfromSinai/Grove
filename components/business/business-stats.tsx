@@ -8,7 +8,7 @@ import { BusinessLoading, useBusiness } from "./business-context";
 import { hourLabel, hourRange, peakHour, quietestHour } from "./stats-format";
 
 const DAY_MS = 86_400_000;
-const card = "min-w-0 rounded-card border border-border bg-surface-dashboard p-6 shadow-card";
+const card = "min-w-0 rounded-card bg-surface-dashboard p-6 shadow-card";
 
 function PerDeal({ stats }: { stats: Stats }) {
   const top = stats.perDeal[0]?.count ?? 0;
@@ -106,7 +106,7 @@ function StatsView({ businessId }: { businessId: string }) {
     <>
       <header className="mb-7 flex flex-wrap items-center justify-between gap-4">
         <div>
-        <h1 className="text-3xl sm:text-4xl">Stats</h1>
+        <h1 className="text-[34px] tracking-[-0.8px]">Stats</h1>
         <p className="mt-2 text-ink-muted">
           {stats ? <><b className="text-ink">{stats.total} verified redemptions</b> in the last {days} days</> : "See how your deals bring students through the door."}
         </p>

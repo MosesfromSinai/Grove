@@ -26,8 +26,8 @@ export function DashboardNav() {
           href={href}
           aria-current={pathname === href ? "page" : undefined}
           className={cn(
-            "flex min-h-11 items-center gap-2.5 rounded-button px-3 py-3 text-sm font-bold text-ink-nav transition-colors hover:bg-green-tint/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green lg:px-4",
-            pathname === href && "bg-green-tint text-green-dark",
+            "flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold text-ink-nav transition-colors hover:bg-green-tint/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green lg:px-4",
+            pathname === href && "bg-green-tint font-extrabold text-green-dark",
           )}
         >
           <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={2} />
@@ -40,9 +40,9 @@ export function DashboardNav() {
 
 export function DashboardTip() {
   const posting = usePathname() === "/dashboard/deals/new";
-  return <div className="mt-5 rounded-button bg-green-dark p-4 text-surface lg:mt-auto">
-    <p className="text-sm font-extrabold">{posting ? "Tip" : "Your sticker never changes"}</p>
-    <p className="mt-2 text-sm leading-relaxed">{posting
+  return <div className="mt-5 hidden flex-col gap-1.5 rounded-[18px] bg-green-dark p-4 text-bg-student lg:mt-auto lg:flex">
+    <p className="font-heading text-base font-extrabold">{posting ? "Tip" : "Your sticker never changes"}</p>
+    <p className="text-[13px] leading-[1.45] text-green-tint">{posting
       ? "Keep titles short and specific: “$2 off any burrito” tells students what to expect."
       : "Print it once. Whatever deal is live is what students can redeem."}</p>
   </div>;

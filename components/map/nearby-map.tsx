@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import type { Map as MapboxMap, Marker } from "mapbox-gl";
 import { MapPin } from "lucide-react";
-import type { Coordinates, MapBusiness } from "@/lib/geo/nearby";
+import { UCR_CENTER, type Coordinates, type MapBusiness } from "@/lib/geo/nearby";
 import "mapbox-gl/dist/mapbox-gl.css";
 import "./nearby-map.css";
 import { DEAL_ICON, NO_DEAL_ICON, pinClass, pinElement, pinLabel } from "./pin-icons";
 
 type Props = {
   center: Coordinates;
+  fitKey?: number; // bump to refit the map (the locate button)
   businesses: MapBusiness[];
   selectedId: string | null;
   onSelect: (id: string) => void;
@@ -17,7 +18,23 @@ type Props = {
 
 const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
-export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
+// Only Grove pins should stand out: hide Mapbox's own place icons and labels (restaurants,
+// shops, hotels, parks) but keep schools, so the campus label stays. Streets and the
+// attribution are untouched.
+function hidePlaceIcons(map: MapboxMap) {
+  for (const layer of map.getStyle()?.layers ?? []) {
+    if (!layer.id.includes("poi")) continue;
+    try {
+      const existing = map.getFilter(layer.id);
+      const education = ["==", ["get", "class"], "education"];
+      map.setFilter(layer.id, (existing ? ["all", existing, education] : education) as Parameters<MapboxMap["setFilter"]>[1]);
+    } catch {
+      map.setLayoutProperty(layer.id, "visibility", "none");
+    }
+  }
+}
+
+export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<MapboxMap | null>(null);
   const markerButtons = useRef(new Map<string, HTMLButtonElement>());
@@ -56,10 +73,14 @@ export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
           style: "mapbox://styles/mapbox/streets-v12",
           center: [initialCenter.current.lng, initialCenter.current.lat],
           zoom: 14,
+          minZoom: 12,
+          // Panning stays within about 5 km of campus.
+          maxBounds: [[UCR_CENTER.lng - 0.055, UCR_CENTER.lat - 0.045], [UCR_CENTER.lng + 0.055, UCR_CENTER.lat + 0.045]],
         });
         map.current = instance;
         instance.on("load", () => {
-          if (cancelled) return;
+          if (cancelled || !instance) return;
+          hidePlaceIcons(instance);
           window.clearTimeout(timeout);
           setFailed(false);
           setReady(true);
@@ -84,20 +105,34 @@ export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
     };
   }, []);
 
+  // Frame campus and the Grove spots (zoom 13.5–16), clear of the floating controls and, on a
+  // phone, the bottom sheet (46dvh + the 57px tab bar). Refits when the origin changes, when
+  // the first spots arrive, and when the locate button asks (fitKey); not on filter changes.
+  const fitted = useRef<string | null>(null);
   useEffect(() => {
     if (!ready || !map.current || failed) return;
+    const key = `${center.lat},${center.lng},${fitKey},${businesses.length > 0}`;
+    if (fitted.current === key) return;
+    fitted.current = key;
     map.current.resize();
-    // Keep the center in the open part of the map: below the floating controls and, on a
-    // phone, above the bottom sheet (46dvh + the 57px tab bar). Desktop has a side panel.
+    const points = [center, ...businesses];
+    const lngs = points.map((p) => p.lng);
+    const lats = points.map((p) => p.lat);
     const desktop = window.matchMedia("(min-width: 1024px)").matches;
+    const padding = desktop ? { top: 120, bottom: 64, left: 64, right: 64 } : { top: 184, bottom: Math.round(window.innerHeight * 0.46) + 81, left: 48, right: 48 };
+    const bounds: [[number, number], [number, number]] = [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]];
+    const camera = map.current.cameraForBounds(bounds, { padding, maxZoom: 16 });
+    // Ease to the middle of the spots with the same padding, so the open area stays centered
+    // even when the zoom is clamped (a wide spread would otherwise zoom out past 13.5).
+    const zoom = camera?.zoom ?? 14;
     map.current.easeTo({
-      padding: { top: 160, bottom: desktop ? 0 : Math.round(window.innerHeight * 0.46) + 57, left: 0, right: 0 },
-      center: [center.lng, center.lat],
-      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? 0
-        : 500,
+      // Too spread out to fit at zoom 13.5: keep campus (the origin) in the middle instead.
+      center: zoom < 13.5 ? [center.lng, center.lat] : [(bounds[0][0] + bounds[1][0]) / 2, (bounds[0][1] + bounds[1][1]) / 2],
+      zoom: Math.min(16, Math.max(13.5, zoom)),
+      padding,
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500,
     });
-  }, [center, ready, failed]);
+  }, [center, businesses, fitKey, ready, failed]);
 
   useEffect(() => {
     if (!ready || !map.current || failed) return;

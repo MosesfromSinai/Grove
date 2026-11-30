@@ -2,7 +2,7 @@
 
 > Session rules: `CLAUDE.md` → Session protocol. Your next Claude session starts from this file, so keep it current.
 
-_Last updated: 2026-11-29_
+_Last updated: 2026-11-30_
 
 ---
 
@@ -120,6 +120,11 @@ _Record things only you need to remember (gotchas, commands, links). Decisions t
 
 ## Session log
 _Newest at the top. One entry per session._
+
+### 2026-11-30 (remaining screens match the canvas, ownership override)
+- **Did:** Added the 15 canvas mockup sources to `docs/design/mockups/` and pointed CLAUDE.md at them. Matched sign-in, deal page, scanner (corner frame, scan line, torch when supported, PIN sheet with four boxes), Redeemed, Used today, the sticker page with no live deal, and the five dashboard screens. Replaced the PWA icons with the single leaf. Desktop map is two cards in a 1280px container with a cream segmented top bar; the map fits campus and the spots, stays within about 5 km, and hides Mapbox's place icons. Fixed a scanner crash when the camera never starts.
+- **Next:** Check signed-in screens and redeem on a real phone; demo script (#25) and pitch deck (#26).
+- **Blockers:** None. Push-related parts of the mockups (follow bell, alerts) stay out while push is a stretch goal.
 
 ### 2026-11-29 (student app matches the canvas, ownership override)
 - **Did:** Signed-in students land on the map. Rebuilt the map as a full-screen home with floating logo, Near campus, filter chips, legend and locate button, and a bottom sheet (right panel on desktop) with the selected spot or a single-column Around campus list. Deal cards and the feed match screen 4; an empty feed shows Around campus. Shared `Logo` and monogram `SpotTile`; distances in miles; `[test]` businesses hidden from the student map and deals. Desktop top bar and 720px column; redeeming is phone-only. Install card moved to Profile.

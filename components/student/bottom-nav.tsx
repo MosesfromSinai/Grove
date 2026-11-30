@@ -58,7 +58,7 @@ const tabs = [
 ];
 
 // Phone: a bottom tab bar (57px tall; the map sheet sits just above it).
-// Desktop (1024px+): a top bar with the logo and the same links.
+// Desktop (1024px+): a 72px cream top bar with the logo and the links as one segmented pill.
 export function BottomNav() {
   const pathname = usePathname();
   const isActive = (href: string) => pathname.startsWith(href);
@@ -77,21 +77,23 @@ export function BottomNav() {
           ))}
         </ul>
       </nav>
-      <header className="fixed inset-x-0 top-0 z-30 hidden h-16 items-center justify-between border-b border-border bg-surface px-6 lg:flex">
-        <Link href="/map" aria-label="Grove home" className="rounded-button focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green"><Logo /></Link>
-        <nav aria-label="Main">
-          <ul className="flex gap-1">
-            {tabs.map((tab) => (
-              <li key={tab.href}>
-                <Link href={tab.href} aria-current={isActive(tab.href) ? "page" : undefined}
-                  className={`flex min-h-11 items-center gap-2 rounded-pill px-4 text-sm font-bold ${isActive(tab.href) ? "bg-green-tint text-green-dark" : "text-ink-nav hover:text-ink"}`}>
-                  {tab.icon}
-                  {tab.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <header className="fixed inset-x-0 top-0 z-30 hidden h-[72px] border-b border-border-soft bg-bg-student lg:block">
+        <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between px-6">
+          <Link href="/map" aria-label="Grove home" className="rounded-button focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green"><Logo /></Link>
+          <nav aria-label="Main">
+            <ul className="flex gap-1 rounded-pill border border-border bg-surface p-1 shadow-card">
+              {tabs.map((tab) => (
+                <li key={tab.href}>
+                  <Link href={tab.href} aria-current={isActive(tab.href) ? "page" : undefined}
+                    className={`flex min-h-11 items-center gap-2 rounded-pill px-4 text-sm font-bold [&_svg]:size-5 ${isActive(tab.href) ? "bg-green-tint text-green-dark" : "text-ink-muted hover:text-ink"}`}>
+                    {tab.icon}
+                    {tab.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </header>
     </>
   );

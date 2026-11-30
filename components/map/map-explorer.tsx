@@ -32,6 +32,7 @@ export function MapExplorer() {
   const [filters, setFilters] = useState({ openNow: false, hasDeals: false, walking: false });
   const [result, setResult] = useState<{ businesses: MapBusiness[]; loading: boolean; error: boolean }>({ businesses: [], loading: true, error: false });
   const [retry, setRetry] = useState(0);
+  const [fitKey, setFitKey] = useState(0);
   // A spot row on the empty Deals feed links here with ?spot=<business id>.
   const params = useSearchParams();
   const [selectedId, setSelectedId] = useState<string | null>(() => params?.get("spot") ?? null);
@@ -61,12 +62,14 @@ export function MapExplorer() {
   const note = locationNotes[location.status];
 
   return (
-    <div className="fixed inset-0 z-0 overflow-hidden bg-student lg:top-16">
-      <div className="absolute inset-0 lg:right-[400px]">
-        <NearbyMap center={location.coordinates} businesses={result.businesses} selectedId={selected?.id ?? null} onSelect={setSelectedId} />
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-2.5 px-4 pt-[max(12px,env(safe-area-inset-top))]">
-          <div className="flex items-center justify-between gap-2">
-            <span className={`${pill} pointer-events-auto py-1.5 pr-4 pl-1.5 lg:invisible`}><Logo /></span>
+    <div className="fixed inset-0 z-0 overflow-hidden bg-student lg:top-[72px] lg:overflow-auto">
+      {/* Desktop: a 1280px container with the map card on the left and a 380px list card. */}
+      <div className="h-full lg:mx-auto lg:flex lg:min-h-[608px] lg:max-w-[1280px] lg:gap-6 lg:p-6">
+      <div className="absolute inset-0 lg:relative lg:min-w-0 lg:flex-1 lg:overflow-hidden lg:rounded-card lg:border lg:border-border lg:shadow-card">
+        <NearbyMap center={location.coordinates} fitKey={fitKey} businesses={result.businesses} selectedId={selected?.id ?? null} onSelect={setSelectedId} />
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-2.5 px-4 pt-[max(12px,env(safe-area-inset-top))] lg:inset-4 lg:p-0">
+          <div className="flex items-center justify-between gap-2 lg:absolute lg:top-0 lg:right-0">
+            <span className={`${pill} pointer-events-auto py-1.5 pr-4 pl-1.5 lg:hidden`}><Logo /></span>
             {located ? (
               <button type="button" onClick={location.useCampus} aria-label="Near you. Back to campus"
                 className={`${pill} pointer-events-auto flex min-h-11 items-center gap-1.5 px-4 text-sm font-bold whitespace-nowrap text-ink`}>
@@ -78,7 +81,7 @@ export function MapExplorer() {
               </span>
             )}
           </div>
-          <div role="group" aria-label="Filter places" className="pointer-events-auto -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+          <div role="group" aria-label="Filter places" className="pointer-events-auto -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:mr-44 lg:self-start lg:px-0">
             {chips.map(({ key, label }) => (
               <button key={key} type="button" aria-pressed={filters[key]}
                 onClick={() => setFilters((previous) => ({ ...previous, [key]: !previous[key] }))}
@@ -95,8 +98,8 @@ export function MapExplorer() {
               </span>
               <p role="status" className={note ? `${pill} max-w-64 px-3 py-1.5 text-xs text-ink-muted` : "sr-only"}>{note ?? ""}</p>
             </div>
-            <button type="button" onClick={location.locate} disabled={location.status === "locating"} aria-label="Center on my location"
-              className="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-green-dark shadow-card disabled:opacity-60">
+            <button type="button" onClick={() => { location.locate(); setFitKey((value) => value + 1); }} disabled={location.status === "locating"} aria-label="Center on my location"
+              className="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-green-dark shadow-card disabled:opacity-60 lg:absolute lg:right-0 lg:bottom-8">
               <LocateFixed size={20} aria-hidden="true" />
             </button>
           </div>
@@ -104,7 +107,7 @@ export function MapExplorer() {
       </div>
 
       <aside aria-label="Nearby places" aria-busy={result.loading}
-        className="absolute inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-20 max-h-[46dvh] overflow-y-auto rounded-t-card bg-surface px-5 pt-2 pb-4 shadow-card lg:inset-y-0 lg:right-0 lg:left-auto lg:max-h-none lg:w-[400px] lg:rounded-none lg:border-l lg:border-border lg:pt-5">
+        className="absolute inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-20 max-h-[46dvh] overflow-y-auto rounded-t-card bg-surface px-5 pt-2 pb-4 shadow-card lg:static lg:h-full lg:max-h-none lg:w-[380px] lg:shrink-0 lg:rounded-card lg:pt-5">
         <div className="mx-auto mb-3 h-1 w-10 rounded-pill bg-border-strong lg:hidden" aria-hidden="true" />
         {selected ? (
           <PinDetails business={selected} onClose={() => setSelectedId(null)} />
@@ -130,6 +133,7 @@ export function MapExplorer() {
           </section>
         )}
       </aside>
+      </div>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 The project's live memory. Read this first every session. Overwrite it (don't append) whenever the current state changes, so it always describes **now**. History goes in `LOG.md`, not here.
 
-_Last updated: 2026-11-29 by Moses_
+_Last updated: 2026-11-30 by Moses_
 
 ---
 
@@ -58,6 +58,7 @@ Student app (feed, map, deal page, scanner, PIN backup, sticker page, club night
 - Adolfo's `adolfo/deal-share-recovery` merged (2026-11-24, `moses/adolfo-share-fix`): `components/business/deal-share.tsx` and its test take his QR recovery fix (#81); `components/business/render-sticker.ts` line 1 reads "Scan in Grove"; `docs/team/adolfo.md` keeps main's content plus his #80/#81 acceptance table and a condensed Nov 22 entry; his LOG section's 27 step-by-step Nov 19–22 lines are condensed to three. Branch deleted after merge.
 - Adolfo's `components/business/business-stats.tsx` (2026-11-24, `moses/stats-touch-target`): range buttons `min-h-10` → `min-h-11` (44px touch target).
 - Student app matched to the canvas (2026-11-29, `moses/match-mockups`, Moses overrode file ownership): signed-in students land on `/map` (`app/page.tsx`, Celso's `app/(auth)/auth/callback/route.ts`); Hikaru's `components/map/*` and `lib/geo/nearby.ts` (full-screen map, floating controls, bottom sheet / desktop panel, miles, `[test]` businesses hidden); Edward's `app/(student)/layout.tsx`, `deals/[id]`, `scan`, `pin`, `components/student/feed.tsx`, `deal-card.tsx`, `format.ts`, `bottom-nav.tsx`, `profile.tsx`, `phone-only.tsx` (desktop top bar and 720px column, phone-only redeem, Around campus empty state); Hikaru's `components/pwa/install-guide.tsx` (Profile-only card); Celso's `app/(auth)/sign-in/sign-in-form.tsx` and Adolfo's `components/business/dashboard-shell.tsx` (shared `components/brand/logo.tsx`).
+- Remaining screens matched to the canvas (2026-11-30, `moses/mockups-rest`, Moses overrode ownership): mockup sources added in `docs/design/mockups/`. Celso's `app/(auth)/sign-in/sign-in-form.tsx`; Edward's `app/(student)/deals/[id]/page.tsx`, `app/b/[slug]/page.tsx`, `app/globals.css` (canvas animations), `components/student/scanner.tsx`, `redeemed-view.tsx`, `pin-form.tsx`, `format.ts`, `bottom-nav.tsx`, `app/(student)/layout.tsx` and new `pin-entry.tsx` and `used-today.tsx`; Hikaru's `components/map/map-explorer.tsx`, `nearby-map.tsx`, `truck-location.tsx`, `public/icons/*` (new leaf, from `scripts/make-icons.mjs`); Adolfo's `components/business/business-overview.tsx`, `my-deals.tsx`, `business-stats.tsx`, `post-deal-form.tsx`, `counter-sticker.tsx`, `redemption-settings.tsx`, `club-night-posting.tsx`, `business-onboarding.tsx`, `dashboard-nav.tsx` and the `app/(business)/dashboard` page headers.
 
 ## Pilot owner setup (Moses, by hand)
 

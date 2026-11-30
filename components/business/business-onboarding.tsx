@@ -165,7 +165,7 @@ function BusinessSetupForm({ initialProfile }: { initialProfile: BusinessProfile
     try { await generateFirstPin(saved); } finally { inFlight.current = false; setWorking(false); }
   }
 
-  if (saved) return <section ref={confirmation} tabIndex={-1} aria-labelledby="business-saved" className="max-w-2xl rounded-card border border-border bg-surface-dashboard p-6 shadow-card outline-none sm:p-8">
+  if (saved) return <section ref={confirmation} tabIndex={-1} aria-labelledby="business-saved" className="max-w-2xl rounded-card bg-surface-dashboard p-6 shadow-card outline-none sm:p-8">
     <Check aria-hidden="true" className="mb-4 size-9 text-green" />
     <h2 id="business-saved" className="text-2xl">{isMockData ? "Business saved to the demo" : "Business details saved"}</h2>
     <p className="mt-3 break-words text-lg font-bold">{saved.business.name}</p>
@@ -188,7 +188,7 @@ function BusinessSetupForm({ initialProfile }: { initialProfile: BusinessProfile
   </section>;
 
   const hasErrors = Boolean(saveError) || Object.values(errors).some(Boolean);
-  return <form onSubmit={submit} noValidate aria-label="Business setup" aria-busy={working} className="max-w-4xl rounded-card border border-border bg-surface-dashboard p-5 shadow-card sm:p-7">
+  return <form onSubmit={submit} noValidate aria-label="Business setup" aria-busy={working} className="max-w-4xl rounded-card bg-surface-dashboard p-5 shadow-card sm:p-7">
     <p className="mb-6 text-sm text-ink-muted">{isMockData ? "Set up your sample business." : "Update your provisioned business's details."} Required fields are marked *.</p>
     {initialProfile.pin_ready === null && <p className="mb-6 text-sm text-ink-muted">Saving these details preserves your existing PIN. PIN setup status cannot be read here.</p>}
     {hasErrors && <div ref={summary} role="alert" tabIndex={-1} className="mb-6 rounded-button border border-destructive p-4 text-sm text-destructive outline-none focus:ring-2 focus:ring-destructive"><p className="font-bold">{saveError || "Please check the highlighted fields."}</p>{Object.values(errors).filter(Boolean).map(message => <p key={message} className="mt-1">{message}</p>)}</div>}

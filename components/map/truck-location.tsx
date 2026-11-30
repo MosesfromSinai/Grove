@@ -87,7 +87,7 @@ export function TruckLocation({ businessId, onMoved }: Props) {
   return (
     <section
       aria-labelledby="truck-location-title"
-      className="mb-6 rounded-card border bg-surface-dashboard p-5 shadow-card"
+      className="mb-6 rounded-card bg-surface-dashboard p-[22px] shadow-card"
     >
       <h2 id="truck-location-title" className="text-xl">
         Where’s your truck today?

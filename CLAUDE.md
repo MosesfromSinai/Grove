@@ -164,6 +164,8 @@ Link-only deals (including club night deals) redeem exactly the same way; having
 
 **Source of truth for every screen's look:** [Grove MVP design canvas](https://claude.ai/artifact/9gApUhQQWpkU2FWTU27K1d) (15 screens). Match it; don't invent new colors, fonts, or styles. If a screen you build isn't on the canvas, build it in the same style.
 
+Mockup sources are in docs/design/mockups/ (one .dc.html per canvas screen). Compare against these when building or fixing a screen.
+
 Use the Tailwind class name with any color utility (`bg-green`, `text-ink-muted`, `border-border-strong`); they're defined in `app/globals.css`. See `/theme` for a live preview.
 
 | Token | Value | Tailwind class | Used for |

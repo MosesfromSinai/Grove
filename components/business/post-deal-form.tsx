@@ -12,7 +12,7 @@ import { BUSINESS_DAYS } from "@/lib/supabase/business-input";
 import { CAMPUS_TZ } from "@/lib/supabase/deal-status";
 import { BusinessLoading, useBusiness } from "@/components/business/business-context";
 
-const control = "mt-2 block min-h-12 w-full min-w-0 rounded-button border border-border-strong bg-surface px-3 py-2.5 text-base outline-none focus-visible:border-green focus-visible:ring-2 focus-visible:ring-green/30 aria-invalid:border-destructive";
+const control = "mt-2 block min-h-12 w-full min-w-0 rounded-[14px] border-[1.5px] border-border-strong bg-surface px-4 py-2.5 text-[15px] outline-none focus-visible:border-green focus-visible:ring-2 focus-visible:ring-green/30 aria-invalid:border-destructive";
 const emptyValues = { title: "", description: "", discountType: "amount_off" as DiscountType, discountValue: "", startDate: "", startTime: "", endDate: "", endTime: "", studentsOnly: true, repeating: false, activeDays: [] as Weekday[], dailyStart: "", dailyEnd: "", untilOff: true, visibility: "public" as DealVisibility };
 const fieldNames = { title: "title", description: "description", discountType: "discount_type", discountValue: "discount_value", startDate: "starts_at", startTime: "starts_at", endDate: "ends_at", endTime: "ends_at", studentsOnly: "students_only", repeating: "active_days", activeDays: "active_days", dailyStart: "daily_start", dailyEnd: "daily_end", untilOff: "ends_at", visibility: "visibility" } as const;
 const discounts: { value: DiscountType; label: string }[] = [
@@ -176,7 +176,7 @@ export function PostDealForm() {
 
   if (saved) {
     return (
-      <section ref={success} tabIndex={-1} aria-labelledby="saved-heading" className="max-w-2xl rounded-card border border-border bg-surface-dashboard p-6 shadow-card outline-none sm:p-8">
+      <section ref={success} tabIndex={-1} aria-labelledby="saved-heading" className="max-w-2xl rounded-card bg-surface-dashboard p-6 shadow-card outline-none sm:p-8">
         <span className="mb-4 inline-flex rounded-button bg-green-tint p-3 text-green"><Check aria-hidden="true" className="size-7" /></span>
         <h2 id="saved-heading" className="text-2xl">{isMockData ? "Deal saved to the demo" : "Deal saved"}</h2>
         <p className="mt-3 break-words text-lg font-bold">{saved.title}</p>
@@ -193,8 +193,8 @@ export function PostDealForm() {
 
   const hasErrors = Object.values(errors).some(Boolean) || Boolean(saveError);
   return (
-    <div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
-      <form onSubmit={submit} noValidate aria-label="Post a deal" aria-busy={saving} className="min-w-0 rounded-card bg-surface-dashboard p-5 shadow-card sm:p-7">
+    <div className="flex min-w-0 flex-wrap items-start gap-6">
+      <form onSubmit={submit} noValidate aria-label="Post a deal" aria-busy={saving} className="min-w-0 flex-[999_1_460px] rounded-card bg-surface-dashboard p-5 shadow-card sm:p-7">
         <p className="mb-6 break-words text-sm text-ink-muted">Create a {values.visibility === "public" ? "public" : "link-only"} deal for {profile.business.name}. Required fields are marked *.</p>
         {hasErrors && <div ref={summary} tabIndex={-1} role="alert" className="mb-6 rounded-button border border-destructive bg-destructive/5 p-4 text-sm text-destructive outline-none focus:ring-2 focus:ring-destructive">
           <p className="font-bold">{saveError || "Please check the highlighted fields."}</p>
@@ -305,9 +305,9 @@ export function PostDealForm() {
         </fieldset>
       </form>
 
-      <aside aria-label="Deal preview" className="min-w-0 self-start xl:sticky xl:top-6">
+      <aside aria-label="Deal preview" className="min-w-0 flex-[1_1_300px] self-start xl:sticky xl:top-6">
         <h2 className="mb-3 font-sans text-xs font-extrabold tracking-wider text-ink-muted">WHAT STUDENTS SEE</h2>
-        <article className="overflow-hidden rounded-card border border-border bg-surface shadow-card">
+        <article className="overflow-hidden rounded-card bg-surface shadow-[0_8px_24px_rgba(26,32,25,0.10)]">
           <div className="relative flex aspect-[16/9] items-center justify-center bg-peach-deep">
             {photo ? <Image src={photo} alt="Deal photo preview" fill unoptimized sizes="(min-width: 1280px) 300px, 100vw" className="object-cover" /> : <ImagePlus aria-hidden="true" className="size-12 text-brown" strokeWidth={1.5} />}
             <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-pill bg-surface px-3 py-2 text-xs font-bold"><Clock3 aria-hidden="true" className="size-4 text-green" />{values.repeating ? "Repeating deal" : previewWindow}</span>

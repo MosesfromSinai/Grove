@@ -37,7 +37,7 @@ export function BusinessOverviewPage() {
   const truckOwner = profile?.business.is_truck && profile.membership_role === "owner";
   return <>
     <header className="mb-7 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-      <div className="min-w-0"><h1 className="text-3xl sm:text-4xl">{greeting(clock)}</h1>
+      <div className="min-w-0"><h1 className="text-[34px] tracking-[-0.8px]">{greeting(clock)}</h1>
         <p className="mt-2 text-ink-muted [overflow-wrap:anywhere]">{weekday(clock)}<BusinessName /> is {profile?.business.open_now === false ? "closed right now" : "open and visible to students"}</p></div>
       <Link href="/dashboard/deals/new" className={buttonVariants({ size: "lg", className: "rounded-button" })}><Plus aria-hidden="true" className="size-5" />Post a deal</Link>
     </header>
@@ -105,7 +105,7 @@ function Overview({ businessId }: { businessId: string }) {
   const summaries = [
     { label: "Today's redemptions", icon: Users, value: snapshot?.overview.today, detail: "Since midnight" },
     { label: "This week's redemptions", icon: CalendarDays, value: snapshot?.overview.week, detail: "Since Monday" },
-    { label: "Active deals", icon: Tags, value: snapshot ? live.length : undefined, detail: "Live right now" },
+    { label: "Active deals", icon: Tags, value: snapshot ? live.length : undefined, detail: `${snapshot?.deals.filter(deal => dealStatus(deal, at) === "scheduled").length ?? 0} scheduled · manage` },
   ];
   return <>
     <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -114,32 +114,31 @@ function Overview({ businessId }: { businessId: string }) {
     </div>
     {error && <div role="alert" className="mb-5 rounded-button border border-border-strong bg-surface-dashboard p-4"><p className="text-sm text-destructive">{error} {snapshot && "Showing the last successfully loaded values."}</p><Button variant="outline" className="mt-3" onClick={() => refresh.current()} disabled={refreshing}>Retry overview</Button></div>}
     {!snapshot && !error && <p role="status" className="mb-4 text-sm text-ink-muted">Loading your overview…</p>}
-    <section aria-label="Business summary" aria-busy={refreshing} className="grid gap-4 sm:grid-cols-3">
-      {summaries.map(({ label, icon: Icon, value, detail }) => <article key={label} className="rounded-card border border-border bg-surface-dashboard p-5 shadow-card">
-        <div className="flex items-center justify-between gap-3"><h2 className="font-sans text-sm font-bold tracking-normal text-ink-muted">{label}</h2><Icon aria-hidden="true" className="size-5 shrink-0 text-green" /></div>
-        <p className="mt-4 font-heading text-5xl font-extrabold">{value === undefined ? <><span aria-hidden="true">—</span><span className="sr-only">Unavailable</span></> : value.toLocaleString("en-US")}</p>
-        <p className="mt-2 text-xs text-ink-fine">{detail}{label !== "Active deals" && " · campus time"}</p>
+    <section aria-label="Business summary" aria-busy={refreshing} className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+      {summaries.map(({ label, value, detail }) => <article key={label} className="flex flex-col gap-1.5 rounded-[22px] bg-surface-dashboard px-[22px] py-5 shadow-card">
+        <h2 className="font-sans text-sm font-bold tracking-normal text-ink-muted">{label}</h2>
+        <p className="font-heading text-5xl leading-none font-extrabold tracking-[-1.5px] tabular-nums">{value === undefined ? <><span aria-hidden="true">—</span><span className="sr-only">Unavailable</span></> : value.toLocaleString("en-US")}</p>
+        {label === "Active deals" ? <Link href="/dashboard/deals" className="text-[13px] font-bold text-green-dark hover:underline">{detail}</Link> : <p className="text-[13px] text-ink-muted">{detail}</p>}
       </article>)}
     </section>
-    <div className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-      <section aria-labelledby="active-deals" className="order-last min-w-0 rounded-card border border-border bg-surface-dashboard p-5 shadow-card sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-soft pb-4"><h2 id="active-deals" className="text-xl">Live right now</h2><Link href="/dashboard/deals" className="inline-flex min-h-11 items-center rounded-button text-sm font-bold text-green-dark underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green">My deals</Link></div>
-        {!snapshot ? <p className="py-8 text-sm text-ink-muted">{error ? "Deals unavailable." : "Loading active deals…"}</p> : live.length ? <ul className="divide-y divide-border-soft">{live.map(deal => {
+    <div className="mt-6 flex flex-wrap items-start gap-4">
+      <section aria-labelledby="active-deals" className="order-last min-w-0 flex-[1_1_280px] rounded-card bg-surface-dashboard p-[22px] shadow-card">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2"><h2 id="active-deals" className="text-xl">Live right now</h2><Link href="/dashboard/deals" className="inline-flex min-h-11 items-center rounded-button text-sm font-bold text-green-dark underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green">My deals</Link></div>
+        {!snapshot ? <p className="py-8 text-sm text-ink-muted">{error ? "Deals unavailable." : "Loading active deals…"}</p> : live.length ? <ul className="flex flex-col gap-3">{live.map(deal => {
           const until = liveUntil(deal, at);
-          return <li key={deal.id} className="py-5"><div className="flex flex-wrap items-start justify-between gap-3"><h3 className="min-w-0 flex-1 text-lg [overflow-wrap:anywhere]">{deal.title}</h3><span className="inline-flex items-center gap-1.5 rounded-pill bg-green-tint px-2.5 py-1 text-xs font-bold text-green-dark"><span className="size-1.5 rounded-full bg-green" />Live</span></div>
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted [overflow-wrap:anywhere]">{deal.description}</p>
-            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-ink-fine"><span className="inline-flex items-center gap-1"><Clock3 aria-hidden="true" className="size-3.5" />{until ? <>Until <time dateTime={until}>{dateTime.format(new Date(until))}</time></> : "Until turned off"}</span><span>{deal.visibility === "link_only" ? "Link only" : "Public"}</span></div>
+          return <li key={deal.id} className="flex flex-col rounded-2xl border border-border p-3.5"><div className="flex flex-wrap items-start justify-between gap-3"><h3 className="min-w-0 flex-1 font-sans text-base font-extrabold tracking-normal [overflow-wrap:anywhere]">{deal.title}</h3><span className="inline-flex items-center gap-1.5 rounded-pill bg-green-tint px-2.5 py-1 text-xs font-bold text-green-dark"><span className="size-1.5 rounded-full bg-green" />Live</span></div>
+            <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-ink-muted"><span className="inline-flex items-center gap-1"><Clock3 aria-hidden="true" className="size-3.5" />{until ? <>Until <time dateTime={until}>{dateTime.format(new Date(until))}</time></> : "Until turned off"}</span><span>{deal.visibility === "link_only" ? "Link only" : "Public"}{deal.students_only ? " · UCR students only" : ""}</span></div>
           </li>;
         })}</ul> : <Empty icon="deals" title="No deals live right now" text="Post a deal to give students a reason to stop by. Scheduled deals appear here when their window opens." />}
       </section>
-      <section aria-labelledby="recent-visits" className="order-first min-w-0 rounded-card border border-border bg-surface-dashboard p-5 shadow-card sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-soft pb-4"><h2 id="recent-visits" className="flex min-h-11 items-center text-xl">Live visits</h2><span role="status" className="inline-flex items-center gap-1.5 text-xs font-bold text-green-dark"><span className={`size-1.5 rounded-full ${connection === "live" && !error ? "bg-green" : "bg-ink-muted"}`} />{error ? "Refresh needed" : connection === "live" ? isMockData ? "Demo feed" : "Live" : connection === "connecting" ? "Connecting" : "Reconnecting"}</span></div>
+      <section aria-labelledby="recent-visits" className="order-first min-w-0 flex-[999_1_420px] rounded-card bg-surface-dashboard p-[22px] shadow-card">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5"><h2 id="recent-visits" className="flex min-h-11 items-center gap-2.5 text-[22px]"><span className={`size-2.5 rounded-full ${connection === "live" && !error ? "grove-live bg-green" : "bg-ink-muted"}`} aria-hidden="true" />Live visits</h2><span role="status" className="inline-flex items-center gap-1.5 text-xs font-bold text-green-dark"><span className={`size-1.5 rounded-full ${connection === "live" && !error ? "bg-green" : "bg-ink-muted"}`} />{error ? "Refresh needed" : connection === "live" ? isMockData ? "Demo feed" : "Live" : connection === "connecting" ? "Connecting" : "Reconnecting"}</span></div>
         <p className="mt-3 text-xs leading-relaxed text-ink-fine">Latest 8 verified visits · {isMockData ? "Sample data" : connection === "live" ? "Updates as students redeem" : "Refreshing every minute while the live feed connects"}</p>
-        {!snapshot ? <p className="py-8 text-sm text-ink-muted">{error ? "Visits unavailable." : "Loading recent visits…"}</p> : snapshot.overview.recentVisits.length ? <ol className="mt-1 divide-y divide-border-soft">{snapshot.overview.recentVisits.map((visit, index) => <li key={visit.id} className="flex items-center gap-3 py-4">
-          <span className="rounded-full bg-green-tint p-2 text-green"><Check aria-hidden="true" className="size-4" /></span>
-          <p className="min-w-0 flex-1 text-sm [overflow-wrap:anywhere]">Verified student redeemed <b>{visit.deal_title || "a deal"}</b><span className="sr-only"> by {methods[visit.method]}</span></p>
+        {!snapshot ? <p className="py-8 text-sm text-ink-muted">{error ? "Visits unavailable." : "Loading recent visits…"}</p> : snapshot.overview.recentVisits.length ? <ol className="mt-1 divide-y divide-border-soft">{snapshot.overview.recentVisits.map((visit, index) => <li key={visit.id} className="flex items-center gap-3 py-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-green-tint text-green"><Check aria-hidden="true" className="size-4" /></span>
+          <p className="min-w-0 flex-1 text-[15px] leading-snug [overflow-wrap:anywhere]">Verified student redeemed <b>{visit.deal_title || "a deal"}</b><span className="sr-only"> by {methods[visit.method]}</span></p>
           {index === 0 && <span className="rounded-pill bg-orange px-2 py-0.5 text-xs font-extrabold text-ink">NEW</span>}
-          <time dateTime={visit.redeemed_at} className="shrink-0 text-sm font-bold text-ink-muted">{dateTime.format(new Date(visit.redeemed_at))}</time>
+          <time dateTime={visit.redeemed_at} className="shrink-0 text-sm font-bold whitespace-nowrap text-ink-muted tabular-nums">{dateTime.format(new Date(visit.redeemed_at))}</time>
         </li>)}</ol> : <Empty icon="visits" title="Every visit counts" text="Your first verified student visit will appear here. Sticker and PIN redemptions count." />}
       </section>
     </div>

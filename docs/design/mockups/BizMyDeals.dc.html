@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grove for Business — My deals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Figtree:wght@400..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#1A2019;background:#F7F2E8}
+button,input,textarea,select{font-family:inherit}
+a{color:#1E7A46}a:hover{color:#135C33}
+@media (max-width: 820px){.gnav{flex-direction:row !important;flex-wrap:wrap}.gtip{display:none !important}}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; display: flex; flex-wrap: wrap; background: #F7F2E8; font-family: 'Figtree', system-ui, sans-serif; color: #1A2019">
+
+  <aside style="flex: 1 1 248px; background: #FFFDF8; border-right: 1px solid #ECE5D6; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: center; gap: 8px; padding: 0 8px">
+      <span style="width: 32px; height: 32px; border-radius: 50%; background: #1E7A46; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"></path><path d="M5 19 13 11"></path></svg></span>
+      <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.5px; color: #135C33">grove</span>
+      <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.8px; background: #FFE6CC; color: #8A3B04; padding: 3px 7px; border-radius: 6px">BUSINESS</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; background: #F7F2E8">
+      <span style="width: 40px; height: 40px; border-radius: 12px; background: #FFD8B0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">OP</span>
+      <span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 800">Orange Peel Tacos</span><span style="font-size: 12px; color: #4F564D">Taco truck · Marisol</span></span>
+    </div>
+    <nav aria-label="Dashboard" class="gnav" style="display: flex; flex-direction: column; gap: 4px">
+      <a href="BizOverview.dc.html" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 12px; color: #3F463D; font-size: 15px; font-weight: 600; text-decoration: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"></rect><rect x="14" y="3" width="7" height="5" rx="2"></rect><rect x="14" y="12" width="7" height="9" rx="2"></rect><rect x="3" y="16" width="7" height="5" rx="2"></rect></svg>Overview</a>
+      <a href="BizPostDeal.dc.html" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 12px; color: #3F463D; font-size: 15px; font-weight: 600; text-decoration: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>Post a deal</a>
+      <a href="BizMyDeals.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 12px; background: #DDF0E2; color: #135C33; font-size: 15px; font-weight: 800; text-decoration: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>My deals</a>
+      <a href="BizStats.dc.html" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 12px; color: #3F463D; font-size: 15px; font-weight: 600; text-decoration: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"></path><path d="M10 20V4"></path><path d="M16 20v-7"></path><path d="M22 20H2"></path></svg>Stats</a>
+      <a href="BizSticker.dc.html" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 12px; color: #3F463D; font-size: 15px; font-weight: 600; text-decoration: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"></path></svg>QR sticker &amp; PIN</a>
+    </nav>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.8px">My deals</h1>
+        <p style="margin: 0; font-size: 15px; color: #4F564D">Everything you’ve posted, and how many students redeemed each one.</p>
+      </div>
+      <a href="BizPostDeal.dc.html" style="height: 48px; padding: 0 20px; border-radius: 14px; background: #FF8A1F; color: #1A2019; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; text-decoration: none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A2019" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Post a deal</a>
+    </header>
+
+    <div role="tablist" aria-label="Deal status" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+        <button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}} <span style="{{t.countStyle}}">{{t.count}}</span></button>
+      </sc-for>
+    </div>
+
+    <section aria-label="Deals" style="background: #FFFDF8; border-radius: 24px; padding: 8px 22px; box-shadow: 0 2px 10px rgba(26,32,25,0.05)">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+        <article style="{{r.row}}">
+          <span style="{{r.tile}}">{{r.mono}}</span>
+          <div style="flex: 999 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+              <span style="font-size: 18px; font-weight: 800">{{r.title}}</span>
+              <span style="{{r.pill}}">{{r.status}}</span>
+              <sc-if value="{{r.ucr}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; font-weight: 800; color: #8A3B04; background: #FFE6CC; padding: 3px 8px; border-radius: 999px">UCR only</span></sc-if>
+            </div>
+            <span style="font-size: 14px; color: #4F564D">{{r.when}}</span>
+          </div>
+          <div style="flex: 1 1 120px; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums">{{r.count}}</span>
+            <span style="font-size: 13px; color: #4F564D">{{r.countLabel}}</span>
+          </div>
+          <div style="flex: 1 1 200px; display: flex; gap: 8px; justify-content: flex-end">
+            <sc-if value="{{r.isActive}}" hint-placeholder-val="{{true}}">
+              <a href="BizPostDeal.dc.html" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #D9D2C2; background: #FFFFFF; color: #1A2019; font-size: 14px; font-weight: 700; display: flex; align-items: center; text-decoration: none; box-sizing: border-box">Edit</a>
+              <button onClick="{{r.end}}" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #E7B8AC; background: #FFF4F1; color: #A3341B; font-size: 14px; font-weight: 800; cursor: pointer">End now</button>
+            </sc-if>
+            <sc-if value="{{r.isScheduled}}" hint-placeholder-val="{{false}}">
+              <a href="BizPostDeal.dc.html" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #D9D2C2; background: #FFFFFF; color: #1A2019; font-size: 14px; font-weight: 700; display: flex; align-items: center; text-decoration: none; box-sizing: border-box">Edit</a>
+              <button onClick="{{r.end}}" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #D9D2C2; background: #FFFFFF; color: #4F564D; font-size: 14px; font-weight: 700; cursor: pointer">Cancel</button>
+            </sc-if>
+            <sc-if value="{{r.isExpired}}" hint-placeholder-val="{{false}}">
+              <a href="BizPostDeal.dc.html" style="height: 44px; padding: 0 16px; border-radius: 12px; background: #DDF0E2; color: #135C33; font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; text-decoration: none">Post again</a>
+            </sc-if>
+          </div>
+        </article>
+      </sc-for>
+      <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+        <p style="margin: 0; padding: 32px 0; text-align: center; font-size: 15px; color: #4F564D">Nothing here right now.</p>
+      </sc-if>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+var DEALS = [
+  { id: 'a', st: 'active', mono: 'OP', bg: '#FFD8B0', title: '$2 off any burrito', when: 'Today, 11 AM – 3 PM · ends in 2h 18m', count: 17, label: 'redeemed today', ucr: true },
+  { id: 'b', st: 'active', mono: 'OP', bg: '#FFE9A8', title: 'Free horchata with any combo', when: 'Mon – Thu, all day · runs through Oct 29', count: 64, label: 'redeemed so far', ucr: false },
+  { id: 'c', st: 'scheduled', mono: 'OP', bg: '#E8DDFB', title: 'Late-night BOGO tacos', when: 'Fri, Oct 23 · 8 – 11 PM', count: 0, label: 'starts in 3 days', ucr: true },
+  { id: 'd', st: 'expired', mono: 'OP', bg: '#F3EEE3', title: 'BOGO al pastor tacos', when: 'Fri, Oct 16 · 5 – 8 PM', count: 41, label: 'redeemed', ucr: true },
+  { id: 'e', st: 'expired', mono: 'OP', bg: '#F3EEE3', title: '$1 off quesadillas', when: 'Oct 12 – 14', count: 29, label: 'redeemed', ucr: false },
+  { id: 'f', st: 'expired', mono: 'OP', bg: '#F3EEE3', title: 'Free chips and salsa', when: 'Tue, Oct 6 · 11 AM – 3 PM', count: 18, label: 'redeemed', ucr: false }
+];
+var PILL = 'font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; ';
+var PILLS = { active: PILL + 'background: #DDF0E2; color: #135C33', scheduled: PILL + 'background: #E3ECFB; color: #1F4E9A', expired: PILL + 'background: #ECE8E0; color: #4F564D' };
+var NAMES = { active: 'Live', scheduled: 'Scheduled', expired: 'Ended' };
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'active', ended: {} }; }
+  renderVals() {
+    var self = this, s = this.state;
+    var stOf = function (d) { return s.ended[d.id] ? 'expired' : d.st; };
+    var list = DEALS.filter(function (d) { return stOf(d) === s.tab; });
+    var tabs = [['active', 'Active'], ['scheduled', 'Scheduled'], ['expired', 'Expired']].map(function (t) {
+      var on = s.tab === t[0], n = DEALS.filter(function (d) { return stOf(d) === t[0]; }).length;
+      return { label: t[1], count: n, on: on ? 'true' : 'false', pick: function () { self.setState({ tab: t[0] }); },
+        style: 'height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px; ' + (on ? 'background: #1A2019; color: #FFFFFF; border: 1px solid #1A2019' : 'background: #FFFDF8; color: #1A2019; border: 1px solid #E3DCCB'),
+        countStyle: 'font-size: 12px; padding: 2px 8px; border-radius: 999px; ' + (on ? 'background: #3A4139; color: #FFFFFF' : 'background: #F3EEE3; color: #3F463D') };
+    });
+    return {
+      tabs: tabs, empty: list.length === 0,
+      rows: list.map(function (d, i) {
+        var st = stOf(d);
+        return { mono: d.mono, title: d.title, ucr: d.ucr, count: d.count, status: s.ended[d.id] ? 'Ended early' : NAMES[st],
+          when: d.when, countLabel: s.ended[d.id] ? 'redeemed' : d.label, pill: PILLS[st],
+          isActive: st === 'active', isScheduled: st === 'scheduled', isExpired: st === 'expired',
+          end: function () { var o = Object.assign({}, s.ended); o[d.id] = true; self.setState({ ended: o }); },
+          tile: 'width: 56px; height: 56px; border-radius: 16px; background: ' + d.bg + '; font-family: Bricolage Grotesque, sans-serif; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0',
+          row: 'display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: 18px 0; ' + (i < list.length - 1 ? 'border-bottom: 1px solid #F0EADC' : '') };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
