@@ -14,6 +14,8 @@
   display: none;
 }
 .grove-map-preview {
+  /* Vertical middle of the open map area: above the phone sheet, full height on desktop. */
+  --grove-map-mid: 36%;
   position: relative;
   background-color: var(--color-green-tint);
   background-image:
@@ -24,9 +26,8 @@
 .grove-map-notice {
   position: absolute;
   z-index: 1;
-  top: 36%;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 200px;
+  left: 16px;
   max-width: calc(100% - 32px);
   border-radius: 12px;
   padding: 8px 10px;
@@ -37,7 +38,7 @@
 }
 .grove-map-center {
   position: absolute;
-  top: 50%;
+  top: var(--grove-map-mid);
   left: 50%;
   display: flex;
   align-items: center;
@@ -129,4 +130,9 @@
   border-radius: 50%;
   background: var(--color-green-dark);
   box-shadow: 0 0 0 4px #1e7a4630;
+}
+@media (min-width: 1024px) {
+  .grove-map-preview {
+    --grove-map-mid: 50%;
+  }
 }
