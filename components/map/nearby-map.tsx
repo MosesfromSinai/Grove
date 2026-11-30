@@ -10,6 +10,7 @@ import { DEAL_ICON, NO_DEAL_ICON, pinClass, pinElement, pinLabel } from "./pin-i
 
 type Props = {
   center: Coordinates;
+  fitKey?: number; // bump to refit the map (the locate button)
   businesses: MapBusiness[];
   selectedId: string | null;
   onSelect: (id: string) => void;
@@ -33,7 +34,7 @@ function hidePlaceIcons(map: MapboxMap) {
   }
 }
 
-export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
+export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<MapboxMap | null>(null);
   const markerButtons = useRef(new Map<string, HTMLButtonElement>());
@@ -104,20 +105,31 @@ export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
     };
   }, []);
 
+  // Frame campus and the Grove spots (zoom 13.5–16), clear of the floating controls and, on a
+  // phone, the bottom sheet (46dvh + the 57px tab bar). Refits when the origin changes, when
+  // the first spots arrive, and when the locate button asks (fitKey); not on filter changes.
+  const fitted = useRef<string | null>(null);
   useEffect(() => {
     if (!ready || !map.current || failed) return;
+    const key = `${center.lat},${center.lng},${fitKey},${businesses.length > 0}`;
+    if (fitted.current === key) return;
+    fitted.current = key;
     map.current.resize();
-    // Keep the center in the open part of the map: below the floating controls and, on a
-    // phone, above the bottom sheet (46dvh + the 57px tab bar). Desktop has a side panel.
+    const points = [center, ...businesses];
+    const lngs = points.map((p) => p.lng);
+    const lats = points.map((p) => p.lat);
     const desktop = window.matchMedia("(min-width: 1024px)").matches;
-    map.current.easeTo({
-      padding: { top: 160, bottom: desktop ? 0 : Math.round(window.innerHeight * 0.46) + 57, left: 0, right: 0 },
-      center: [center.lng, center.lat],
-      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? 0
-        : 500,
+    const camera = map.current.cameraForBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], {
+      padding: desktop ? { top: 120, bottom: 64, left: 64, right: 64 } : { top: 184, bottom: Math.round(window.innerHeight * 0.46) + 81, left: 48, right: 48 },
+      maxZoom: 16,
     });
-  }, [center, ready, failed]);
+    if (!camera) return;
+    map.current.easeTo({
+      center: camera.center,
+      zoom: Math.min(16, Math.max(13.5, camera.zoom ?? 14)),
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500,
+    });
+  }, [center, businesses, fitKey, ready, failed]);
 
   useEffect(() => {
     if (!ready || !map.current || failed) return;
