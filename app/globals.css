@@ -149,11 +149,11 @@
 @keyframes groveLive { 0% { box-shadow: 0 0 0 0 rgba(30, 122, 70, 0.5); } 100% { box-shadow: 0 0 0 10px rgba(30, 122, 70, 0); } }
 @layer utilities {
   .grove-float { animation: groveFloat 4.5s ease-in-out infinite; }
-  .grove-scan { animation: groveScan 2.4s ease-in-out infinite; }
+  .grove-scan { animation: groveScan 2.6s ease-in-out infinite; }
   .grove-shine { animation: groveShine 2.8s ease-in-out infinite; }
   .grove-spin { animation: groveSpin 8s linear infinite; }
   .grove-stripes { animation: groveStripes 3s linear infinite; }
-  .grove-pulse { animation: grovePulse 1.6s ease-out infinite; }
+  .grove-pulse { animation: grovePulse 1.8s ease-out infinite; }
   .grove-live { animation: groveLive 1.4s ease-out infinite; }
   @media (prefers-reduced-motion: reduce) {
     .grove-float, .grove-scan { animation: none; }
