@@ -113,6 +113,31 @@ function StickerView({ business, liveDeals }: Found) {
         </div>
       )}
 
+      <div className={`${empty ? "mt-8" : "mt-6"} flex items-center gap-3 rounded-[20px] bg-surface p-3.5`}>
+        <SpotTile name={business.name} truck={business.is_truck} />
+        <span className="flex min-w-0 grow flex-col gap-[3px]">
+          {empty ? <span className="font-extrabold [overflow-wrap:anywhere]">{business.name}</span> : <h1 className="text-xl [overflow-wrap:anywhere]">{business.name}</h1>}
+          <span className="truncate text-[13px] text-ink-muted">{business.address}</span>
+        </span>
+        <StatusPill open={business.open_now} />
+      </div>
+
+      {empty ? (
+        nearby.length > 0 && (
+          <section className="mt-8 flex flex-col gap-2.5" aria-labelledby="nearby-h">
+            <div className="flex items-baseline justify-between">
+              <h2 id="nearby-h" className="text-lg">Deals nearby instead</h2>
+              <Link href="/feed" className="text-sm font-bold text-green-dark">See all</Link>
+            </div>
+            {nearby.map((d) => <DealRow key={d.deal_id} href={`/deals/${d.deal_id}`} title={d.title} detail={`${d.business_name} · ${distanceLabel(d.distance_m)}`} />)}
+          </section>
+        )
+      ) : (
+        <section className="mt-6 flex flex-col gap-2.5" aria-label="Live deals">
+          {liveDeals.map((d) => <DealRow key={d.id} href={`/deals/${d.id}`} title={d.title} detail={(() => { const end = liveUntil(d); return end ? untilLabel(end) : "Live now"; })()} />)}
+          <p className="mt-2 text-sm text-ink-fine">To redeem, open a deal in Grove, tap Redeem in store, and scan this sticker.</p>
+        </section>
+      )}
     </div>
   );
 }
