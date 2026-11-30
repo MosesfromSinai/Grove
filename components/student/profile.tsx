@@ -5,6 +5,8 @@
 import { useEffect, useState } from "react";
 import { campusClock, getMyProfile, getMyRedemptions, signOut, type MyProfile, type Redemption } from "@/lib/supabase";
 import { redemptionWhenLabel } from "./format";
+import { SpotTile } from "@/components/brand/spot-tile";
+import { InstallGuide } from "@/components/pwa/install-guide";
 
 type Loaded = { profile: MyProfile | null; redemptions: Redemption[]; now: number };
 
@@ -88,9 +90,7 @@ export function Profile() {
           <ul className="divide-y divide-border-soft rounded-card bg-surface px-4 py-1">
             {redemptions.map((r) => (
               <li key={r.id} className="flex items-center gap-3 py-3">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-peach font-heading text-sm font-extrabold text-brown">
-                  {initials(r.business_name)}
-                </span>
+                <SpotTile name={r.business_name} />
                 <span className="flex min-w-0 grow flex-col gap-0.5">
                   <span className="truncate font-extrabold">{r.deal_title}</span>
                   <span className="truncate text-sm text-ink-muted">{r.business_name}</span>
@@ -103,6 +103,8 @@ export function Profile() {
           </ul>
         )}
       </section>
+
+      <InstallGuide />
 
       <button onClick={leave} disabled={signingOut}
         className="flex h-13 items-center justify-center gap-2 rounded-button border-2 border-border-strong bg-surface font-extrabold text-destructive disabled:opacity-50">
