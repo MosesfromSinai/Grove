@@ -27,5 +27,32 @@ export function FilterPanel({ filters, onChange, onClose, count }: Props) {
     return () => window.removeEventListener("keydown", key);
   }, [onClose]);
 
-  return null; // panel markup follows
+  return (
+    <>
+      <div className="fixed inset-0 z-40 bg-ink/40 lg:bg-transparent" aria-hidden="true" onClick={onClose} />
+      <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="filters-h" tabIndex={-1}
+        className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col rounded-t-[28px] bg-surface pb-[calc(16px+env(safe-area-inset-bottom))] shadow-card outline-none lg:absolute lg:inset-x-auto lg:top-14 lg:right-0 lg:bottom-auto lg:w-80 lg:rounded-card lg:pb-4">
+        <div className="mx-auto mt-3 h-1 w-10 shrink-0 rounded-pill bg-border-strong lg:hidden" aria-hidden="true" />
+        <h2 id="filters-h" className="px-5 pt-3 pb-1 text-xl">Filters</h2>
+        <ul className="min-h-0 overflow-y-auto px-2">
+          {options.map(({ key, label, hint }) => (
+            <li key={key}>
+              <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl px-3 py-2 hover:bg-bg-student">
+                <input type="checkbox" checked={filters[key]} onChange={(e) => onChange({ ...filters, [key]: e.target.checked })} className="size-5 shrink-0 accent-green" />
+                <span className="flex flex-col">
+                  <span className="font-bold">{label}</span>
+                  {hint && <span className="text-xs text-ink-muted">{hint}</span>}
+                </span>
+              </label>
+            </li>
+          ))}
+        </ul>
+        <div className="flex gap-3 px-5 pt-3">
+          <button type="button" onClick={() => onChange(NO_FILTERS)} disabled={count === 0}
+            className="flex min-h-12 flex-1 items-center justify-center rounded-button border-[1.5px] border-border-strong font-bold text-ink disabled:opacity-50">Clear</button>
+          <button type="button" onClick={onClose} className="flex min-h-12 flex-[2] items-center justify-center rounded-button bg-green font-extrabold text-white">Show results</button>
+        </div>
+      </div>
+    </>
+  );
 }
