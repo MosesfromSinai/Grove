@@ -8,6 +8,7 @@ import { SpotTile } from "@/components/brand/spot-tile";
 import { untilLabel } from "@/components/student/format";
 import { formatDistance, type MapBusiness } from "@/lib/geo/nearby";
 import { StatusPill } from "./status-pill";
+import { TagPills } from "./spot-list";
 
 export function PinDetails({ business, onClose }: { business: MapBusiness; onClose: () => void }) {
   const deal = business.deals[0];
@@ -21,6 +22,7 @@ export function PinDetails({ business, onClose }: { business: MapBusiness; onClo
             <StatusPill open={business.openNow} />
             {formatDistance(business.distanceM)}
           </p>
+          {business.tags.length > 0 && <div className="mt-1.5"><TagPills tags={business.tags} /></div>}
         </div>
         <button type="button" onClick={onClose} aria-label="Close place details"
           className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface focus-visible:outline-2 focus-visible:outline-green">
