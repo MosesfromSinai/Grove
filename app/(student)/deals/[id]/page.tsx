@@ -64,12 +64,17 @@ function DealContent() {
 
       <div className="mt-8">
         {canRedeem ? (
-          <Link
-            href={`/scan?deal=${deal.id}`}
-            className="flex min-h-12 items-center justify-center rounded-button bg-orange px-6 text-lg font-bold text-ink"
-          >
-            Redeem in store
-          </Link>
+          <>
+            <Link
+              href={`/scan?deal=${deal.id}`}
+              className="flex min-h-12 items-center justify-center rounded-button bg-orange px-6 text-lg font-bold text-ink lg:hidden"
+            >
+              Redeem in store
+            </Link>
+            <p className="hidden rounded-button bg-peach px-4 py-3 text-center font-semibold text-brown lg:block">
+              Open Grove on your phone to redeem
+            </p>
+          </>
         ) : (
           <p className="rounded-button bg-peach px-4 py-3 text-center font-semibold text-brown">
             {deal.redeemed_today ? "Already used today" : "Not live right now"}
