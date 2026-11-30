@@ -37,7 +37,7 @@ export function BusinessOverviewPage() {
   const truckOwner = profile?.business.is_truck && profile.membership_role === "owner";
   return <>
     <header className="mb-7 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-      <div className="min-w-0"><h1 className="text-3xl sm:text-4xl">{greeting(clock)}</h1>
+      <div className="min-w-0"><h1 className="text-[34px] tracking-[-0.8px]">{greeting(clock)}</h1>
         <p className="mt-2 text-ink-muted [overflow-wrap:anywhere]">{weekday(clock)}<BusinessName /> is {profile?.business.open_now === false ? "closed right now" : "open and visible to students"}</p></div>
       <Link href="/dashboard/deals/new" className={buttonVariants({ size: "lg", className: "rounded-button" })}><Plus aria-hidden="true" className="size-5" />Post a deal</Link>
     </header>
