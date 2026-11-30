@@ -113,5 +113,49 @@ export function PlacesSheet({ snap, onSnap, onHeight, header, children, busy }: 
     };
   }, [step]);
 
-  return null; // mouse drag and markup follow
+  // Mouse users on a narrow window can still drag the handle.
+  const mouse = {
+    onPointerDown(e: React.PointerEvent) {
+      if (e.pointerType !== "mouse" || window.matchMedia("(min-width: 1024px)").matches) return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      gesture.current = { y: e.clientY, h: sizes[snap], mode: "sheet", fromList: false, last: [{ y: e.clientY, t: e.timeStamp }] };
+    },
+    onPointerMove(e: React.PointerEvent) {
+      const g = gesture.current;
+      if (e.pointerType !== "mouse" || !g) return;
+      g.last = [...g.last.slice(-4), { y: e.clientY, t: e.timeStamp }];
+      dragging.current = Math.min(sizes.full, Math.max(sizes.peek * 0.7, g.h - (e.clientY - g.y)));
+      setDrag(dragging.current);
+    },
+    onPointerUp(e: React.PointerEvent) {
+      if (e.pointerType !== "mouse" || !gesture.current) return;
+      const current = dragging.current;
+      gesture.current = null;
+      dragging.current = null;
+      setDrag(null);
+      if (current === null) step();
+      else onSnap(settleSnap(sizes, current, 0, snap));
+    },
+  };
+
+  const scrolls = snap !== "peek";
+  return (
+    <aside ref={sheet} aria-label="Nearby places" aria-busy={busy} style={{ "--sheet": `${height}px` } as CSSProperties}
+      className={`absolute inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-20 flex h-(--sheet) flex-col overscroll-contain rounded-t-card bg-surface shadow-[0_-4px_20px_rgba(26,32,25,0.12)] lg:static lg:h-full lg:w-[380px] lg:shrink-0 lg:rounded-card lg:shadow-card ${drag === null ? "transition-[height] duration-300 ease-[cubic-bezier(0.2,0.9,0.3,1)] motion-reduce:transition-none" : ""}`}>
+      <div {...mouse} className="shrink-0 cursor-grab touch-none px-5 pt-2 pb-2 select-none lg:cursor-auto lg:pt-5 lg:touch-auto">
+        <button type="button" data-handle onClick={(e) => { if (e.detail === 0) step(); /* keyboard; touch and mouse are handled above */ }}
+          aria-label={`Places list, ${snap === "full" ? "expanded" : snap === "half" ? "half open" : "collapsed"}. Activate to resize.`}
+          className="mx-auto mb-2 flex h-4 w-16 items-center justify-center lg:hidden">
+          <span className="h-1 w-10 rounded-pill bg-border-strong" aria-hidden="true" />
+        </button>
+        {header}
+      </div>
+      {/* Native scrolling at half and full (pan-y so iOS scrolls the list, not the page or the
+          map); at peek the list doesn't scroll and every swipe moves the sheet. */}
+      <div ref={list}
+        className={`min-h-0 flex-1 px-5 pb-[calc(16px+env(safe-area-inset-bottom))] [-webkit-overflow-scrolling:touch] ${scrolls ? "touch-pan-y overflow-y-auto overscroll-contain" : "touch-none overflow-hidden"} lg:touch-auto lg:overflow-y-auto lg:pb-4`}>
+        {children}
+      </div>
+    </aside>
+  );
 }
