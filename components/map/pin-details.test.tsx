@@ -15,7 +15,7 @@ const business: MapBusiness = {
   lng: -118,
   distanceM: 300,
   openNow: true,
-  isTruck: true,
+  isTruck: true, tags: [],
   deals: [],
 };
 beforeEach(() => {

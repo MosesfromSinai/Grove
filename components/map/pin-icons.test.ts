@@ -4,7 +4,7 @@ import type { MapBusiness } from "@/lib/geo/nearby";
 import { pinElement } from "./pin-icons";
 
 const place = (deals: number): MapBusiness => ({
-  id: "b", name: "Orange Peel <Tacos>", lat: 0, lng: 0, distanceM: 0, openNow: true, isTruck: false,
+  id: "b", name: "Orange Peel <Tacos>", lat: 0, lng: 0, distanceM: 0, openNow: true, isTruck: false, tags: [],
   deals: Array.from({ length: deals }, () => ({}) as MapBusiness["deals"][number]),
 });
 

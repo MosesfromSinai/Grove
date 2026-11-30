@@ -69,7 +69,7 @@ const businesses: MapBusiness[] = [
     ...center,
     distanceM: 0,
     openNow: true,
-    isTruck: false,
+    isTruck: false, tags: [],
     deals: [],
   },
 ];
