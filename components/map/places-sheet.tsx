@@ -54,5 +54,64 @@ export function PlacesSheet({ snap, onSnap, onHeight, header, children, busy }: 
     set(s === "peek" ? "half" : s === "half" ? "full" : "peek");
   }, []);
 
-  return null; // gestures and markup follow
+  // Native, non-passive touch listeners: React's touch handlers are passive, so they can't stop
+  // iOS from scrolling the list or the page while the sheet itself is being dragged.
+  useEffect(() => {
+    const el = sheet.current;
+    if (!el) return;
+    const desktop = () => window.matchMedia("(min-width: 1024px)").matches;
+    function start(e: TouchEvent) {
+      if (desktop() || e.touches.length !== 1) return;
+      const fromList = !!list.current?.contains(e.target as Node);
+      // Taps on header buttons ("Use campus") stay taps instead of resizing the sheet.
+      if (!fromList && (e.target as Element).closest("button:not([data-handle]), a")) return;
+      const y = e.touches[0].clientY;
+      gesture.current = { y, h: live.current.sizes[live.current.snap], mode: fromList ? "undecided" : "sheet", fromList, last: [{ y, t: e.timeStamp }] };
+    }
+    function move(e: TouchEvent) {
+      const g = gesture.current;
+      if (!g) return;
+      const y = e.touches[0].clientY;
+      const dy = y - g.y; // positive: finger moving down
+      if (g.mode === "undecided" && Math.abs(dy) > 6) {
+        const atTop = (list.current?.scrollTop ?? 0) <= 0;
+        // Like Apple Maps: at peek every swipe moves the sheet; with the list at its top, a
+        // downward swipe collapses it and an upward swipe at half expands it to full. Anything
+        // else (the list scrolled, or full and swiping up) scrolls the list natively.
+        const s = live.current.snap;
+        g.mode = s === "peek" || (atTop && (dy > 0 || s === "half")) ? "sheet" : "scroll";
+      }
+      if (g.mode !== "sheet") return;
+      if (e.cancelable) e.preventDefault();
+      g.last = [...g.last.slice(-4), { y, t: e.timeStamp }];
+      const { sizes: sz } = live.current;
+      dragging.current = Math.min(sz.full, Math.max(sz.peek * 0.7, g.h - dy));
+      setDrag(dragging.current);
+    }
+    function end() {
+      const g = gesture.current;
+      gesture.current = null;
+      if (!g || g.mode !== "sheet") return;
+      const first = g.last[0], latest = g.last[g.last.length - 1];
+      const velocity = latest.t > first.t ? (first.y - latest.y) / (latest.t - first.t) : 0;
+      const current = dragging.current;
+      dragging.current = null;
+      setDrag(null);
+      if (current === null) { if (!g.fromList) step(); return; } // a tap on the handle or header
+      const { sizes: sz, snap: from, onSnap: set } = live.current;
+      set(settleSnap(sz, current, velocity, from));
+    }
+    el.addEventListener("touchstart", start, { passive: true });
+    el.addEventListener("touchmove", move, { passive: false });
+    el.addEventListener("touchend", end);
+    el.addEventListener("touchcancel", end);
+    return () => {
+      el.removeEventListener("touchstart", start);
+      el.removeEventListener("touchmove", move);
+      el.removeEventListener("touchend", end);
+      el.removeEventListener("touchcancel", end);
+    };
+  }, [step]);
+
+  return null; // mouse drag and markup follow
 }
