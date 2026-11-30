@@ -35,6 +35,8 @@ vi.mock("mapbox-gl", () => ({
       addControl() {}
       resize() {}
       easeTo() {}
+      getStyle() { return { layers: [] }; }
+      cameraForBounds() { return { center: [0, 0], zoom: 14 }; }
       on(event: string, handler: () => void) {
         this.handlers[event] = handler;
       }

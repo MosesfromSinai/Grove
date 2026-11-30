@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Map as MapboxMap, Marker } from "mapbox-gl";
 import { MapPin } from "lucide-react";
-import type { Coordinates, MapBusiness } from "@/lib/geo/nearby";
+import { UCR_CENTER, type Coordinates, type MapBusiness } from "@/lib/geo/nearby";
 import "mapbox-gl/dist/mapbox-gl.css";
 import "./nearby-map.css";
 import { DEAL_ICON, NO_DEAL_ICON, pinClass, pinElement, pinLabel } from "./pin-icons";
@@ -16,6 +16,22 @@ type Props = {
 };
 
 const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+
+// Only Grove pins should stand out: hide Mapbox's own place icons and labels (restaurants,
+// shops, hotels, parks) but keep schools, so the campus label stays. Streets and the
+// attribution are untouched.
+function hidePlaceIcons(map: MapboxMap) {
+  for (const layer of map.getStyle()?.layers ?? []) {
+    if (!layer.id.includes("poi")) continue;
+    try {
+      const existing = map.getFilter(layer.id);
+      const education = ["==", ["get", "class"], "education"];
+      map.setFilter(layer.id, (existing ? ["all", existing, education] : education) as Parameters<MapboxMap["setFilter"]>[1]);
+    } catch {
+      map.setLayoutProperty(layer.id, "visibility", "none");
+    }
+  }
+}
 
 export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
   const container = useRef<HTMLDivElement>(null);
@@ -56,10 +72,14 @@ export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
           style: "mapbox://styles/mapbox/streets-v12",
           center: [initialCenter.current.lng, initialCenter.current.lat],
           zoom: 14,
+          minZoom: 12,
+          // Panning stays within about 5 km of campus.
+          maxBounds: [[UCR_CENTER.lng - 0.055, UCR_CENTER.lat - 0.045], [UCR_CENTER.lng + 0.055, UCR_CENTER.lat + 0.045]],
         });
         map.current = instance;
         instance.on("load", () => {
-          if (cancelled) return;
+          if (cancelled || !instance) return;
+          hidePlaceIcons(instance);
           window.clearTimeout(timeout);
           setFailed(false);
           setReady(true);
