@@ -43,9 +43,9 @@ export async function GET(request: NextRequest) {
     .maybeSingle();
 
   // Students return to the page they asked for before sign-in (a shared deal link, #109);
-  // business users always land on the dashboard. The cookie is single use.
+  // otherwise they land on the map. Business users always land on the dashboard. The cookie is single use.
   const next = safeNextPath(request.cookies.get(NEXT_COOKIE)?.value);
-  const destination = profile?.role === "business" ? "/dashboard" : (next ?? "/feed");
+  const destination = profile?.role === "business" ? "/dashboard" : (next ?? "/map");
   const response = NextResponse.redirect(new URL(destination, siteUrl));
   response.cookies.delete(NEXT_COOKIE);
   return response;

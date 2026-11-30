@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 export const instant = false;
 
-// Routes signed-in users to their app based on profile role.
+// Routes signed-in users by role: business accounts to the dashboard, students to the map.
 // Signed-out visitors go to /feed to browse; sign-in is only required at Redeem.
 export default async function Home() {
   const supabase = await createClient();
@@ -25,5 +25,5 @@ export default async function Home() {
     redirect("/dashboard");
   }
 
-  redirect("/feed");
+  redirect("/map");
 }
