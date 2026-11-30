@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { NEXT_COOKIE, safeNextPath } from "@/lib/auth/next-path";
 import { isPublicPath } from "@/lib/auth/public-paths";
+import { homePath } from "@/lib/auth/home-path";
 
 export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
@@ -33,6 +34,18 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const { pathname } = request.nextUrl;
+
+  // "/" is routed here, per request, instead of in app/page.tsx: that page's redirect was
+  // cached by the CDN with the signed-out answer (/feed), so everyone landed on Deals.
+  if (pathname === "/") {
+    const { data: profile } = user
+      ? await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle()
+      : { data: null };
+    const home = NextResponse.redirect(new URL(homePath(!!user, profile?.role), request.url));
+    for (const cookie of supabaseResponse.cookies.getAll()) home.cookies.set(cookie);
+    home.headers.set("Cache-Control", "private, no-store");
+    return home;
+  }
 
   // Signed-out visitors can browse the feed, map and deal pages (#156); see lib/auth/public-paths.ts.
   if (!user && !isPublicPath(pathname)) {

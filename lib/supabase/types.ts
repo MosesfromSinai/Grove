@@ -33,6 +33,10 @@ export type Deal = {
 };
 
 // What students can see about a business. Never includes staff_pin or owner_id.
+// Dietary tags owners set in the dashboard; the student map filters on them.
+export const BUSINESS_TAGS = ["halal", "vegetarian", "vegan"] as const;
+export type BusinessTag = (typeof BUSINESS_TAGS)[number];
+
 export type BusinessPublic = {
   id: string;
   name: string;
@@ -42,6 +46,7 @@ export type BusinessPublic = {
   hours: Hours;
   logo_url: string | null;
   is_truck: boolean;
+  tags: BusinessTag[];
   open_now: boolean;
   redemption_mode: RedemptionMode;
 };
@@ -59,7 +64,7 @@ export type UpdateTruckLocationResult =
 export type BusinessLocationOption = Pick<BusinessPublic, "address" | "lat" | "lng">;
 export type SaveBusinessInput = Pick<BusinessPublic,
   "name" | "address" | "lat" | "lng" | "hours" | "logo_url" | "is_truck"
-> & { business_id: string };
+> & { business_id: string; tags?: BusinessTag[] }; // omitted tags stay as they are
 export type BusinessInputErrors = Partial<Record<keyof SaveBusinessInput, string>>;
 export type SaveBusinessResult =
   | { ok: true; profile: BusinessProfile }
@@ -111,6 +116,7 @@ type NearbyBusiness = {
   business_name: string;
   logo_url: string | null;
   is_truck: boolean;
+  tags: BusinessTag[];
   lat: number;
   lng: number;
   distance_m: number;

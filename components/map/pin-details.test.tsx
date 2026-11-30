@@ -15,7 +15,7 @@ const business: MapBusiness = {
   lng: -118,
   distanceM: 300,
   openNow: true,
-  isTruck: true,
+  isTruck: true, tags: [],
   deals: [],
 };
 beforeEach(() => {
@@ -40,6 +40,7 @@ test("a selected spot shows today's deal and a View deal link", async () => {
     lng: business.lng,
     logo_url: null,
     is_truck: true,
+    tags: [],
     distance_m: 300,
     open_now: true,
     has_deal: true as const,

@@ -10,12 +10,13 @@ import type { LiveDeal } from "@/components/student/deal-card";
 import { SpotTile } from "@/components/brand/spot-tile";
 import { StatusPill } from "@/components/map/status-pill";
 import { isTestBusiness } from "@/lib/geo/nearby";
+import { BackButton } from "@/components/student/back-button";
 
 type Sticker = Awaited<ReturnType<typeof getBusinessBySlug>>;
 
 export default function StickerPage() {
   return (
-    <div className="mx-auto min-h-dvh w-full max-w-md bg-student px-4 py-6 text-ink">
+    <div>
       <Suspense fallback={<p className="pt-10 text-center text-ink-muted">Loading…</p>}>
         <StickerContent />
       </Suspense>
@@ -94,9 +95,7 @@ function StickerView({ business, liveDeals }: Found) {
   return (
     <div className="flex flex-col">
       <div className="flex items-center justify-between gap-2">
-        <Link href="/map" aria-label="Close" className="flex size-11 items-center justify-center rounded-full border border-border bg-surface">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-        </Link>
+        <BackButton />
         <span className="truncate text-[13px] font-bold text-ink-muted">Scanned at {business.name}</span>
         <span className="size-11 shrink-0" aria-hidden="true" />
       </div>

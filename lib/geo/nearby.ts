@@ -1,4 +1,4 @@
-import type { DealCard } from "@/lib/supabase/types";
+import type { BusinessTag, DealCard } from "@/lib/supabase/types";
 
 export type Coordinates = { lat: number; lng: number };
 export const UCR_CENTER: Coordinates = { lat: 33.9737, lng: -117.3281 };
@@ -10,6 +10,7 @@ export type MapBusiness = {
   distanceM: number;
   openNow: boolean;
   isTruck: boolean;
+  tags: BusinessTag[];
   deals: Extract<DealCard, { has_deal: true }>[];
 };
 
@@ -31,6 +32,7 @@ export function groupNearbyBusinesses(rows: DealCard[]): MapBusiness[] {
         distanceM: row.distance_m,
         openNow: row.open_now,
         isTruck: row.is_truck,
+        tags: row.tags ?? [],
         deals: [],
       };
       businesses.set(row.business_id, business);
@@ -54,4 +56,18 @@ export function isTestBusiness(name: string): boolean {
 export function monogram(name: string): string {
   const words = name.replace(/['’]/g, "").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean);
   return ((words[0]?.[0] ?? "") + (words[1]?.[0] ?? words[0]?.[1] ?? "")).toUpperCase() || "?";
+}
+
+// Map filters. Open now, Has deals and Walking distance go to deals_nearby; Food trucks and the
+// dietary tags filter the returned spots here.
+export type MapFilters = { openNow: boolean; hasDeals: boolean; walking: boolean; trucks: boolean; halal: boolean; vegetarian: boolean; vegan: boolean };
+export const NO_FILTERS: MapFilters = { openNow: false, hasDeals: false, walking: false, trucks: false, halal: false, vegetarian: false, vegan: false };
+
+export function filterSpots(spots: MapBusiness[], filters: MapFilters): MapBusiness[] {
+  const tags = (["halal", "vegetarian", "vegan"] as const).filter((tag) => filters[tag]);
+  return spots.filter((spot) => (!filters.trucks || spot.isTruck) && tags.every((tag) => spot.tags.includes(tag)));
+}
+
+export function activeFilterCount(filters: MapFilters): number {
+  return Object.values(filters).filter(Boolean).length;
 }

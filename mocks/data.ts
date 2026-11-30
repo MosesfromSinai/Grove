@@ -2,7 +2,7 @@
 // so countdowns and live/scheduled/ended states always look right.
 
 import { campusClock } from "../lib/supabase/deal-status";
-import type { DealVisibility, DiscountType, Hours, RedemptionMethod, RedemptionMode, Weekday } from "../lib/supabase/types";
+import type { BusinessTag, DealVisibility, DiscountType, Hours, RedemptionMethod, RedemptionMode, Weekday } from "../lib/supabase/types";
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -34,6 +34,7 @@ export type MockBusiness = {
   lng: number;
   hours: Hours;
   logo_url: string | null;
+  tags: BusinessTag[];
   is_truck: boolean;
   open_now: boolean; // fixed in mocks so screens are predictable; computed from hours for real
   redemption_mode: RedemptionMode;
@@ -42,14 +43,14 @@ export type MockBusiness = {
 };
 
 export const businesses: MockBusiness[] = [
-  { id: "biz-opt", name: "Orange Peel Tacos", address: "Iowa Ave & University Ave", lat: 33.9762, lng: -117.3254, hours: everyDay("11:00", "21:00"), logo_url: null, is_truck: true, open_now: true, redemption_mode: "sticker", qr_slug: "orange-peel-tacos", staff_pin: "1234" },
-  { id: "biz-saf", name: "Saffron Street Halal", address: "Canyon Crest Dr & Blaine St", lat: 33.9768, lng: -117.3318, hours: everyDay("11:00", "20:00"), logo_url: null, is_truck: true, open_now: true, redemption_mode: "sticker", qr_slug: "saffron-street-halal", staff_pin: "1234" },
-  { id: "biz-owl", name: "Night Owl Noodles", address: "University Ave & Chicago Ave", lat: 33.9770, lng: -117.3210, hours: everyDay("11:00", "01:00"), logo_url: null, is_truck: false, open_now: true, redemption_mode: "staff_scan", qr_slug: "night-owl-noodles", staff_pin: "1234" },
-  { id: "biz-pep", name: "Pepper Tree Pizza Co.", address: "University Ave & Park Ave", lat: 33.9810, lng: -117.3360, hours: everyDay("11:00", "23:00"), logo_url: null, is_truck: false, open_now: true, redemption_mode: "sticker", qr_slug: "pepper-tree-pizza", staff_pin: "1234" },
-  { id: "biz-bob", name: "Boba Bungalow", address: "Canyon Crest Dr & Central Ave", lat: 33.9640, lng: -117.3380, hours: everyDay("11:00", "22:00"), logo_url: null, is_truck: false, open_now: true, redemption_mode: "sticker", qr_slug: "boba-bungalow", staff_pin: "1234" },
-  { id: "biz-ver", name: "Verde Bowl", address: "Blaine St & Iowa Ave", lat: 33.9680, lng: -117.3220, hours: everyDay("10:00", "20:00"), logo_url: null, is_truck: false, open_now: true, redemption_mode: "sticker", qr_slug: "verde-bowl", staff_pin: "1234" },
-  { id: "biz-tia", name: "Tía Rosa’s Tamales", address: "Linden St & Canyon Crest Dr", lat: 33.9775, lng: -117.3300, hours: everyDay("08:00", "19:00"), logo_url: null, is_truck: true, open_now: true, redemption_mode: "sticker", qr_slug: "tia-rosas-tamales", staff_pin: "1234" },
-  { id: "biz-bun", name: "Big Bun Burgers", address: "Iowa Ave & Martin Luther King Blvd", lat: 33.9700, lng: -117.3360, hours: everyDay("17:00", "23:00"), logo_url: null, is_truck: false, open_now: false, redemption_mode: "sticker", qr_slug: "big-bun-burgers", staff_pin: "1234" },
+  { id: "biz-opt", name: "Orange Peel Tacos", address: "Iowa Ave & University Ave", lat: 33.9762, lng: -117.3254, hours: everyDay("11:00", "21:00"), logo_url: null, tags: [], is_truck: true, open_now: true, redemption_mode: "sticker", qr_slug: "orange-peel-tacos", staff_pin: "1234" },
+  { id: "biz-saf", name: "Saffron Street Halal", address: "Canyon Crest Dr & Blaine St", lat: 33.9768, lng: -117.3318, hours: everyDay("11:00", "20:00"), logo_url: null, tags: ["halal"], is_truck: true, open_now: true, redemption_mode: "sticker", qr_slug: "saffron-street-halal", staff_pin: "1234" },
+  { id: "biz-owl", name: "Night Owl Noodles", address: "University Ave & Chicago Ave", lat: 33.9770, lng: -117.3210, hours: everyDay("11:00", "01:00"), logo_url: null, tags: [], is_truck: false, open_now: true, redemption_mode: "staff_scan", qr_slug: "night-owl-noodles", staff_pin: "1234" },
+  { id: "biz-pep", name: "Pepper Tree Pizza Co.", address: "University Ave & Park Ave", lat: 33.9810, lng: -117.3360, hours: everyDay("11:00", "23:00"), logo_url: null, tags: ["vegetarian"], is_truck: false, open_now: true, redemption_mode: "sticker", qr_slug: "pepper-tree-pizza", staff_pin: "1234" },
+  { id: "biz-bob", name: "Boba Bungalow", address: "Canyon Crest Dr & Central Ave", lat: 33.9640, lng: -117.3380, hours: everyDay("11:00", "22:00"), logo_url: null, tags: [], is_truck: false, open_now: true, redemption_mode: "sticker", qr_slug: "boba-bungalow", staff_pin: "1234" },
+  { id: "biz-ver", name: "Verde Bowl", address: "Blaine St & Iowa Ave", lat: 33.9680, lng: -117.3220, hours: everyDay("10:00", "20:00"), logo_url: null, tags: ["vegetarian", "vegan"], is_truck: false, open_now: true, redemption_mode: "sticker", qr_slug: "verde-bowl", staff_pin: "1234" },
+  { id: "biz-tia", name: "Tía Rosa’s Tamales", address: "Linden St & Canyon Crest Dr", lat: 33.9775, lng: -117.3300, hours: everyDay("08:00", "19:00"), logo_url: null, tags: ["vegetarian"], is_truck: true, open_now: true, redemption_mode: "sticker", qr_slug: "tia-rosas-tamales", staff_pin: "1234" },
+  { id: "biz-bun", name: "Big Bun Burgers", address: "Iowa Ave & Martin Luther King Blvd", lat: 33.9700, lng: -117.3360, hours: everyDay("17:00", "23:00"), logo_url: null, tags: [], is_truck: false, open_now: false, redemption_mode: "sticker", qr_slug: "big-bun-burgers", staff_pin: "1234" },
 ];
 
 export type MockDeal = {

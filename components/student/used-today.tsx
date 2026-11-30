@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { campusClock, getMyRedemptions, type DealDetail } from "@/lib/supabase";
 import { redemptionWhenLabel } from "./format";
+import { BackButton } from "./back-button";
 
 // Time left until campus midnight, when the once-a-day limit resets: "11:19:05".
 function resetIn(nowMs: number): string {
@@ -29,9 +30,7 @@ export function UsedToday({ deal }: { deal: DealDetail }) {
     <div className="fixed inset-0 z-40 overflow-y-auto bg-bg-student px-4 pt-4 pb-8">
       <div className="mx-auto flex max-w-md flex-col">
         <div className="flex items-center justify-between gap-2">
-          <Link href="/map" aria-label="Close" className="flex size-11 items-center justify-center rounded-full border border-border bg-surface">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-          </Link>
+          <BackButton />
           <span className="truncate text-[13px] font-bold text-ink-muted">Scanned at {deal.business.name}</span>
           <span className="size-11 shrink-0" aria-hidden="true" />
         </div>

@@ -9,7 +9,7 @@ const center = { lat: 33.9737, lng: -117.3281 };
 const pins: MapBusiness[] = Array.from({ length: 100 }, (_, i) => ({
   id: `spot-${i}`, name: `Test spot ${i}`, lat: center.lat + ((i % 10) - 5) * 0.0008,
   lng: center.lng + (Math.floor(i / 10) - 5) * 0.0008,
-  distanceM: i * 10, openNow: true, isTruck: false, deals: [],
+  distanceM: i * 10, openNow: true, isTruck: false, tags: [], deals: [],
 }));
 function Fixture() {
   const [selected, select] = useState<string | null>(null);

@@ -7,13 +7,13 @@ import { Check, Store } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { BusinessLoading, useBusiness } from "@/components/business/business-context";
 import { readImage } from "@/components/business/read-image";
-import { getBusinessLocationOptions, saveBusiness, setPin, isMockData } from "@/lib/supabase";
+import { BUSINESS_TAGS, getBusinessLocationOptions, saveBusiness, setPin, isMockData, type BusinessTag } from "@/lib/supabase";
 import { BUSINESS_DAYS, copyHours, validateBusinessInput } from "@/lib/supabase/business-input";
 import { IMAGE_TYPES, MAX_IMAGE_BYTES } from "@/lib/supabase/image-input";
 import type { BusinessInputErrors, BusinessLocationOption, BusinessProfile, Hours, Weekday } from "@/lib/supabase/types";
 
 const control = "mt-2 block min-h-12 w-full min-w-0 rounded-button border border-border-strong bg-surface-dashboard px-3 py-2.5 text-base outline-none focus-visible:border-green focus-visible:ring-2 focus-visible:ring-green/30 aria-invalid:border-destructive disabled:opacity-50";
-const valuesFor = ({ business }: BusinessProfile) => ({ name: business.name, address: business.address, lat: String(business.lat), lng: String(business.lng), isTruck: business.is_truck });
+const valuesFor = ({ business }: BusinessProfile) => ({ name: business.name, address: business.address, lat: String(business.lat), lng: String(business.lng), isTruck: business.is_truck, tags: [...business.tags] as BusinessTag[] });
 
 function FieldError({ field, errors }: { field: keyof BusinessInputErrors; errors: BusinessInputErrors }) {
   return errors[field] ? <p id={`business-${field}-error`} className="mt-2 text-sm font-bold text-destructive">{errors[field]}</p> : null;
@@ -135,7 +135,7 @@ function BusinessSetupForm({ initialProfile }: { initialProfile: BusinessProfile
     const result = validateBusinessInput({
       business_id: initialProfile.business.id, name: values.name, address: values.address,
       lat: values.lat.trim() ? Number(values.lat) : NaN, lng: values.lng.trim() ? Number(values.lng) : NaN,
-      hours, logo_url: logo, is_truck: values.isTruck,
+      hours, logo_url: logo, is_truck: values.isTruck, tags: values.tags,
     });
     const fields: BusinessInputErrors = result.ok ? {} : { ...result.fields };
     if (errors.logo_url) fields.logo_url = errors.logo_url;
@@ -233,6 +233,14 @@ function BusinessSetupForm({ initialProfile }: { initialProfile: BusinessProfile
         {(logo || errors.logo_url) && <Button type="button" variant="ghost" onClick={() => { ++imageReadId.current; setLogo(null); setLogoReading(false); clearError("logo_url"); if (file.current) file.current.value = ""; }}>Remove logo</Button>}
       </div>
       <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-bold"><input type="checkbox" checked={values.isTruck} onChange={event => { setValues(current => ({ ...current, isTruck: event.target.checked })); clearError("is_truck"); }} className="size-5 shrink-0 accent-green focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green" />This is a food truck</label>
+      <fieldset className="min-w-0">
+        <legend className="text-sm font-bold">Food options</legend>
+        <p className="mt-1 text-sm text-ink-muted">Students can filter the map by these. Only tick what your whole menu offers options for.</p>
+        <div className="mt-3 flex flex-wrap gap-2">{BUSINESS_TAGS.map(tag => <label key={tag} className="relative cursor-pointer">
+          <input type="checkbox" checked={values.tags.includes(tag)} onChange={event => setValues(current => ({ ...current, tags: event.target.checked ? [...current.tags, tag] : current.tags.filter(t => t !== tag) }))} className="peer sr-only" />
+          <span className="flex min-h-11 items-center gap-2 rounded-pill border-[1.5px] border-border-strong bg-surface px-4 text-sm font-bold text-ink-nav capitalize peer-checked:border-green peer-checked:bg-green-tint peer-checked:text-green-dark peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-green">{tag}</span>
+        </label>)}</div>
+      </fieldset>
       <div className="flex flex-wrap gap-3 border-t border-border-soft pt-6"><Button type="submit" size="lg" disabled={working || logoReading} className="rounded-button">{working ? "Saving…" : initialProfile.pin_ready === false ? "Save business & get PIN" : "Save business"}</Button><Link href="/dashboard" onClick={() => resetDraft()} aria-disabled={working || undefined} tabIndex={working ? -1 : undefined} className={buttonVariants({ variant: "outline", size: "lg", className: `rounded-button ${working ? "pointer-events-none opacity-50" : ""}` })}>Cancel</Link></div>
       {isMockData && <p className="text-xs text-ink-fine">Demo only. Changes reset on full page reload.</p>}
     </fieldset>

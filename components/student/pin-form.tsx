@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { getDeal } from "@/lib/supabase";
 import type { DealDetail, Redemption } from "@/lib/supabase";
 import { PinEntry } from "./pin-entry";
+import { BackButton } from "./back-button";
 import { RedeemedView } from "./redeemed-view";
 
 export function PinForm() {
@@ -45,14 +46,14 @@ export function PinForm() {
 
   // Same sheet content as the scanner's PIN sheet (docs/design/mockups/Scan.dc.html).
   return (
-    <div className="flex flex-col gap-4 pt-2">
+    <div className="flex flex-col gap-4">
+      <BackButton />
       <div className="flex flex-col gap-1.5">
         <h1 className="text-2xl tracking-[-0.4px]">Enter the store PIN</h1>
         <p className="text-sm leading-normal text-ink-muted">Ask the cashier at {deal.business.name} for their 4-digit Grove PIN.</p>
         <p className="mt-1 font-extrabold">{deal.title}</p>
       </div>
       <PinEntry deal={deal} onRedeemed={setRedemption} />
-      <Link href={`/deals/${deal.id}`} className="flex h-11 items-center justify-center text-[15px] font-bold text-green-dark">Back to deal</Link>
     </div>
   );
 }

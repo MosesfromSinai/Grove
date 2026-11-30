@@ -51,14 +51,14 @@ isOneToOne: false
                   ]
                 },"businesses": {
                   Row: {
-                    "address": string,"campus_id": string,"hours": NonNullable<Json>,"id": string,"is_truck": boolean,"lat": number | null,"lng": number | null,"location": unknown,"logo_url": string | null,"name": string,"owner_id": string,"qr_slug": string,"redemption_mode": string,"staff_pin": string | null
+                    "address": string,"campus_id": string,"hours": NonNullable<Json>,"id": string,"is_truck": boolean,"lat": number | null,"lng": number | null,"location": unknown,"logo_url": string | null,"name": string,"owner_id": string,"qr_slug": string,"redemption_mode": string,"staff_pin": string | null,"tags": (string)[]
                   }
                   ComputedFields: never
                   Insert: {
-                    "address": string,"campus_id": string,"hours"?: NonNullable<Json>,"id"?: string,"is_truck"?: boolean,"lat"?: never,"lng"?: never,"location": unknown,"logo_url"?: string | null,"name": string,"owner_id": string,"qr_slug": string,"redemption_mode"?: string,"staff_pin"?: string | null
+                    "address": string,"campus_id": string,"hours"?: NonNullable<Json>,"id"?: string,"is_truck"?: boolean,"lat"?: never,"lng"?: never,"location": unknown,"logo_url"?: string | null,"name": string,"owner_id": string,"qr_slug": string,"redemption_mode"?: string,"staff_pin"?: string | null,"tags"?: (string)[]
                   }
                   Update: {
-                    "address"?: string,"campus_id"?: string,"hours"?: NonNullable<Json>,"id"?: string,"is_truck"?: boolean,"lat"?: never,"lng"?: never,"location"?: unknown,"logo_url"?: string | null,"name"?: string,"owner_id"?: string,"qr_slug"?: string,"redemption_mode"?: string,"staff_pin"?: string | null
+                    "address"?: string,"campus_id"?: string,"hours"?: NonNullable<Json>,"id"?: string,"is_truck"?: boolean,"lat"?: never,"lng"?: never,"location"?: unknown,"logo_url"?: string | null,"name"?: string,"owner_id"?: string,"qr_slug"?: string,"redemption_mode"?: string,"staff_pin"?: string | null,"tags"?: (string)[]
                   }
                   Relationships: [
                     {

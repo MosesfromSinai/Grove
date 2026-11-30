@@ -4,7 +4,10 @@ import { getDealsNearby, UCR_CENTER } from "../../mocks";
 import {
   formatDistance,
   groupNearbyBusinesses,
+  activeFilterCount,
+  filterSpots,
   isTestBusiness,
+  NO_FILTERS,
   monogram,
   NEARBY_RADIUS_M,
   WALKING_RADIUS_M,
@@ -74,10 +77,18 @@ test("distance labels are miles with one decimal", () => {
 });
 
 test("test businesses are hidden and spots get a two-letter monogram", () => {
-  const row = (name: string) => ({ business_id: name, business_name: name, logo_url: null, is_truck: false, lat: 0, lng: 0, distance_m: 1, open_now: true, has_deal: false as const, deal_id: null, title: null, discount_type: null, discount_value: null, ends_at: null, live_until: null, students_only: null, photo_url: null });
+  const row = (name: string) => ({ business_id: name, business_name: name, logo_url: null, is_truck: false, tags: [], lat: 0, lng: 0, distance_m: 1, open_now: true, has_deal: false as const, deal_id: null, title: null, discount_type: null, discount_value: null, ends_at: null, live_until: null, students_only: null, photo_url: null });
   assert.deepEqual(groupNearbyBusinesses([row("[test] Adolfo’s HotDog Shop"), row("Orange Peel Tacos")]).map((b) => b.name), ["Orange Peel Tacos"]);
   assert.ok(isTestBusiness("[TEST] Kitchen"));
   assert.equal(monogram("Orange Peel Tacos"), "OP");
   assert.equal(monogram("Boba"), "BO");
   assert.equal(monogram("Tía's Kitchen"), "TK");
+});
+
+test("truck and dietary filters narrow the spots; the count shows active filters", async () => {
+  const spots = groupNearbyBusinesses(await getDealsNearby({ ...UCR_CENTER, radiusM: NEARBY_RADIUS_M }));
+  assert.deepEqual(filterSpots(spots, { ...NO_FILTERS, vegan: true }).map((s) => s.name), ["Verde Bowl"]);
+  assert.ok(filterSpots(spots, { ...NO_FILTERS, trucks: true }).every((s) => s.isTruck));
+  assert.deepEqual(filterSpots(spots, { ...NO_FILTERS, trucks: true, halal: true }).map((s) => s.name), ["Saffron Street Halal"]);
+  assert.equal(activeFilterCount({ ...NO_FILTERS, openNow: true, halal: true }), 2);
 });

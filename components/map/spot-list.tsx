@@ -18,6 +18,7 @@ export function SpotList({ spots, onSelect, hrefFor }: Props) {
             <SpotTile name={spot.name} truck={spot.isTruck} />
             <span className="flex min-w-0 grow flex-col gap-0.5">
               <span className="font-extrabold [overflow-wrap:anywhere]">{spot.name}</span>
+              {spot.tags.length > 0 && <TagPills tags={spot.tags} />}
               <span className={`truncate text-sm ${spot.deals.length ? "font-semibold text-brown" : "text-ink-muted"}`}>
                 {spot.deals[0]?.title ?? "No deal right now"}
               </span>
@@ -37,5 +38,14 @@ export function SpotList({ spots, onSelect, hrefFor }: Props) {
         );
       })}
     </ul>
+  );
+}
+
+// Dietary tags owners set in the dashboard, as small pills ("Halal").
+export function TagPills({ tags }: { tags: string[] }) {
+  return (
+    <span className="flex flex-wrap gap-1">
+      {tags.map((tag) => <span key={tag} className="rounded-pill bg-green-tint px-2 py-0.5 text-[11px] font-bold whitespace-nowrap text-green-dark capitalize">{tag}</span>)}
+    </span>
   );
 }

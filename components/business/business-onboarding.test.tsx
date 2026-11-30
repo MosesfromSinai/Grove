@@ -6,14 +6,14 @@ import type { BusinessProfile } from "@/lib/supabase/types";
 import { BusinessOnboarding } from "./business-onboarding";
 
 const state = vi.hoisted(() => ({ profile: null as BusinessProfile | null, save: vi.fn(), pin: vi.fn(), locations: vi.fn(), updateProfile: vi.fn() }));
-vi.mock("@/lib/supabase", () => ({ isMockData: false, saveBusiness: state.save, setPin: state.pin, getBusinessLocationOptions: state.locations }));
+vi.mock("@/lib/supabase", () => ({ BUSINESS_TAGS: ["halal", "vegetarian", "vegan"], isMockData: false, saveBusiness: state.save, setPin: state.pin, getBusinessLocationOptions: state.locations }));
 vi.mock("./business-context", () => ({ useBusiness: () => ({ profile: state.profile, updateProfile: state.updateProfile }), BusinessLoading: () => <p>Loading</p> }));
 let root: Root;
 let container: HTMLDivElement;
 beforeEach(async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   state.save.mockReset(); state.pin.mockReset(); state.locations.mockReset(); state.updateProfile.mockReset();
-  state.profile = { membership_role: "owner", pin_ready: null, business: { id: "b1", name: "Test Kitchen", address: "Test address", lat: 33.97, lng: -117.32, hours: {}, logo_url: "https://storage.example/existing.png", is_truck: false, open_now: false, redemption_mode: "sticker" } };
+  state.profile = { membership_role: "owner", pin_ready: null, business: { id: "b1", name: "Test Kitchen", address: "Test address", lat: 33.97, lng: -117.32, hours: {}, logo_url: "https://storage.example/existing.png", is_truck: false, tags: [], open_now: false, redemption_mode: "sticker" } };
   container = document.createElement("div"); document.body.append(container); root = createRoot(container);
   await act(async () => root.render(<BusinessOnboarding />));
 });

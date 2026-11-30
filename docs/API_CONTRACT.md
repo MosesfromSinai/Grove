@@ -6,7 +6,7 @@ The shapes everyone builds against. Frontend work uses `mocks/` that match this 
 **Rule:** any change here goes in a pull request reviewed by the people it affects, plus a line in `docs/LOG.md`.
 **Code copies:** the TypeScript types below live in `lib/supabase/types.ts`; `mocks/index.ts` exports every query and function below with the same name, input, and return type. Change all three together. Screens import from `lib/supabase` (`index.ts`), which serves `mocks/` or the real wrappers in `queries.ts` depending on `NEXT_PUBLIC_DATA_SOURCE`; a compile-time check keeps their signatures identical. The wrappers are browser-only: call them from client components so they run with the signed-in user's session.
 
-_Last updated: 2026-11-24_
+_Last updated: 2026-11-30_
 
 ---
 
@@ -49,6 +49,7 @@ One row per signed-in user. Created on first sign-in.
 | staff_pin | text | 4 digits, stored hashed. Set only by `set-pin`; never returned by any query |
 | redemption_mode | text | `sticker` (default) or `staff_scan` |
 | is_truck | boolean | |
+| tags | text[] | Dietary tags for the map filters: any of `halal`, `vegetarian`, `vegan` (check constraint); default `{}`. Owners set them in the dashboard (`saveBusiness`); only `supabase/seed.sql` tags demo businesses. Readable by everyone; updates are owner-only (`businesses_update_owner`). Migration `20261130000000_business_tags.sql` |
 
 ### `business_members`
 Links owner and staff accounts to a business. Needed for staff-scan mode and for RLS on business data.
@@ -143,7 +144,7 @@ Stretch goal (possible future implementation); not built for the MVP.
 
 Moses owns `lib/supabase/` and writes the wrappers; the owner listed writes the SQL behind it.
 
-`getDealsNearby` calls `deals_nearby(lat float8, lng float8, radius_m int, open_now boolean default false, has_deals boolean default false)`, which returns `DealCard` rows through the `nearby_deal_card` composite type (`live_until` is the exact current window end, in campus time). Migration `20261102000000_nearby_and_truck_location.sql` implements it (#88). Inputs require finite coordinates and a radius of 1–50,000 metres. It is security-invoker, uses PostGIS geography distance, and excludes link-only deals explicitly even for owners and past redeemers. `business_is_open(hours, timezone, at_time)` handles split hours and overnight periods; malformed periods fail closed.
+`getDealsNearby` calls `deals_nearby(lat float8, lng float8, radius_m int, open_now boolean default false, has_deals boolean default false)`, which returns `DealCard` rows through the `nearby_deal_card` composite type (each row carries its business's `tags`) (`live_until` is the exact current window end, in campus time). Migration `20261102000000_nearby_and_truck_location.sql` implements it (#88). Inputs require finite coordinates and a radius of 1–50,000 metres. It is security-invoker, uses PostGIS geography distance, and excludes link-only deals explicitly even for owners and past redeemers. `business_is_open(hours, timezone, at_time)` handles split hours and overnight periods; malformed periods fail closed.
 
 | Function | Input | Returns | Used by |
 |---|---|---|---|
@@ -200,6 +201,7 @@ type BusinessPublic = {
   hours: Hours;
   logo_url: string | null;
   is_truck: boolean;
+  tags: BusinessTag[];  // "halal" | "vegetarian" | "vegan"
   open_now: boolean;
   redemption_mode: RedemptionMode;
 };
@@ -216,6 +218,7 @@ type NearbyBusiness = {
   business_name: string;
   logo_url: string | null;
   is_truck: boolean;
+  tags: BusinessTag[];
   lat: number;
   lng: number;
   distance_m: number;
@@ -350,7 +353,7 @@ type CancelClubNightResult = { ok: true; club_night_id: string } |
   { ok: false; error: "NOT_SIGNED_IN" | "NOT_OWNER" | "ALREADY_CLAIMED" | "CLUB_NIGHT_NOT_FOUND" };
 type SaveBusinessInput = Pick<BusinessPublic,
   "name" | "address" | "lat" | "lng" | "hours" | "logo_url" | "is_truck"
-> & { business_id: string };
+> & { business_id: string; tags?: BusinessTag[] };  // omitted tags stay as they are
 type BusinessInputErrors = Partial<Record<keyof SaveBusinessInput, string>>;
 ```
 

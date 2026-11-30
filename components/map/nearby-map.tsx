@@ -106,7 +106,7 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
   }, []);
 
   // Frame campus and the Grove spots (zoom 13.5–16), clear of the floating controls and, on a
-  // phone, the bottom sheet (46dvh + the 57px tab bar). Refits when the origin changes, when
+  // phone, the bottom sheet at peek (22% of the screen) and the legend above it. Refits when the origin changes, when
   // the first spots arrive, and when the locate button asks (fitKey); not on filter changes.
   const fitted = useRef<string | null>(null);
   useEffect(() => {
@@ -119,7 +119,7 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
     const lngs = points.map((p) => p.lng);
     const lats = points.map((p) => p.lat);
     const desktop = window.matchMedia("(min-width: 1024px)").matches;
-    const padding = desktop ? { top: 120, bottom: 64, left: 64, right: 64 } : { top: 184, bottom: Math.round(window.innerHeight * 0.46) + 81, left: 48, right: 48 };
+    const padding = desktop ? { top: 120, bottom: 64, left: 64, right: 64 } : { top: 150, bottom: Math.round(window.innerHeight * 0.22) + 60, left: 40, right: 40 };
     const bounds: [[number, number], [number, number]] = [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]];
     const camera = map.current.cameraForBounds(bounds, { padding, maxZoom: 16 });
     // Ease to the middle of the spots with the same padding, so the open area stays centered
