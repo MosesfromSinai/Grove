@@ -41,5 +41,22 @@ export function PinEntry({ deal, onRedeemed }: { deal: DealDetail; onRedeemed: (
     }
   }
 
-  return null; // form markup follows
+  return (
+    <form onSubmit={submit} className="flex flex-col gap-4">
+      <fieldset className="flex justify-center gap-3">
+        <legend className="sr-only">Store PIN</legend>
+        {digits.map((digit, i) => (
+          <input key={i} ref={(el) => { boxes.current[i] = el; }} aria-label={`PIN digit ${i + 1}`} type="password" inputMode="numeric" autoComplete="off"
+            maxLength={i === 0 ? 4 : 1} value={digit} onChange={(e) => type(i, e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Backspace" && !digit && i > 0) boxes.current[i - 1]?.focus(); }}
+            className={`h-[68px] w-[60px] rounded-2xl border-2 bg-surface text-center text-[28px] font-extrabold text-ink outline-none focus:border-green ${digit ? "border-green" : "border-border-strong"}`} />
+        ))}
+      </fieldset>
+      {error && <p role="alert" className="text-center text-sm font-semibold text-brown">{error === "FAILED" ? "Something went wrong. Try again." : errorMessages[error]}</p>}
+      <button type="submit" disabled={busy || pin.length !== 4}
+        className="flex h-14 items-center justify-center rounded-2xl bg-green font-extrabold text-white disabled:opacity-50">
+        {busy ? "Checking…" : "Confirm and redeem"}
+      </button>
+    </form>
+  );
 }
