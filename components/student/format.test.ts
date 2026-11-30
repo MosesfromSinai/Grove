@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { countdownLabel, nightDateLabel, redemptionWhenLabel, timeWindowLabel, untilLabel } from "./format";
+import { countdownLabel, dealRunsLabel, timeLabel, nightDateLabel, redemptionWhenLabel, timeWindowLabel, untilLabel } from "./format";
 
 test("night dates read as written, whatever the phone's timezone", () => {
   expect(nightDateLabel("2026-11-10")).toBe("Tue, Nov 10");
@@ -32,4 +32,13 @@ test("deal cards count down in h:mm:ss and say when the window ends, campus time
   expect(countdownLabel("2026-11-09T19:00:00Z", now)).toBe("Ending now");
   expect(untilLabel("2026-11-09T23:00:00Z")).toBe("Until 3 PM");
   expect(untilLabel("2026-11-09T22:30:00Z")).toBe("Until 2:30 PM");
+});
+
+test("deal page time labels", () => {
+  expect(timeLabel("11:00")).toBe("11 AM");
+  expect(timeLabel("14:30")).toBe("2:30 PM");
+  const now = Date.parse("2026-11-09T19:00:00Z"); // 11 AM campus time, Monday
+  expect(dealRunsLabel({ active_days: ["mon", "tue"], daily_start: "14:00", daily_end: "17:00", starts_at: "2026-11-01T00:00:00Z", ends_at: null }, now)).toBe("Runs Mon, Tue, 2 PM – 5 PM");
+  expect(dealRunsLabel({ active_days: null, daily_start: null, daily_end: null, starts_at: "2026-11-09T18:00:00Z", ends_at: "2026-11-09T23:00:00Z" }, now)).toBe("Runs today, 10 AM – 3 PM");
+  expect(dealRunsLabel({ active_days: null, daily_start: null, daily_end: null, starts_at: "2026-11-09T18:00:00Z", ends_at: "2026-11-11T23:00:00Z" }, now)).toBe("Runs until Wed, Nov 11, 3 PM");
 });

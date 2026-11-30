@@ -70,3 +70,28 @@ export function untilLabel(endIso: string): string {
   const { label, half } = clock(campusClock(new Date(endIso)).time);
   return `Until ${label} ${half}`;
 }
+
+// "11:00" -> "11 AM", "14:30" -> "2:30 PM" (campus-local strings, as written).
+export function timeLabel(hhmm: string): string {
+  const { label, half } = clock(hhmm);
+  return `${label} ${half}`;
+}
+
+// Today's opening hours in campus time, like "11 AM – 9 PM"; null when closed all day.
+export function hoursTodayLabel(hours: Partial<Record<string, [string, string][]>>, nowMs: number): string | null {
+  const periods = hours[campusClock(new Date(nowMs)).weekday] ?? [];
+  if (!periods.length) return null;
+  return periods.map(([open, close]) => `${timeLabel(open)} – ${timeLabel(close)}`).join(", ");
+}
+
+// When a deal runs, for the deal page: "Today, 11 AM – 3 PM" for repeating deals,
+// otherwise its end ("Until Nov 30, 3 PM" or "Until 3 PM" today).
+export function dealRunsLabel(deal: { active_days: string[] | null; daily_start: string | null; daily_end: string | null; starts_at: string; ends_at: string | null }, nowMs: number): string {
+  if (deal.active_days && deal.daily_start && deal.daily_end) return `Runs ${deal.active_days.map((d) => d[0].toUpperCase() + d.slice(1)).join(", ")}, ${timeLabel(deal.daily_start)} – ${timeLabel(deal.daily_end)}`;
+  if (!deal.ends_at) return "Runs until the owner ends it";
+  const end = campusClock(new Date(deal.ends_at));
+  const today = campusClock(new Date(nowMs)).date;
+  const start = campusClock(new Date(deal.starts_at));
+  if (end.date === today) return start.date === today ? `Runs today, ${timeLabel(start.time)} – ${timeLabel(end.time)}` : `Runs until ${timeLabel(end.time)} today`;
+  return `Runs until ${nightDateLabel(end.date)}, ${timeLabel(end.time)}`;
+}
