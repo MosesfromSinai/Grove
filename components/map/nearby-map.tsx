@@ -58,10 +58,6 @@ export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
           zoom: 14,
         });
         map.current = instance;
-        instance.addControl(
-          new mapboxgl.NavigationControl({ showCompass: false }),
-          "top-right",
-        );
         instance.on("load", () => {
           if (cancelled) return;
           window.clearTimeout(timeout);
@@ -163,7 +159,6 @@ export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
           <p className="grove-map-notice">
             Pin preview · Map tiles unavailable
           </p>
-          <span className="grove-map-north">N ↑</span>
           <span className="grove-map-center">
             <MapPin size={20} aria-hidden="true" />
             Search center
@@ -187,9 +182,6 @@ export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
               <span className="grove-map-pinTail" />
             </button>
           ))}
-          <p className="grove-map-caption">
-            Approximate positions. Browse all spots below.
-          </p>
         </div>
       ) : (
         !ready && (

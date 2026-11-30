@@ -1,9 +1,8 @@
+/* Full-bleed map behind the floating controls and the bottom sheet (canvas screen 3). */
 .grove-map-frame {
-  position: relative;
-  height: clamp(320px, 48vh, 500px);
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-card);
   background: var(--color-bg-student);
 }
 .grove-map-canvas,
@@ -25,23 +24,16 @@
 .grove-map-notice {
   position: absolute;
   z-index: 1;
-  top: 12px;
-  left: 12px;
-  max-width: calc(100% - 60px);
+  top: 36%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
   border-radius: 12px;
   padding: 8px 10px;
   background: var(--color-surface);
   color: var(--color-ink-muted);
   font-size: 12px;
   box-shadow: var(--shadow-card);
-}
-.grove-map-north {
-  position: absolute;
-  top: 18px;
-  right: 14px;
-  color: var(--color-green-dark);
-  font-size: 12px;
-  font-weight: 700;
 }
 .grove-map-center {
   position: absolute;
@@ -128,20 +120,6 @@
 .grove-map-previewPin {
   position: absolute;
   transform: translate(-50%, -100%);
-}
-.grove-map-caption {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100% - 24px);
-  border-radius: 12px;
-  padding: 8px 10px;
-  background: var(--color-surface);
-  font-size: 12px;
-  color: var(--color-ink-muted);
-  text-align: center;
 }
 .grove-map-origin {
   display: block;
