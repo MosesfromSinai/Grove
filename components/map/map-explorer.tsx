@@ -113,6 +113,29 @@ export function MapExplorer() {
           </div>
         </div>
 
+        <PlacesSheet snap={snap} onSnap={setSnap} onHeight={setSheetPx} busy={result.loading}
+          header={
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="text-lg whitespace-nowrap">Around {located ? "you" : "campus"} <span className="font-sans text-sm font-semibold text-ink-muted">· {result.loading ? "…" : `${spots.length} spots`}</span></h2>
+              {located && <button type="button" onClick={location.useCampus} className="min-h-11 text-sm font-bold whitespace-nowrap text-green-dark">Use campus</button>}
+            </div>
+          }>
+          {selected ? (
+            <PinDetails business={selected} onClose={() => setSelectedId(null)} />
+          ) : result.error ? (
+            <div role="alert" className="py-4">
+              <p>We couldn&apos;t load nearby places.</p>
+              <button type="button" onClick={() => setRetry((value) => value + 1)} className="mt-1 min-h-11 font-bold text-green-dark underline">Try again</button>
+            </div>
+          ) : !result.loading && spots.length === 0 ? (
+            <div className="py-4">
+              <p className="text-ink-muted">No spots match right now. Try fewer filters.</p>
+              <button type="button" onClick={() => setFilters(NO_FILTERS)} className="mt-1 min-h-11 font-bold text-green-dark underline">Clear filters</button>
+            </div>
+          ) : (
+            <SpotList spots={spots} onSelect={select} />
+          )}
+        </PlacesSheet>
       </div>
     </div>
   );
