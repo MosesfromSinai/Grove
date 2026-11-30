@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { Logo } from "@/components/brand/logo";
 
 function Icon({ children }: { children: ReactNode }) {
   return (
@@ -56,32 +57,42 @@ const tabs = [
   },
 ];
 
+// Phone: a bottom tab bar (57px tall; the map sheet sits just above it).
+// Desktop (1024px+): a top bar with the logo and the same links.
 export function BottomNav() {
   const pathname = usePathname();
+  const isActive = (href: string) => pathname.startsWith(href);
   return (
-    <nav
-      aria-label="Main"
-      className="fixed bottom-0 left-1/2 z-20 w-full max-w-md -translate-x-1/2 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)]"
-    >
-      <ul className="flex px-2 py-1.5">
-        {tabs.map((tab) => {
-          const active = pathname.startsWith(tab.href);
-          return (
+    <>
+      <nav aria-label="Main" className="fixed bottom-0 left-1/2 z-30 w-full max-w-md -translate-x-1/2 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <ul className="flex px-2 py-1.5">
+          {tabs.map((tab) => (
             <li key={tab.href} className="flex-1">
-              <Link
-                href={tab.href}
-                aria-current={active ? "page" : undefined}
-                className={`mx-auto flex min-h-11 w-full flex-col items-center justify-center gap-0.5 rounded-pill px-3 text-xs font-semibold ${
-                  active ? "bg-green-tint text-green-dark" : "text-ink-nav"
-                }`}
-              >
+              <Link href={tab.href} aria-current={isActive(tab.href) ? "page" : undefined}
+                className={`mx-auto flex min-h-11 w-full flex-col items-center justify-center gap-0.5 rounded-pill px-3 text-xs font-semibold ${isActive(tab.href) ? "bg-green-tint text-green-dark" : "text-ink-nav"}`}>
                 {tab.icon}
                 {tab.label}
               </Link>
             </li>
-          );
-        })}
-      </ul>
-    </nav>
+          ))}
+        </ul>
+      </nav>
+      <header className="fixed inset-x-0 top-0 z-30 hidden h-16 items-center justify-between border-b border-border bg-surface px-6 lg:flex">
+        <Link href="/map" aria-label="Grove home" className="rounded-button focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green"><Logo /></Link>
+        <nav aria-label="Main">
+          <ul className="flex gap-1">
+            {tabs.map((tab) => (
+              <li key={tab.href}>
+                <Link href={tab.href} aria-current={isActive(tab.href) ? "page" : undefined}
+                  className={`flex min-h-11 items-center gap-2 rounded-pill px-4 text-sm font-bold ${isActive(tab.href) ? "bg-green-tint text-green-dark" : "text-ink-nav hover:text-ink"}`}>
+                  {tab.icon}
+                  {tab.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+    </>
   );
 }
