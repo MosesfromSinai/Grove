@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { getDeal, liveUntil, type DealDetail } from "@/lib/supabase";
 import { BackButton } from "@/components/student/back-button";
+import { useSignedIn } from "@/components/student/use-signed-in";
 import { countdownLabel, dealRunsLabel, hoursTodayLabel } from "@/components/student/format";
 
 export default function DealPage() {
@@ -66,6 +67,7 @@ function DealView({ deal }: { deal: DealDetail }) {
   const until = deal.status === "live" ? liveUntil(deal, new Date(now)) : null;
   const hours = hoursTodayLabel(deal.business.hours, now);
   const canRedeem = deal.status === "live" && !deal.redeemed_today;
+  const signedIn = useSignedIn();
   const left = until ? countdownLabel(until, now) : null; // "2:19 left", "8d left" or "Ending now"
   const leftValue = left?.endsWith(" left") ? left.slice(0, -5) : null;
 
@@ -119,7 +121,14 @@ function DealView({ deal }: { deal: DealDetail }) {
       </div>
 
       <div className="fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-md flex-col gap-2 border-t border-border bg-bg-student px-5 pt-3.5 pb-4 lg:static lg:mt-6 lg:max-w-none lg:border-0 lg:bg-transparent lg:px-0">
-        {canRedeem ? (
+        {canRedeem && signedIn === false ? (
+          <>
+            <Link href={`/sign-in?next=${encodeURIComponent(`/deals/${deal.id}`)}`} className="flex h-[60px] items-center justify-center rounded-[18px] bg-ink font-heading text-xl font-extrabold text-white">
+              Sign in to redeem
+            </Link>
+            <p className="text-center text-[13px] text-ink-muted">Use your @ucr.edu email. You&apos;ll come right back to this deal.</p>
+          </>
+        ) : canRedeem ? (
           <>
             <Link href={`/scan?deal=${deal.id}`} className="flex h-[60px] items-center justify-center gap-2.5 rounded-[18px] bg-orange font-heading text-xl font-extrabold text-ink shadow-[0_8px_20px_rgba(255,138,31,0.35)] lg:hidden">
               <svg {...icon} width={22} height={22} strokeWidth={2.4}><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 12h10" /></svg>

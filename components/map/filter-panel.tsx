@@ -22,14 +22,18 @@ type Props = { filters: MapFilters; onChange: (next: MapFilters) => void; onClos
 const DESKTOP = "(min-width: 1024px)";
 const subscribe = (change: () => void) => {
   const media = window.matchMedia(DESKTOP);
-  media.addEventListener("change", change);
-  return () => media.removeEventListener("change", change);
+  media.addEventListener?.("change", change); // older Safari and test stubs may lack it
+  return () => media.removeEventListener?.("change", change);
 };
+
+export function useIsDesktop(): boolean {
+  return useSyncExternalStore(subscribe, () => window.matchMedia(DESKTOP).matches, () => false);
+}
 
 export function FilterPanel({ filters, onChange, onClose, count }: Props) {
   // Desktop: a popover anchored under the pill. Phone: a bottom sheet portaled to <body> so it
   // sits above the places sheet and the tab bar instead of inside the map's overlay layer.
-  const desktop = useSyncExternalStore(subscribe, () => window.matchMedia(DESKTOP).matches, () => false);
+  const desktop = useIsDesktop();
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     panel.current?.focus();

@@ -10,7 +10,8 @@ import { getDealsNearby } from "@/lib/supabase";
 import { Logo } from "@/components/brand/logo";
 import { activeFilterCount, filterSpots, groupNearbyBusinesses, NEARBY_RADIUS_M, NO_FILTERS, UCR_CENTER, WALKING_RADIUS_M, type MapBusiness, type MapFilters } from "@/lib/geo/nearby";
 import { useLocation } from "@/lib/geo/use-location";
-import { FilterPanel } from "./filter-panel";
+import { FilterPanel, useIsDesktop } from "./filter-panel";
+import { QuickChips } from "./quick-chips";
 import { NearbyMap } from "./nearby-map";
 import { PinDetails } from "./pin-details";
 import { PlacesSheet, type Snap } from "./places-sheet";
@@ -22,12 +23,6 @@ const locationNotes: Partial<Record<string, string>> = {
   unavailable: "Your location is unavailable. Showing campus.",
   timeout: "Location took too long. Showing campus. Try again.",
 };
-const quickChips = [
-  { key: "openNow", label: "Open now" },
-  { key: "hasDeals", label: "Has deals" },
-  { key: "halal", label: "Halal" },
-  { key: "vegetarian", label: "Vegetarian" },
-] as const;
 const pill = "rounded-pill bg-surface shadow-card";
 
 export function MapExplorer() {
@@ -70,34 +65,40 @@ export function MapExplorer() {
   const note = locationNotes[location.status];
   const select = useCallback((id: string) => { setSelectedId(id); setSnap("half"); }, []);
   const closePanel = useCallback(() => setPanelOpen(false), []);
+  const toggle = useCallback((key: keyof MapFilters) => setFilters((previous) => ({ ...previous, [key]: !previous[key] })), []);
+  const desktop = useIsDesktop();
+  // The Filters pill sits in the phone overlay or the desktop toolbar; only the visible one
+  // opens the panel (a bottom sheet on phones, a popover under the pill on desktop).
+  const filtersButton = (owns: boolean) => (
+    <div className="pointer-events-auto relative ml-auto shrink-0">
+      <button type="button" onClick={() => setPanelOpen(true)} aria-haspopup="dialog" aria-expanded={panelOpen && owns}
+        className={`${pill} flex min-h-11 items-center gap-2 px-4 text-sm font-bold whitespace-nowrap text-ink`}>
+        <SlidersHorizontal size={16} className="text-green" aria-hidden="true" />Filters
+        {count > 0 && <span className="flex size-5 items-center justify-center rounded-full bg-green text-xs font-extrabold text-white" aria-label={`${count} on`}>{count}</span>}
+      </button>
+      {panelOpen && owns && <FilterPanel filters={filters} onChange={setFilters} onClose={closePanel} count={count} />}
+    </div>
+  );
 
   return (
     <div style={{ "--grove-sheet": `${sheetPx}px` } as React.CSSProperties} className="fixed inset-0 z-0 overflow-hidden bg-student lg:top-[72px] lg:overflow-auto">
       {/* Desktop: a 1280px container with the map card on the left and a 380px list card. */}
       <div className="h-full lg:mx-auto lg:flex lg:min-h-[608px] lg:max-w-[1280px] lg:gap-6 lg:p-6">
-        <div className="absolute inset-x-0 top-0 bottom-[calc(57px+env(safe-area-inset-bottom))] lg:relative lg:inset-auto lg:min-w-0 lg:flex-1 lg:overflow-hidden lg:rounded-card lg:border lg:border-border lg:shadow-card">
+        <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-3">
+        <div className="hidden items-center gap-2 lg:flex">
+          <QuickChips filters={filters} onToggle={toggle} className="flex-1" />
+          {filtersButton(desktop)}
+        </div>
+        <div className="absolute inset-x-0 top-0 bottom-[calc(57px+env(safe-area-inset-bottom))] lg:relative lg:inset-auto lg:min-h-0 lg:flex-1 lg:overflow-hidden lg:rounded-card lg:border lg:border-border lg:shadow-card">
           <NearbyMap center={location.coordinates} fitKey={fitKey} businesses={spots} selectedId={selected?.id ?? null} onSelect={select} />
 
+          {/* Phone: logo and Filters on top, quick chips below. Desktop uses the toolbar above. */}
           <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-2.5 pt-[max(12px,env(safe-area-inset-top))] lg:inset-x-4 lg:top-4 lg:pt-0">
-            <div className="flex items-center justify-between gap-2 px-4 lg:px-0">
-              <span className={`${pill} pointer-events-auto py-1.5 pr-4 pl-1.5 lg:hidden`}><Logo /></span>
-              <div className="pointer-events-auto relative ml-auto">
-                <button type="button" onClick={() => setPanelOpen(true)} aria-haspopup="dialog" aria-expanded={panelOpen}
-                  className={`${pill} flex min-h-11 items-center gap-2 px-4 text-sm font-bold whitespace-nowrap text-ink`}>
-                  <SlidersHorizontal size={16} className="text-green" aria-hidden="true" />Filters
-                  {count > 0 && <span className="flex size-5 items-center justify-center rounded-full bg-green text-xs font-extrabold text-white" aria-label={`${count} on`}>{count}</span>}
-                </button>
-                {panelOpen && <FilterPanel filters={filters} onChange={setFilters} onClose={closePanel} count={count} />}
-              </div>
+            <div className="flex items-center justify-between gap-2 px-4 lg:hidden">
+              <span className={`${pill} pointer-events-auto py-1.5 pr-4 pl-1.5`}><Logo /></span>
+              {filtersButton(!desktop)}
             </div>
-            <div role="group" aria-label="Quick filters" className="pointer-events-auto flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mr-36 lg:px-0">
-              {quickChips.map(({ key, label }) => (
-                <button key={key} type="button" aria-pressed={filters[key]} onClick={() => setFilters((previous) => ({ ...previous, [key]: !previous[key] }))}
-                  className={`flex min-h-11 shrink-0 items-center rounded-pill border px-4 text-sm font-bold whitespace-nowrap shadow-card ${filters[key] ? "border-green bg-green text-white" : "border-border bg-surface text-ink"}`}>
-                  {label}
-                </button>
-              ))}
-            </div>
+            <QuickChips filters={filters} onToggle={toggle} className="pointer-events-auto lg:hidden" />
             {note && <p role="status" className={`${pill} mx-4 self-start px-3 py-1.5 text-xs text-ink-muted lg:mx-0`}>{note}</p>}
           </div>
 
@@ -111,6 +112,8 @@ export function MapExplorer() {
               <LocateFixed size={20} aria-hidden="true" />
             </button>
           </div>
+        </div>
+
         </div>
 
         <PlacesSheet snap={snap} onSnap={setSnap} onHeight={setSheetPx} busy={result.loading}
