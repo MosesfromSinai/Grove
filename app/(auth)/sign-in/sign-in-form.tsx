@@ -32,33 +32,37 @@ export default function SignInForm() {
     });
   }
 
-  // Layout follows docs/design/mockups/Main.dc.html: green hero with floating food tiles and the
-  // deal pill, the cream wordmark and slogan, then the cream sign-in sheet.
+  // Layout follows docs/design/mockups/Main.dc.html as normal flowing layout: tiles, then the
+  // wordmark and slogan, then the sheet, so nothing overlaps at any height. On desktop the hero
+  // fills the left half and the sign-in panel is centered on the right.
   const tile = "grove-float absolute flex items-center justify-center rounded-[22px] shadow-[0_10px_24px_rgba(0,0,0,0.18)]";
   return (
     <>
-      <div className="relative min-h-[420px] flex-1">
-        <span className="absolute -top-[70px] -left-[90px] size-[300px] rounded-full bg-green" aria-hidden="true" />
-        <span className="absolute top-[250px] -right-[60px] size-[200px] rounded-full bg-green" aria-hidden="true" />
-        <span className={`${tile} top-[92px] left-[34px] size-[72px] -rotate-[8deg] rounded-[24px] bg-peach`} style={{ animationDuration: "4s" }} aria-hidden="true"><TacoArt /></span>
-        <span className={`${tile} top-[70px] right-[40px] size-16 rotate-[10deg] bg-green-tint`} style={{ animationDuration: "5s" }} aria-hidden="true"><DrinkArt /></span>
-        <span className={`${tile} top-[196px] right-[70px] size-[68px] -rotate-[6deg] bg-peach-deep`} aria-hidden="true"><PizzaArt /></span>
-        <span className="absolute top-[214px] left-[44px] flex -rotate-[4deg] items-center gap-1.5 rounded-pill bg-orange px-3.5 py-2 text-sm font-extrabold text-ink shadow-[0_10px_24px_rgba(0,0,0,0.18)]" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>
-          Free drink with any meal
-        </span>
-        <div className="absolute inset-x-7 top-[300px] flex flex-col gap-3">
+      <div className="relative flex flex-1 flex-col overflow-hidden px-7 pt-[max(16px,env(safe-area-inset-top))] pb-10 lg:min-h-dvh lg:justify-center lg:px-16">
+        <span className="absolute -top-[70px] -left-[90px] size-[300px] rounded-full bg-green lg:size-[460px]" aria-hidden="true" />
+        <span className="absolute top-[250px] -right-[60px] size-[200px] rounded-full bg-green lg:top-auto lg:-bottom-20 lg:size-[340px]" aria-hidden="true" />
+        <div className="relative h-[200px] shrink-0 lg:absolute lg:inset-0 lg:h-auto" aria-hidden="true">
+          <span className={`${tile} top-[30px] left-[6px] size-[72px] -rotate-[8deg] rounded-[24px] bg-peach lg:top-[14%] lg:left-[14%] lg:scale-125`} style={{ animationDuration: "4s" }}><TacoArt /></span>
+          <span className={`${tile} top-[8px] right-[12px] size-16 rotate-[10deg] bg-green-tint lg:top-[12%] lg:right-[16%] lg:scale-125`} style={{ animationDuration: "5s" }}><DrinkArt /></span>
+          <span className={`${tile} top-[124px] right-[42px] size-[68px] -rotate-[6deg] bg-peach-deep lg:top-auto lg:right-[20%] lg:bottom-[14%] lg:scale-125`}><PizzaArt /></span>
+          <span className="absolute top-[142px] left-[16px] flex -rotate-[4deg] items-center gap-1.5 rounded-pill bg-orange px-3.5 py-2 text-sm font-extrabold whitespace-nowrap text-ink shadow-[0_10px_24px_rgba(0,0,0,0.18)] lg:top-auto lg:bottom-[22%] lg:left-[12%]">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>
+            Free drink with any meal
+          </span>
+        </div>
+        <div className="relative mt-6 flex flex-col gap-3 lg:mt-0 lg:items-center lg:text-center">
           <div className="flex items-center gap-3">
-            <span className="flex size-14 items-center justify-center rounded-full bg-bg-student" aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="text-green"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14" /><path d="M5 19 13 11" /></svg>
+            <span className="flex size-[clamp(44px,14vw,56px)] shrink-0 items-center justify-center rounded-full bg-bg-student lg:size-20" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="size-[54%] text-green"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14" /><path d="M5 19 13 11" /></svg>
             </span>
-            <span className="font-heading text-[64px] leading-none font-extrabold tracking-[-2.5px] text-bg-student">grove</span>
+            <span className="font-heading text-[clamp(48px,16vw,64px)] leading-none font-extrabold tracking-[-2.5px] text-bg-student lg:text-[96px] lg:tracking-[-3.5px]">grove</span>
           </div>
-          <p className="font-heading text-[26px] leading-[1.15] font-bold tracking-[-0.5px] text-orange-light">Where food finds its campus.</p>
+          <p className="max-w-[18ch] font-heading text-[clamp(22px,7vw,26px)] leading-[1.15] font-bold tracking-[-0.5px] text-orange-light lg:max-w-none lg:text-[34px]">Where Small Kitchens Find Big Crowds.</p>
         </div>
       </div>
-      <section aria-label="Sign in" className="flex flex-col gap-4 rounded-t-[32px] bg-bg-student px-6 pt-8 pb-10">
-        <h1 className="text-[26px] leading-[1.15] tracking-[-0.5px]">Deals from the spots around campus, made for students.</h1>
+      <section aria-label="Sign in" className="rounded-t-[32px] bg-bg-student px-6 pt-8 pb-[calc(40px+env(safe-area-inset-bottom))] lg:flex lg:min-h-dvh lg:flex-col lg:justify-center lg:rounded-none lg:px-12">
+        <div className="mx-auto flex w-full max-w-[440px] flex-col gap-4">
+        <h1 className="text-[26px] leading-[1.15] tracking-[-0.5px] lg:text-[34px]">Deals from the spots around campus, made for students.</h1>
         {errorMessage && <p role="alert" className="text-sm text-destructive">{errorMessage}</p>}
         <button
           onClick={handleSignIn}
@@ -72,6 +76,7 @@ export default function SignInForm() {
           Use your @ucr.edu email.
         </p>
         <p className="mt-2 text-center text-xs leading-normal text-ink-fine">Restaurant owners: sign in with the Google account Grove invited.</p>
+        </div>
       </section>
     </>
   );
