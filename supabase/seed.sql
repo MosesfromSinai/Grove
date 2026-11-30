@@ -54,6 +54,16 @@ select id, owner_id, name, 'c0000000-0000-4000-8000-000000000001',
   address, hours, qr_slug, redemption_mode, is_truck
 from seed_businesses;
 
+-- Demo tags for the map filters (seed businesses only; real owners set their own tags).
+update public.businesses b set tags = t.tags
+from (values
+  ('saffron-street-halal', array['halal']),
+  ('verde-bowl', array['vegetarian', 'vegan']),
+  ('tia-rosas-tamales', array['vegetarian']),
+  ('pepper-tree-pizza', array['vegetarian'])
+) t(qr_slug, tags)
+where b.qr_slug = t.qr_slug;
+
 insert into public.business_members (business_id, user_id, email, role)
 select b.id, b.owner_id, a.email, 'owner' from seed_businesses b join seed_accounts a on a.id = b.owner_id
 union all
