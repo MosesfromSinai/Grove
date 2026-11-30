@@ -27,6 +27,9 @@ How each session catches up on this file: `CLAUDE.md` → Session protocol, step
 - **2026-10-08:** Professor approved the reframed idea: campus marketing platform for food businesses near campuses.
 
 ## Moses
+- **2026-12-01:** **Decision** (affects Hikaru, Edward, Celso, Adolfo): Moses overrode ownership for phone and desktop fixes: map sheet with snap points, Filters with dietary tags, Near campus removed, back buttons, desktop sign-in, slogan changed to "Where Small Kitchens Find Big Crowds."
+- **2026-12-01:** **Decision** (affects everyone): businesses have a tags column (halal, vegetarian, vegan) set by owners in the dashboard.
+- **2026-12-01:** Fixed students landing on Deals: the CDN had cached `/`'s signed-out redirect to `/feed` and served it to everyone. `proxy.ts` now routes `/` per request (`private, no-store`).
 - **2026-11-30:** **Decision** (affects Celso, Edward, Hikaru, Adolfo): Moses overrode ownership to match the remaining screens to the canvas, added mockup sources in docs/design/mockups, replaced the PWA icons with the new leaf, and polished the desktop map.
 - **2026-11-29:** **Decision** (affects Hikaru, Edward, Celso, Adolfo): Moses overrode file ownership to match the student app to the canvas. Students land on the map, the map, deals and profile screens now match the mockups, a shared logo was added, test businesses are hidden, and the student app has a desktop layout.
 - **2026-11-24:** Stats 7-day/30-day range buttons are now 44px tall (`min-h-11`), meeting the touch-target rule (Adolfo's #80 finding).
