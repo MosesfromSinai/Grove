@@ -2,7 +2,7 @@
 
 The project's live memory. Read this first every session. Overwrite it (don't append) whenever the current state changes, so it always describes **now**. History goes in `LOG.md`, not here.
 
-_Last updated: 2026-11-24 by Moses_
+_Last updated: 2026-11-29 by Moses_
 
 ---
 
@@ -57,6 +57,7 @@ Student app (feed, map, deal page, scanner, PIN backup, sticker page, club night
 - Stale branches deleted (2026-11-24): Adolfo's `adolfo/business-stats`, `adolfo/club-night-results` and `adolfo/deal-sharing` (superseded by #152, #153 and #154); Edward's `edward/scanner-PIN-backup-and-sticker-page` (PR #139 merged; its extra LOG lines are already on main); and the merged `adolfo/counter-sticker`, `adolfo/dashboard-data`, `adolfo/dashboard-review`, `adolfo/open-club-nights`, `adolfo/overview`, `adolfo/redemption-settings`, `hikaru/food-trucks-and-pwa` and `TheEdwardVan-patch-1`. Kept: `adolfo/deal-share-recovery`, `adolfo/staff-management`, `adolfo/staff-scanner` (work not on main) and `hikaru/push-notifications` (#163).
 - Adolfo's `adolfo/deal-share-recovery` merged (2026-11-24, `moses/adolfo-share-fix`): `components/business/deal-share.tsx` and its test take his QR recovery fix (#81); `components/business/render-sticker.ts` line 1 reads "Scan in Grove"; `docs/team/adolfo.md` keeps main's content plus his #80/#81 acceptance table and a condensed Nov 22 entry; his LOG section's 27 step-by-step Nov 19–22 lines are condensed to three. Branch deleted after merge.
 - Adolfo's `components/business/business-stats.tsx` (2026-11-24, `moses/stats-touch-target`): range buttons `min-h-10` → `min-h-11` (44px touch target).
+- Student app matched to the canvas (2026-11-29, `moses/match-mockups`, Moses overrode file ownership): signed-in students land on `/map` (`app/page.tsx`, Celso's `app/(auth)/auth/callback/route.ts`); Hikaru's `components/map/*` and `lib/geo/nearby.ts` (full-screen map, floating controls, bottom sheet / desktop panel, miles, `[test]` businesses hidden); Edward's `app/(student)/layout.tsx`, `deals/[id]`, `scan`, `pin`, `components/student/feed.tsx`, `deal-card.tsx`, `format.ts`, `bottom-nav.tsx`, `profile.tsx`, `phone-only.tsx` (desktop top bar and 720px column, phone-only redeem, Around campus empty state); Hikaru's `components/pwa/install-guide.tsx` (Profile-only card); Celso's `app/(auth)/sign-in/sign-in-form.tsx` and Adolfo's `components/business/dashboard-shell.tsx` (shared `components/brand/logo.tsx`).
 
 ## Pilot owner setup (Moses, by hand)
 
