@@ -1,4 +1,5 @@
 import { validImage } from "./image-input";
+import { BUSINESS_TAGS } from "./types";
 import type { BusinessInputErrors, Hours, SaveBusinessInput, Weekday } from "./types";
 
 export const BUSINESS_DAYS: { key: Weekday; label: string }[] = [
@@ -37,5 +38,6 @@ export function validateBusinessInput(input: SaveBusinessInput):
   return { ok: true, value: {
     business_id: input.business_id, name, address, lat: input.lat, lng: input.lng,
     hours: copyHours(input.hours), logo_url: input.logo_url, is_truck: input.is_truck,
+    ...(input.tags ? { tags: BUSINESS_TAGS.filter(tag => input.tags!.includes(tag)) } : {}),
   } };
 }

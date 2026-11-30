@@ -9,6 +9,7 @@ import { validateBusinessInput } from "./business-input";
 import { validateCreateDealInput } from "./deal-input";
 import { BusinessAccessError } from "./business-errors";
 import { overviewPeriod } from "./overview-period";
+import { BUSINESS_TAGS, type BusinessTag } from "./types";
 import { validateCreateClubNight } from "./club-night-input";
 import type {
   AddStaffResult,
@@ -71,9 +72,9 @@ function one<R extends Response>(result: R): NonNullable<R["data"]> {
 
 const hhmm = (time: string | null) => (time === null ? null : time.slice(0, 5));
 
-const BUSINESS_PUBLIC = "id, name, address, lat, lng, hours, logo_url, is_truck, redemption_mode";
+const BUSINESS_PUBLIC = "id, name, address, lat, lng, hours, logo_url, is_truck, tags, redemption_mode";
 
-type BusinessRow = Pick<Tables<"businesses">, "id" | "name" | "address" | "lat" | "lng" | "hours" | "logo_url" | "is_truck" | "redemption_mode">;
+type BusinessRow = Pick<Tables<"businesses">, "id" | "name" | "address" | "lat" | "lng" | "hours" | "logo_url" | "is_truck" | "tags" | "redemption_mode">;
 
 function toBusinessPublic(b: BusinessRow): BusinessPublic {
   const hours = (b.hours ?? {}) as Hours;
@@ -86,6 +87,7 @@ function toBusinessPublic(b: BusinessRow): BusinessPublic {
     hours,
     logo_url: b.logo_url,
     is_truck: b.is_truck,
+    tags: (b.tags ?? []).filter((t): t is BusinessTag => (BUSINESS_TAGS as readonly string[]).includes(t)),
     open_now: openNow(hours),
     redemption_mode: b.redemption_mode as BusinessPublic["redemption_mode"],
   };
@@ -136,7 +138,7 @@ export async function getDealsNearby(input: {
     open_now: input.openNow ?? false,
     has_deals: input.hasDeals ?? false,
   });
-  return list(result) as DealCard[];
+  return (list(result) as DealCard[]).map((row) => ({ ...row, tags: row.tags ?? [] }));
 }
 
 // Opens a deal from its link, public or link-only, through deal_by_id().
@@ -516,6 +518,7 @@ export async function saveBusiness(input: SaveBusinessInput): Promise<SaveBusine
   const result = await db().from("businesses").update({
     name: value.name, address: value.address, location: `SRID=4326;POINT(${value.lng} ${value.lat})`,
     hours: value.hours, logo_url: value.logo_url, is_truck: value.is_truck,
+    ...(value.tags ? { tags: value.tags } : {}),
   }).eq("id", value.business_id).select(BUSINESS_PUBLIC).maybeSingle();
   if (result.error?.code === "42501" || (!result.error && !result.data)) return { ok: false, error: "NOT_OWNER" };
   return { ok: true, profile: { business: toBusinessPublic(one(result)), membership_role: "owner", pin_ready: null } };
