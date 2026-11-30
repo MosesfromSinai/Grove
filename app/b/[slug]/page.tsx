@@ -15,7 +15,7 @@ type Sticker = Awaited<ReturnType<typeof getBusinessBySlug>>;
 
 export default function StickerPage() {
   return (
-    <div className="mx-auto min-h-dvh w-full max-w-md bg-student px-4 py-6 text-ink">
+    <div>
       <Suspense fallback={<p className="pt-10 text-center text-ink-muted">Loading…</p>}>
         <StickerContent />
       </Suspense>
