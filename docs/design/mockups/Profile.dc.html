@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grove — Profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Figtree:wght@400..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#1A2019;background:#FBF7EF}
+button{font-family:inherit}
+a{color:#1E7A46}a:hover{color:#135C33}
+.noscroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FBF7EF; font-family: 'Figtree', system-ui, sans-serif; color: #1A2019">
+  <div class="noscroll" style="position: absolute; left: 0; right: 0; top: 0; bottom: 84px; overflow-y: auto; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; align-items: center; gap: 14px">
+      <span style="width: 64px; height: 64px; border-radius: 50%; background: #FFD8B0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">JR</span>
+      <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+        <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.6px; line-height: 1">Jordan Reyes</h1>
+        <span style="font-size: 14px; color: #4F564D">UC Riverside · jordan.r@ucr.edu</span>
+        <span style="align-self: flex-start; display: flex; align-items: center; gap: 4px; background: #DDF0E2; color: #135C33; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#135C33" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+          Verified student
+        </span>
+      </div>
+    </header>
+
+    <section aria-labelledby="settings-h" style="display: flex; flex-direction: column; gap: 10px">
+      <h2 id="settings-h" style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #4F564D">NOTIFICATIONS</h2>
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="width: 40px; height: 40px; border-radius: 12px; background: #FFE6CC; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A3B04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 2px">
+            <span id="alerts-label" style="font-size: 15px; font-weight: 800">Deal alerts</span>
+            <span style="font-size: 13px; color: #4F564D">{{alertSub}}</span>
+          </span>
+        </div>
+        <button role="switch" aria-checked="{{checked}}" aria-labelledby="alerts-label" onClick="{{toggle}}" style="{{track}}"><span style="width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(26,32,25,0.3)"></span></button>
+      </div>
+    </section>
+
+    <section aria-labelledby="past-h" style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between">
+        <h2 id="past-h" style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #4F564D">PAST REDEMPTIONS</h2>
+        <span style="font-size: 13px; font-weight: 700; color: #135C33">5 this month</span>
+      </div>
+      <ul style="margin: 0; padding: 4px 16px; list-style: none; background: #FFFFFF; border-radius: 20px">
+        <sc-for list="{{past}}" as="r" hint-placeholder-count="5">
+          <li style="{{r.row}}">
+            <span style="{{r.tile}}">{{r.mono}}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; min-width: 0">
+              <span style="font-size: 15px; font-weight: 800">{{r.deal}}</span>
+              <span style="font-size: 13px; color: #4F564D">{{r.biz}}</span>
+            </span>
+            <span style="font-size: 12px; font-weight: 700; color: #4F564D; text-align: right; white-space: nowrap">{{r.when}}</span>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+
+    <a href="Main.dc.html" style="height: 52px; border-radius: 16px; border: 2px solid #E3DCCB; background: #FFFFFF; color: #A3341B; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 800; box-sizing: border-box; flex-shrink: 0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A3341B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg>
+      Sign out
+    </a>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #FFFFFF; border-top: 1px solid #ECE5D6; display: flex; justify-content: space-around; align-items: flex-start; padding: 10px 24px 0; box-sizing: border-box">
+    <a href="Map.dc.html" style="width: 80px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #4F564D; font-size: 12px; font-weight: 600">
+      <span style="width: 60px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg></span>
+      <span>Map</span>
+    </a>
+    <a href="Deals.dc.html" style="width: 80px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #4F564D; font-size: 12px; font-weight: 600">
+      <span style="width: 60px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg></span>
+      <span>Deals</span>
+    </a>
+    <a href="Profile.dc.html" aria-current="page" style="width: 80px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #135C33; font-size: 12px; font-weight: 800">
+      <span style="width: 60px; height: 32px; border-radius: 16px; background: #DDF0E2; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></span>
+      <span>Profile</span>
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+var PAST = [
+  { mono: 'OP', bg: '#FFD8B0', deal: '$2 off any burrito', biz: 'Orange Peel Tacos', when: 'Today\n12:41 PM' },
+  { mono: 'NO', bg: '#D9E6FF', deal: 'Half-off gyoza with ramen', biz: 'Night Owl Noodles', when: 'Fri, Oct 16' },
+  { mono: 'BU', bg: '#E8DDFB', deal: 'Milk tea, 2nd half off', biz: 'Boba Bungalow', when: 'Wed, Oct 14' },
+  { mono: 'SS', bg: '#FFE9A8', deal: 'Free drink with platter', biz: 'Saffron Street Halal', when: 'Fri, Oct 9' },
+  { mono: 'PT', bg: '#FFD0C2', deal: '$5 slice + drink', biz: 'Pepper Tree Pizza Co.', when: 'Tue, Oct 6' }
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { alerts: true }; }
+  renderVals() {
+    var self = this, on = this.state.alerts;
+    return {
+      checked: on ? 'true' : 'false',
+      toggle: function () { self.setState({ alerts: !on }); },
+      alertSub: on ? 'On · new deals near you' : 'Off · you won’t get pinged',
+      track: 'width: 52px; height: 32px; border-radius: 16px; border: none; padding: 3px; cursor: pointer; flex-shrink: 0; display: flex; box-sizing: border-box; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#1E7A46' : '#B8B1A1'),
+      past: PAST.map(function (r, i) {
+        return { mono: r.mono, deal: r.deal, biz: r.biz, when: r.when.replace('\n', ' · '),
+          tile: 'width: 44px; height: 44px; border-radius: 14px; background: ' + r.bg + '; font-family: Bricolage Grotesque, sans-serif; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0',
+          row: 'display: flex; align-items: center; gap: 12px; padding: 12px 0; ' + (i < PAST.length - 1 ? 'border-bottom: 1px solid #F0EADC' : '') };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

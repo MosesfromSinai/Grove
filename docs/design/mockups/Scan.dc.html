@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grove — Scan to redeem</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Figtree:wght@400..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif;color:#1A2019;background:#0F1310}
+button,input{font-family:inherit}
+a{color:#FFB36B}a:hover{color:#FFD2A6}
+@keyframes groveScan{0%{translate:0 0}50%{translate:0 236px}100%{translate:0 0}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0F1310; font-family: 'Figtree', system-ui, sans-serif; color: #FFFFFF">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; filter: blur(2px)">
+    <div style="position: absolute; left: -20px; top: 60px; width: 260px; height: 150px; border-radius: 12px; background: #2A2F27"></div>
+    <div style="position: absolute; left: 30px; top: 86px; width: 150px; height: 10px; border-radius: 5px; background: #4A5244"></div>
+    <div style="position: absolute; left: 30px; top: 110px; width: 110px; height: 10px; border-radius: 5px; background: #4A5244"></div>
+    <div style="position: absolute; left: 30px; top: 134px; width: 130px; height: 10px; border-radius: 5px; background: #4A5244"></div>
+    <div style="position: absolute; right: -30px; top: 120px; width: 140px; height: 220px; border-radius: 16px; background: #3B2A1C"></div>
+    <div style="position: absolute; left: -40px; top: 560px; width: 480px; height: 320px; background: #3A2A1E"></div>
+    <div style="position: absolute; left: -40px; top: 560px; width: 480px; height: 14px; background: #5A4130"></div>
+    <div style="position: absolute; left: 250px; top: 600px; width: 90px; height: 120px; border-radius: 12px; background: #2B3A2E"></div>
+  </div>
+
+  <div aria-hidden="true" style="position: absolute; left: 110px; top: 278px; width: 170px; height: 204px; border-radius: 22px; background: #1E7A46; transform: rotate(-4deg); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; box-sizing: border-box; box-shadow: 0 10px 30px rgba(0,0,0,0.4)">
+    <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; color: #FBF7EF; line-height: 1">grove</span>
+    <span style="background: #FFFDF8; border-radius: 12px; padding: 8px; display: flex">
+      <svg width="116" height="116" viewBox="0 0 210 210"><g transform="scale(10)"><path fill="#1A2019" d="M0 0h7v7h-7zM14 0h7v7h-7zM0 14h7v7h-7zM8 1h2v1h-2zM11 1h1v2h-1zM8 3h4v1h-4zM13 2h1v3h-1zM12 5h2v1h-2zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM8 7h2v1h-2zM11 7h1v1h-1zM2 8h5v1h-5zM16 8h2v2h-2zM19 8h2v1h-2zM3 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM0 10h3v1h-3zM5 10h2v1h-2zM15 10h3v1h-3zM3 11h3v1h-3zM7 11h1v1h-1zM14 11h1v1h-1zM16 11h2v1h-2zM0 12h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM13 12h3v1h-3zM18 12h3v1h-3zM9 13h3v1h-3zM13 13h1v1h-1zM15 13h4v1h-4zM20 13h1v1h-1zM14 14h1v1h-1zM18 14h3v1h-3zM11 15h5v1h-5zM18 15h2v1h-2zM8 16h1v1h-1zM11 16h4v1h-4zM16 16h1v1h-1zM18 16h1v1h-1zM10 17h1v1h-1zM13 17h2v1h-2zM16 17h4v1h-4zM8 18h1v1h-1zM11 18h2v1h-2zM14 18h1v1h-1zM19 18h2v1h-2zM9 19h1v1h-1zM12 19h2v1h-2zM16 19h1v1h-1zM19 19h2v1h-2zM13 20h3v1h-3zM17 20h1v1h-1z"></path><path fill="#FFFDF8" d="M1 1h5v5h-5zM15 1h5v5h-5zM1 15h5v5h-5z"></path><path fill="#1A2019" d="M2 2h3v3h-3zM16 2h3v3h-3zM2 16h3v3h-3z"></path></g></svg>
+    </span>
+    <span style="font-size: 9px; font-weight: 700; color: #DDF0E2; text-align: center; line-height: 1.2">Scan in the Grove app to redeem</span>
+  </div>
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(8,10,8,0.55); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 252px, 65px 252px, 65px 512px, 325px 512px, 325px 252px, 0 252px)"></div>
+
+  <a href="Redeemed.dc.html" aria-label="Code detected. Continue to redeemed screen" style="position: absolute; left: 65px; top: 252px; width: 260px; height: 260px; display: block; border-radius: 28px; overflow: hidden">
+    <span style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-left: 5px solid #FF8A1F; border-top: 5px solid #FF8A1F; border-top-left-radius: 28px; box-sizing: border-box"></span>
+    <span style="position: absolute; right: 0; top: 0; width: 44px; height: 44px; border-right: 5px solid #FF8A1F; border-top: 5px solid #FF8A1F; border-top-right-radius: 28px; box-sizing: border-box"></span>
+    <span style="position: absolute; left: 0; bottom: 0; width: 44px; height: 44px; border-left: 5px solid #FF8A1F; border-bottom: 5px solid #FF8A1F; border-bottom-left-radius: 28px; box-sizing: border-box"></span>
+    <span style="position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border-right: 5px solid #FF8A1F; border-bottom: 5px solid #FF8A1F; border-bottom-right-radius: 28px; box-sizing: border-box"></span>
+    <span style="position: absolute; left: 16px; right: 16px; top: 12px; height: 3px; border-radius: 2px; background: #FFB36B; box-shadow: 0 0 14px 3px rgba(255,138,31,0.6); animation: groveScan 2.6s ease-in-out infinite"></span>
+  </a>
+
+  <div style="position: absolute; left: 16px; right: 16px; top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+    <a href="DealDetail.dc.html" aria-label="Close scanner" style="width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg>
+    </a>
+    <span style="display: flex; flex-direction: column; align-items: center; gap: 2px; background: rgba(255,255,255,0.14); padding: 8px 16px; border-radius: 18px; text-align: center">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.8px; color: #D9D2C2">REDEEMING</span>
+      <span style="font-size: 15px; font-weight: 800">$2 off any burrito</span>
+    </span>
+    <button aria-label="Turn on flashlight" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 6H9z"></path><path d="M9 9v11a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V9"></path><path d="M12 13v2"></path></svg>
+    </button>
+  </div>
+
+  <div style="position: absolute; left: 50%; top: 196px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; background: rgba(30,122,70,0.9); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+    Location on · at Orange Peel Tacos
+  </div>
+
+  <div style="position: absolute; left: 24px; right: 24px; top: 548px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+    <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.4px; line-height: 1.15">Scan the Grove code at the counter.</p>
+    <p style="margin: 0; font-size: 14px; color: #D9D2C2">Hold steady. It scans on its own.</p>
+  </div>
+
+  <button onClick="{{openPin}}" style="position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); height: 44px; padding: 0 16px; border: none; background: transparent; color: #FFB36B; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer; white-space: nowrap">No location? Ask staff for the store PIN.</button>
+
+  <sc-if value="{{showPin}}" hint-placeholder-val="{{false}}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(8,10,8,0.5)"></div>
+    <section role="dialog" aria-labelledby="pin-title" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FBF7EF; color: #1A2019; border-radius: 28px 28px 0 0; padding: 12px 24px 32px; display: flex; flex-direction: column; gap: 16px">
+      <div style="width: 40px; height: 4px; border-radius: 2px; background: #D9D2C2; align-self: center"></div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 id="pin-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.4px">Enter the store PIN</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4F564D">Ask the cashier at Orange Peel Tacos for their 4-digit Grove PIN.</p>
+      </div>
+      <fieldset style="border: none; margin: 0; padding: 0; display: flex; gap: 12px; justify-content: center">
+        <legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Store PIN</legend>
+        <input aria-label="PIN digit 1" inputmode="numeric" maxlength="1" value="4" style="width: 60px; height: 68px; border-radius: 16px; border: 2px solid #1E7A46; background: #FFFFFF; text-align: center; font-size: 28px; font-weight: 800; color: #1A2019">
+        <input aria-label="PIN digit 2" inputmode="numeric" maxlength="1" value="8" style="width: 60px; height: 68px; border-radius: 16px; border: 2px solid #1E7A46; background: #FFFFFF; text-align: center; font-size: 28px; font-weight: 800; color: #1A2019">
+        <input aria-label="PIN digit 3" inputmode="numeric" maxlength="1" value="" style="width: 60px; height: 68px; border-radius: 16px; border: 2px solid #D9D2C2; background: #FFFFFF; text-align: center; font-size: 28px; font-weight: 800; color: #1A2019">
+        <input aria-label="PIN digit 4" inputmode="numeric" maxlength="1" value="" style="width: 60px; height: 68px; border-radius: 16px; border: 2px solid #D9D2C2; background: #FFFFFF; text-align: center; font-size: 28px; font-weight: 800; color: #1A2019">
+      </fieldset>
+      <a href="Redeemed.dc.html" style="height: 56px; border-radius: 16px; background: #1E7A46; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800">Confirm and redeem</a>
+      <button onClick="{{closePin}}" style="height: 44px; border: none; background: transparent; color: #135C33; font-size: 15px; font-weight: 700; cursor: pointer">Back to scanner</button>
+    </section>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pin: false }; }
+  renderVals() {
+    var self = this;
+    return {
+      showPin: this.state.pin,
+      openPin: function () { self.setState({ pin: true }); },
+      closePin: function () { self.setState({ pin: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
