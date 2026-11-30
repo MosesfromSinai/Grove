@@ -71,5 +71,49 @@ export function MapExplorer() {
   const select = useCallback((id: string) => { setSelectedId(id); setSnap("half"); }, []);
   const closePanel = useCallback(() => setPanelOpen(false), []);
 
-  return null; // layout follows
+  return (
+    <div style={{ "--grove-sheet": `${sheetPx}px` } as React.CSSProperties} className="fixed inset-0 z-0 overflow-hidden bg-student lg:top-[72px] lg:overflow-auto">
+      {/* Desktop: a 1280px container with the map card on the left and a 380px list card. */}
+      <div className="h-full lg:mx-auto lg:flex lg:min-h-[608px] lg:max-w-[1280px] lg:gap-6 lg:p-6">
+        <div className="absolute inset-x-0 top-0 bottom-[calc(57px+env(safe-area-inset-bottom))] lg:relative lg:inset-auto lg:min-w-0 lg:flex-1 lg:overflow-hidden lg:rounded-card lg:border lg:border-border lg:shadow-card">
+          <NearbyMap center={location.coordinates} fitKey={fitKey} businesses={spots} selectedId={selected?.id ?? null} onSelect={select} />
+
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-2.5 pt-[max(12px,env(safe-area-inset-top))] lg:inset-x-4 lg:top-4 lg:pt-0">
+            <div className="flex items-center justify-between gap-2 px-4 lg:px-0">
+              <span className={`${pill} pointer-events-auto py-1.5 pr-4 pl-1.5 lg:hidden`}><Logo /></span>
+              <div className="pointer-events-auto relative ml-auto">
+                <button type="button" onClick={() => setPanelOpen(true)} aria-haspopup="dialog" aria-expanded={panelOpen}
+                  className={`${pill} flex min-h-11 items-center gap-2 px-4 text-sm font-bold whitespace-nowrap text-ink`}>
+                  <SlidersHorizontal size={16} className="text-green" aria-hidden="true" />Filters
+                  {count > 0 && <span className="flex size-5 items-center justify-center rounded-full bg-green text-xs font-extrabold text-white" aria-label={`${count} on`}>{count}</span>}
+                </button>
+                {panelOpen && <FilterPanel filters={filters} onChange={setFilters} onClose={closePanel} count={count} />}
+              </div>
+            </div>
+            <div role="group" aria-label="Quick filters" className="pointer-events-auto flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mr-36 lg:px-0">
+              {quickChips.map(({ key, label }) => (
+                <button key={key} type="button" aria-pressed={filters[key]} onClick={() => setFilters((previous) => ({ ...previous, [key]: !previous[key] }))}
+                  className={`flex min-h-11 shrink-0 items-center rounded-pill border px-4 text-sm font-bold whitespace-nowrap shadow-card ${filters[key] ? "border-green bg-green text-white" : "border-border bg-surface text-ink"}`}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            {note && <p role="status" className={`${pill} mx-4 self-start px-3 py-1.5 text-xs text-ink-muted lg:mx-0`}>{note}</p>}
+          </div>
+
+          <div className="absolute right-4 bottom-[calc(var(--grove-sheet)+12px)] z-10 flex items-center gap-2 lg:bottom-8">
+            <span aria-label="Pin colors" className={`${pill} flex items-center gap-2.5 px-3 py-1.5 text-xs font-bold whitespace-nowrap text-ink-muted`}>
+              <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-orange" />Deal</span>
+              <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-green" />No deal</span>
+            </span>
+            <button type="button" onClick={() => { location.locate(); setFitKey((value) => value + 1); }} disabled={location.status === "locating"} aria-label="Center on my location"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-green-dark shadow-card disabled:opacity-60">
+              <LocateFixed size={20} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
 }
