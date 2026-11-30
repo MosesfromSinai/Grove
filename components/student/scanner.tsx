@@ -214,8 +214,8 @@ export function Scanner() {
 
       {pinOpen && deal && (
         <>
-          <div className="absolute inset-0 bg-[rgba(8,10,8,0.5)]" aria-hidden="true" onClick={() => setPinOpen(false)} />
-          <section role="dialog" aria-modal="true" aria-labelledby="pin-title" className="absolute inset-x-0 bottom-0 mx-auto flex max-w-md flex-col gap-4 rounded-t-[28px] bg-bg-student px-6 pt-3 pb-8 text-ink">
+          <div className="absolute inset-0 z-20 bg-[rgba(8,10,8,0.5)]" aria-hidden="true" onClick={() => setPinOpen(false)} />
+          <section role="dialog" aria-modal="true" aria-labelledby="pin-title" className="absolute inset-x-0 bottom-0 z-30 mx-auto flex max-w-md flex-col gap-4 rounded-t-[28px] bg-bg-student px-6 pt-3 pb-[max(32px,env(safe-area-inset-bottom))] text-ink">
             <div className="h-1 w-10 self-center rounded-sm bg-border-strong" aria-hidden="true" />
             <div className="flex flex-col gap-1.5">
               <h2 id="pin-title" className="text-2xl tracking-[-0.4px]">Enter the store PIN</h2>
