@@ -119,6 +119,22 @@ function DealView({ deal }: { deal: DealDetail }) {
         </ul>
       </div>
 
+      <div className="fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-md flex-col gap-2 border-t border-border bg-bg-student px-5 pt-3.5 pb-4 lg:static lg:mt-6 lg:max-w-none lg:border-0 lg:bg-transparent lg:px-0">
+        {canRedeem ? (
+          <>
+            <Link href={`/scan?deal=${deal.id}`} className="flex h-[60px] items-center justify-center gap-2.5 rounded-[18px] bg-orange font-heading text-xl font-extrabold text-ink shadow-[0_8px_20px_rgba(255,138,31,0.35)] lg:hidden">
+              <svg {...icon} width={22} height={22} strokeWidth={2.4}><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 12h10" /></svg>
+              Redeem in store
+            </Link>
+            <p className="text-center text-[13px] text-ink-muted lg:hidden">You&apos;ll scan the Grove code at the counter</p>
+            <p className="hidden rounded-[18px] bg-peach px-4 py-4 text-center font-semibold text-brown lg:block">Open Grove on your phone to redeem</p>
+          </>
+        ) : (
+          <p className="rounded-[18px] bg-peach px-4 py-4 text-center font-semibold text-brown">
+            {deal.redeemed_today ? "Already used today. It'll be ready again tomorrow." : "Not live right now"}
+          </p>
+        )}
+      </div>
     </div>
   );
 }
