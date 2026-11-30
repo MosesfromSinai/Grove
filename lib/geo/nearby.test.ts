@@ -4,7 +4,10 @@ import { getDealsNearby, UCR_CENTER } from "../../mocks";
 import {
   formatDistance,
   groupNearbyBusinesses,
+  activeFilterCount,
+  filterSpots,
   isTestBusiness,
+  NO_FILTERS,
   monogram,
   NEARBY_RADIUS_M,
   WALKING_RADIUS_M,
@@ -80,4 +83,12 @@ test("test businesses are hidden and spots get a two-letter monogram", () => {
   assert.equal(monogram("Orange Peel Tacos"), "OP");
   assert.equal(monogram("Boba"), "BO");
   assert.equal(monogram("Tía's Kitchen"), "TK");
+});
+
+test("truck and dietary filters narrow the spots; the count shows active filters", async () => {
+  const spots = groupNearbyBusinesses(await getDealsNearby({ ...UCR_CENTER, radiusM: NEARBY_RADIUS_M }));
+  assert.deepEqual(filterSpots(spots, { ...NO_FILTERS, vegan: true }).map((s) => s.name), ["Verde Bowl"]);
+  assert.ok(filterSpots(spots, { ...NO_FILTERS, trucks: true }).every((s) => s.isTruck));
+  assert.deepEqual(filterSpots(spots, { ...NO_FILTERS, trucks: true, halal: true }).map((s) => s.name), ["Saffron Street Halal"]);
+  assert.equal(activeFilterCount({ ...NO_FILTERS, openNow: true, halal: true }), 2);
 });
