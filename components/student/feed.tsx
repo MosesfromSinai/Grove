@@ -7,6 +7,7 @@ import { useLocation } from "@/lib/geo/use-location";
 import { groupNearbyBusinesses, isTestBusiness, type MapBusiness } from "@/lib/geo/nearby";
 import { SpotList } from "@/components/map/spot-list";
 import { DealCard, type LiveDeal } from "./deal-card";
+import { useSignedIn } from "./use-signed-in";
 
 // UC Riverside campus center. Same value as UCR_CENTER in mocks/data.ts, which
 // lib/supabase doesn't re-export. Module-level so the reference stays stable.
@@ -23,6 +24,7 @@ export function Feed() {
     useCampus: backToCampus, // aliased so the hooks lint rule doesn't mistake it for a hook
   } = useLocation(CAMPUS);
   const [result, setResult] = useState<Result | null>(null);
+  const signedIn = useSignedIn();
 
   const { lat, lng } = coordinates;
   const key = `${lat},${lng}`;
@@ -71,6 +73,13 @@ export function Feed() {
           {status === "located" ? "Back to campus" : "Nearest"}
         </button>
       </div>
+
+      {signedIn === false && (
+        <div className="mb-4 flex items-center gap-3 rounded-card bg-surface p-4 shadow-card">
+          <p className="min-w-0 grow text-sm text-ink-muted"><b className="text-ink">Browsing as a guest.</b> Sign in with your @ucr.edu email to redeem.</p>
+          <Link href="/sign-in" className="flex min-h-11 shrink-0 items-center rounded-button bg-ink px-4 text-sm font-extrabold whitespace-nowrap text-white">Sign in</Link>
+        </div>
+      )}
 
       <Link
         href="/club-nights"
