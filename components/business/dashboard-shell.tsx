@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Leaf } from "lucide-react";
+import { Logo } from "@/components/brand/logo";
 import { DashboardNav, DashboardTip } from "@/components/business/dashboard-nav";
 import { BusinessIdentity, BusinessDataNotice } from "@/components/business/business-context";
 
@@ -15,9 +15,8 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
       <aside className="border-b border-border-strong bg-surface-dashboard p-4 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto lg:border-r lg:border-b-0">
         <div className="flex flex-wrap items-center gap-2">
-          <Link href="/dashboard" aria-label="Grove business dashboard" className="inline-flex min-h-11 items-center gap-2 rounded-button text-green-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green">
-            <span className="flex size-9 items-center justify-center rounded-pill bg-green text-surface"><Leaf aria-hidden="true" className="size-5" strokeWidth={2} /></span>
-            <span className="font-heading text-2xl font-extrabold tracking-tight">grove</span>
+          <Link href="/dashboard" aria-label="Grove business dashboard" className="inline-flex min-h-11 items-center rounded-button focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green">
+            <Logo />
           </Link>
           <span className="rounded-button bg-peach px-2 py-1 text-xs font-extrabold tracking-wider text-brown">BUSINESS</span>
         </div>

@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/client";
 import { useSearchParams } from "next/navigation";
+import { Logo } from "@/components/brand/logo";
 
 const ERROR_MESSAGES: Record<string, string> = {
   missing_code: "Sign-in failed. Please try again.",
@@ -43,11 +44,8 @@ export default function SignInForm() {
           <span className="absolute top-0 right-4 flex size-16 rotate-6 items-center justify-center rounded-card bg-green-tint shadow-card"><DrinkArt /></span>
           <span className="absolute bottom-0 left-6 -rotate-3 rounded-pill bg-orange px-4 py-2 text-sm font-extrabold text-ink shadow-card">Free drink with any meal</span>
         </div>
-        <div className="relative mt-8 flex items-center gap-3">
-          <span className="flex size-14 items-center justify-center rounded-full bg-surface text-green" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14" /><path d="M5 19 13 11" /></svg>
-          </span>
-          <span className="font-heading text-6xl font-extrabold tracking-tight text-surface">grove</span>
+        <div className="relative mt-8 inline-flex rounded-pill bg-surface py-1.5 pr-4 pl-1.5 shadow-card">
+          <Logo />
         </div>
         <p className="relative mt-3 font-heading text-3xl font-extrabold text-orange-light">Where food finds its campus.</p>
       </div>
