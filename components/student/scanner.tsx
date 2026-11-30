@@ -113,7 +113,12 @@ export function Scanner() {
     return () => {
       cancelled = true;
       setTorch(null);
-      scanner?.stop().then(() => scanner?.clear()).catch(() => {});
+      // stop() throws synchronously when the camera never started (permission denied, no camera).
+      try {
+        scanner?.stop().then(() => scanner?.clear()).catch(() => {});
+      } catch {
+        scanner?.clear();
+      }
     };
   }, [phase, dealId, position]);
 
