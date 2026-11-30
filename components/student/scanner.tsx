@@ -179,6 +179,42 @@ export function Scanner() {
         ) : <span className="size-11 shrink-0" aria-hidden="true" />}
       </div>
 
+      {position && (
+        <p className="absolute top-[23dvh] left-1/2 flex max-w-[calc(100%-32px)] -translate-x-1/2 items-center gap-1.5 rounded-pill bg-green/90 px-3.5 py-2 text-[13px] font-bold whitespace-nowrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" {...stroke} strokeWidth="2.4"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+          <span className="truncate">Location on{deal ? ` · at ${deal.business.name}` : ""}</span>
+        </p>
+      )}
+
+      <div className="absolute inset-x-6 top-[calc(30dvh+296px)] flex flex-col items-center gap-2 text-center">
+        <p className="font-heading text-2xl leading-[1.15] font-extrabold tracking-[-0.4px]">Scan the Grove code at the counter.</p>
+        <p className="text-sm text-border-strong">Hold steady. It scans on its own.</p>
+        {notSticker && <p role="status" className="text-sm font-semibold text-orange-light">That isn&apos;t a Grove sticker.</p>}
+        {message && <p role={canRetry ? "alert" : "status"} className="mt-1 text-sm font-semibold">{message}</p>}
+        {canRetry && (
+          <button type="button" onClick={retry} className="mt-1 flex min-h-11 items-center rounded-button bg-surface px-6 font-semibold text-ink">Try again</button>
+        )}
+      </div>
+
+      <button type="button" onClick={() => setPinOpen(true)} disabled={!deal}
+        className="absolute bottom-12 left-1/2 h-11 -translate-x-1/2 px-4 text-sm font-bold whitespace-nowrap text-orange-light underline disabled:opacity-60">
+        No location? Ask staff for the store PIN.
+      </button>
+
+      {pinOpen && deal && (
+        <>
+          <div className="absolute inset-0 bg-[rgba(8,10,8,0.5)]" aria-hidden="true" onClick={() => setPinOpen(false)} />
+          <section role="dialog" aria-modal="true" aria-labelledby="pin-title" className="absolute inset-x-0 bottom-0 mx-auto flex max-w-md flex-col gap-4 rounded-t-[28px] bg-bg-student px-6 pt-3 pb-8 text-ink">
+            <div className="h-1 w-10 self-center rounded-sm bg-border-strong" aria-hidden="true" />
+            <div className="flex flex-col gap-1.5">
+              <h2 id="pin-title" className="text-2xl tracking-[-0.4px]">Enter the store PIN</h2>
+              <p className="text-sm leading-normal text-ink-muted">Ask the cashier at {deal.business.name} for their 4-digit Grove PIN.</p>
+            </div>
+            <PinEntry deal={deal} onRedeemed={setRedemption} />
+            <button type="button" onClick={() => setPinOpen(false)} className="h-11 text-[15px] font-bold text-green-dark">Back to scanner</button>
+          </section>
+        </>
+      )}
     </div>
   );
 }
