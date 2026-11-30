@@ -61,6 +61,7 @@ export function redemptionWhenLabel(redeemedAt: string, nowMs: number): string {
 export function countdownLabel(endIso: string, nowMs: number): string {
   const mins = Math.max(0, Math.floor((new Date(endIso).getTime() - nowMs) / 60000));
   if (mins === 0) return "Ending now";
+  if (mins >= 24 * 60) return `${Math.floor(mins / (24 * 60))}d left`; // multi-day deals
   return `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, "0")} left`;
 }
 
