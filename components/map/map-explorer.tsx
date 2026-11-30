@@ -101,7 +101,7 @@ export function MapExplorer() {
             {note && <p role="status" className={`${pill} mx-4 self-start px-3 py-1.5 text-xs text-ink-muted lg:mx-0`}>{note}</p>}
           </div>
 
-          <div className="absolute right-4 bottom-[calc(var(--grove-sheet)+12px)] z-10 flex items-center gap-2 lg:bottom-8">
+          <div className="absolute right-4 bottom-[calc(var(--grove-sheet)+36px)] z-10 flex items-center gap-2 lg:bottom-8">
             <span aria-label="Pin colors" className={`${pill} flex items-center gap-2.5 px-3 py-1.5 text-xs font-bold whitespace-nowrap text-ink-muted`}>
               <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-orange" />Deal</span>
               <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-green" />No deal</span>
