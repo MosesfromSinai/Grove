@@ -77,7 +77,7 @@ export function Feed() {
       {signedIn === false && (
         <div className="mb-4 flex items-center gap-3 rounded-card bg-surface p-4 shadow-card">
           <p className="min-w-0 grow text-sm text-ink-muted"><b className="text-ink">Browsing as a guest.</b> Sign in with your @ucr.edu email to redeem.</p>
-          <Link href="/sign-in" className="flex min-h-11 shrink-0 items-center rounded-button bg-ink px-4 text-sm font-extrabold whitespace-nowrap text-white">Sign in</Link>
+          <Link href="/sign-in?next=%2Ffeed" className="flex min-h-11 shrink-0 items-center rounded-button bg-ink px-4 text-sm font-extrabold whitespace-nowrap text-white">Sign in</Link>
         </div>
       )}
 
