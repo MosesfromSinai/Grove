@@ -3,7 +3,8 @@
 // Every map filter as checkboxes: a bottom sheet on phones, a popover under the Filters pill
 // on desktop. Edits apply straight away (the quick chips share the same state); Show results
 // closes the panel and Clear turns everything off.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { NO_FILTERS, type MapFilters } from "@/lib/geo/nearby";
 
 const options: { key: keyof MapFilters; label: string; hint?: string }[] = [
@@ -18,7 +19,17 @@ const options: { key: keyof MapFilters; label: string; hint?: string }[] = [
 
 type Props = { filters: MapFilters; onChange: (next: MapFilters) => void; onClose: () => void; count: number };
 
+const DESKTOP = "(min-width: 1024px)";
+const subscribe = (change: () => void) => {
+  const media = window.matchMedia(DESKTOP);
+  media.addEventListener("change", change);
+  return () => media.removeEventListener("change", change);
+};
+
 export function FilterPanel({ filters, onChange, onClose, count }: Props) {
+  // Desktop: a popover anchored under the pill. Phone: a bottom sheet portaled to <body> so it
+  // sits above the places sheet and the tab bar instead of inside the map's overlay layer.
+  const desktop = useSyncExternalStore(subscribe, () => window.matchMedia(DESKTOP).matches, () => false);
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     panel.current?.focus();
@@ -27,7 +38,7 @@ export function FilterPanel({ filters, onChange, onClose, count }: Props) {
     return () => window.removeEventListener("keydown", key);
   }, [onClose]);
 
-  return (
+  const panelMarkup = (
     <>
       <div className="fixed inset-0 z-40 bg-ink/40 lg:bg-transparent" aria-hidden="true" onClick={onClose} />
       <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="filters-h" tabIndex={-1}
@@ -55,4 +66,5 @@ export function FilterPanel({ filters, onChange, onClose, count }: Props) {
       </div>
     </>
   );
+  return desktop ? panelMarkup : createPortal(panelMarkup, document.body);
 }
