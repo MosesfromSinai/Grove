@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getDealsNearby } from "@/lib/supabase";
 import { useLocation } from "@/lib/geo/use-location";
+import { groupNearbyBusinesses, isTestBusiness, type MapBusiness } from "@/lib/geo/nearby";
+import { SpotList } from "@/components/map/spot-list";
 import { DealCard, type LiveDeal } from "./deal-card";
 
 // UC Riverside campus center. Same value as UCR_CENTER in mocks/data.ts, which
@@ -11,7 +13,7 @@ import { DealCard, type LiveDeal } from "./deal-card";
 const CAMPUS = { lat: 33.9737, lng: -117.3281 };
 const RADIUS_M = 5000;
 
-type Result = { key: string; deals: LiveDeal[]; failed: boolean };
+type Result = { key: string; deals: LiveDeal[]; spots: MapBusiness[]; failed: boolean };
 
 export function Feed() {
   const {
@@ -27,13 +29,15 @@ export function Feed() {
 
   useEffect(() => {
     let cancelled = false;
-    getDealsNearby({ lat, lng, radiusM: RADIUS_M, hasDeals: true })
+    // One read gives both the live deals and, for the empty state, the spots around campus.
+    getDealsNearby({ lat, lng, radiusM: RADIUS_M })
       .then((rows) => {
         if (cancelled) return;
-        setResult({ key, deals: rows.filter((r): r is LiveDeal => r.has_deal), failed: false });
+        const deals = rows.filter((r): r is LiveDeal => r.has_deal && !isTestBusiness(r.business_name));
+        setResult({ key, deals, spots: groupNearbyBusinesses(rows), failed: false });
       })
       .catch(() => {
-        if (!cancelled) setResult({ key, deals: [], failed: true });
+        if (!cancelled) setResult({ key, deals: [], spots: [], failed: true });
       });
     return () => {
       cancelled = true;
@@ -55,7 +59,7 @@ export function Feed() {
         <div>
           <h1 className="text-4xl">Deals</h1>
           <p className="mt-1 text-ink-muted">
-            {loading || !result ? where : `${result.deals.length || "Nothing"} live ${status === "located" ? "near you" : "near campus"} right now`}
+            {loading || !result ? where : result.deals.length ? `${result.deals.length} live ${status === "located" ? "near you" : "near campus"} right now` : "Nothing live right now"}
           </p>
         </div>
         <button
@@ -88,9 +92,15 @@ export function Feed() {
       ) : result?.failed ? (
         <p role="alert" className="py-10 text-center text-ink-muted">Couldn&apos;t load deals. Check your connection and try again.</p>
       ) : result && result.deals.length === 0 ? (
-        <p role="status" className="py-10 text-center text-ink-muted">No deals right now. Check back soon.</p>
+        <section aria-labelledby="around-h" className="rounded-card bg-surface px-4 pt-4 pb-1 shadow-card">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 id="around-h" className="text-xl whitespace-nowrap">Around {status === "located" ? "you" : "campus"}</h2>
+            <p role="status" className="text-sm whitespace-nowrap text-ink-muted">{result.spots.length} spots</p>
+          </div>
+          <SpotList spots={result.spots} hrefFor={(spot) => `/map?spot=${spot.id}`} />
+        </section>
       ) : (
-        <ul className="space-y-4">
+        <ul className="grid gap-4 lg:grid-cols-2">
           {result?.deals.map((deal, i) => (
             <DealCard key={deal.deal_id} deal={deal} index={i} />
           ))}

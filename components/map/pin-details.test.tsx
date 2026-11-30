@@ -20,19 +20,6 @@ const business: MapBusiness = {
 };
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  Object.defineProperty(HTMLDialogElement.prototype, "showModal", {
-    configurable: true,
-    value: function (this: HTMLDialogElement) {
-      this.open = true;
-    },
-  });
-  Object.defineProperty(HTMLDialogElement.prototype, "close", {
-    configurable: true,
-    value: function (this: HTMLDialogElement) {
-      this.open = false;
-      this.dispatchEvent(new Event("close"));
-    },
-  });
   onClose.mockReset();
   container = document.createElement("div");
   document.body.append(container);
@@ -41,13 +28,11 @@ beforeEach(() => {
 afterEach(async () => {
   await act(async () => root.unmount());
   container.remove();
-  Reflect.deleteProperty(HTMLDialogElement.prototype, "showModal");
-  Reflect.deleteProperty(HTMLDialogElement.prototype, "close");
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
-test("a selected pin opens place details and uses Edward’s shared deal card", async () => {
+test("a selected spot shows today's deal and a View deal link", async () => {
   const deal = {
     business_id: business.id,
     business_name: business.name,
@@ -75,9 +60,8 @@ test("a selected pin opens place details and uses Edward’s shared deal card", 
       />,
     ),
   );
-  expect(container.querySelector("dialog")!.open).toBe(true);
   expect(container.textContent).toContain("Open now");
-  expect(container.textContent).toContain("300 m away");
+  expect(container.textContent).toContain("0.2 mi");
   expect(container.querySelector("a")!.getAttribute("href")).toBe(
     "/deals/public-deal",
   );
@@ -86,7 +70,7 @@ test("a selected pin opens place details and uses Edward’s shared deal card", 
   expect(onClose).toHaveBeenCalledOnce();
 });
 
-test("a closed business with no live deals still has a clear bottom sheet", async () => {
+test("a closed spot with no live deal says so", async () => {
   await act(async () =>
     root.render(
       <PinDetails
@@ -96,10 +80,6 @@ test("a closed business with no live deals still has a clear bottom sheet", asyn
     ),
   );
   expect(container.textContent).toContain("Closed");
-  expect(container.textContent).toContain("No deals right now");
+  expect(container.textContent).toContain("No deal right now");
   expect(container.querySelector("a")).toBeNull();
-  await act(async () =>
-    root.render(<PinDetails business={null} onClose={onClose} />),
-  );
-  expect(container.querySelector("dialog")!.open).toBe(false);
 });

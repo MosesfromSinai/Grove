@@ -24,6 +24,7 @@ export function InstallGuide() {
   const [prompt, setPrompt] = useState<InstallEvent | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const available = (event: Event) => {
@@ -57,28 +58,38 @@ export function InstallGuide() {
 
   if (installed || standalone) return null;
   return (
-    <details className="mt-6 rounded-card border bg-surface p-4 text-sm shadow-card">
-      <summary className="min-h-11 cursor-pointer content-center font-bold text-green-dark focus-visible:outline-2 focus-visible:outline-offset-2">
-        Add Grove to your home screen
-      </summary>
-      <p className="mt-2 text-ink-muted">Open Grove like an app. You’ll still need an internet connection.</p>
-      {prompt && (
-        <button type="button" onClick={() => void install()} disabled={busy}
-          className="mt-3 flex min-h-11 items-center gap-2 rounded-button bg-green px-4 font-bold text-white disabled:opacity-60">
-          <SquarePlus size={18} aria-hidden="true" /> Add to home screen
-        </button>
-      )}
-      <p role="status" className="mt-2 text-ink-muted">{message}</p>
-      {ios ? (
-        <ol className="mt-3 list-decimal space-y-2 pl-5">
-          <li>Open Grove in Safari.</li>
-          <li>Tap Share (the square with an upward arrow). Depending on your Safari layout, it may be inside the More menu.</li>
-          <li>Choose Add to Home Screen. You may need to scroll down.</li>
-          <li>Keep Open as Web App enabled if shown, then tap Add.</li>
-        </ol>
-      ) : (
-        <p className="mt-3 text-ink-muted">On Android, open Grove in Chrome, tap the three-dot menu, then Install and create shortcut → Install. Some versions call this Add to Home screen or Install app. On a computer, use the install icon in the address bar if available. If your browser has no install option, you can bookmark Grove.</p>
-      )}
-    </details>
+    <section className="rounded-card bg-surface shadow-card">
+      <button type="button" aria-expanded={open} aria-controls="install-steps" onClick={() => setOpen((value) => !value)}
+        className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-[14px] bg-green-tint text-green-dark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5" /><path d="M11 18h2" /></svg>
+        </span>
+        <span className="flex min-w-0 grow flex-col">
+          <span className="font-extrabold">Add Grove to your home screen</span>
+          <span className="text-sm text-ink-muted">Open it like an app</span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 text-ink-muted transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      <div id="install-steps" hidden={!open} className="border-t border-border-soft px-4 pt-3 pb-4 text-sm">
+        <p className="text-ink-muted">You&apos;ll still need an internet connection.</p>
+        {prompt && (
+          <button type="button" onClick={() => void install()} disabled={busy}
+            className="mt-3 flex min-h-11 items-center gap-2 rounded-button bg-green px-4 font-bold text-white disabled:opacity-60">
+            <SquarePlus size={18} aria-hidden="true" /> Add to home screen
+          </button>
+        )}
+        <p role="status" className="mt-2 text-ink-muted">{message}</p>
+        {ios ? (
+          <ol className="mt-2 list-decimal space-y-2 pl-5">
+            <li>Open Grove in Safari.</li>
+            <li>Tap Share (the square with an upward arrow). Depending on your Safari layout, it may be inside the More menu.</li>
+            <li>Choose Add to Home Screen. You may need to scroll down.</li>
+            <li>Keep Open as Web App enabled if shown, then tap Add.</li>
+          </ol>
+        ) : (
+          <p className="mt-2 text-ink-muted">On Android, open Grove in Chrome, tap the three-dot menu, then Install and create shortcut → Install. Some versions call this Add to Home screen or Install app. On a computer, use the install icon in the address bar if available. If your browser has no install option, you can bookmark Grove.</p>
+        )}
+      </div>
+    </section>
   );
 }

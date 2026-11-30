@@ -25,8 +25,10 @@ test("redemptions today show the campus time, earlier ones the date", () => {
 
 test("deal cards count down in h:mm:ss and say when the window ends, campus time", () => {
   const now = Date.parse("2026-11-09T20:00:00Z");
-  expect(countdownLabel("2026-11-09T22:15:20Z", now)).toBe("2:15:20 left");
-  expect(countdownLabel("2026-11-09T20:00:09Z", now)).toBe("0:00:09 left");
+  expect(countdownLabel("2026-11-09T22:15:20Z", now)).toBe("2:15 left");
+  expect(countdownLabel("2026-11-18T20:00:00Z", now)).toBe("9d left");
+  expect(countdownLabel("2026-11-09T20:05:09Z", now)).toBe("0:05 left");
+  expect(countdownLabel("2026-11-09T20:00:09Z", now)).toBe("Ending now");
   expect(countdownLabel("2026-11-09T19:00:00Z", now)).toBe("Ending now");
   expect(untilLabel("2026-11-09T23:00:00Z")).toBe("Until 3 PM");
   expect(untilLabel("2026-11-09T22:30:00Z")).toBe("Until 2:30 PM");

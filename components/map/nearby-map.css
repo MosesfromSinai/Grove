@@ -1,9 +1,8 @@
+/* Full-bleed map behind the floating controls and the bottom sheet (canvas screen 3). */
 .grove-map-frame {
-  position: relative;
-  height: clamp(320px, 48vh, 500px);
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-card);
   background: var(--color-bg-student);
 }
 .grove-map-canvas,
@@ -15,6 +14,8 @@
   display: none;
 }
 .grove-map-preview {
+  /* Vertical middle of the open map area: above the phone sheet, full height on desktop. */
+  --grove-map-mid: 36%;
   position: relative;
   background-color: var(--color-green-tint);
   background-image:
@@ -25,9 +26,9 @@
 .grove-map-notice {
   position: absolute;
   z-index: 1;
-  top: 12px;
-  left: 12px;
-  max-width: calc(100% - 60px);
+  top: 200px;
+  left: 16px;
+  max-width: calc(100% - 32px);
   border-radius: 12px;
   padding: 8px 10px;
   background: var(--color-surface);
@@ -35,17 +36,9 @@
   font-size: 12px;
   box-shadow: var(--shadow-card);
 }
-.grove-map-north {
-  position: absolute;
-  top: 18px;
-  right: 14px;
-  color: var(--color-green-dark);
-  font-size: 12px;
-  font-weight: 700;
-}
 .grove-map-center {
   position: absolute;
-  top: 50%;
+  top: var(--grove-map-mid);
   left: 50%;
   display: flex;
   align-items: center;
@@ -129,20 +122,6 @@
   position: absolute;
   transform: translate(-50%, -100%);
 }
-.grove-map-caption {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100% - 24px);
-  border-radius: 12px;
-  padding: 8px 10px;
-  background: var(--color-surface);
-  font-size: 12px;
-  color: var(--color-ink-muted);
-  text-align: center;
-}
 .grove-map-origin {
   display: block;
   width: 16px;
@@ -151,4 +130,16 @@
   border-radius: 50%;
   background: var(--color-green-dark);
   box-shadow: 0 0 0 4px #1e7a4630;
+}
+@media (min-width: 1024px) {
+  .grove-map-preview {
+    --grove-map-mid: 50%;
+  }
+}
+/* Keep the Mapbox logo and attribution visible above the phone bottom sheet. */
+@media (max-width: 1023px) {
+  .grove-map-frame .mapboxgl-ctrl-bottom-left,
+  .grove-map-frame .mapboxgl-ctrl-bottom-right {
+    bottom: calc(46dvh + 57px + env(safe-area-inset-bottom));
+  }
 }

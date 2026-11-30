@@ -58,10 +58,6 @@ export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
           zoom: 14,
         });
         map.current = instance;
-        instance.addControl(
-          new mapboxgl.NavigationControl({ showCompass: false }),
-          "top-right",
-        );
         instance.on("load", () => {
           if (cancelled) return;
           window.clearTimeout(timeout);
@@ -91,7 +87,11 @@ export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
   useEffect(() => {
     if (!ready || !map.current || failed) return;
     map.current.resize();
+    // Keep the center in the open part of the map: below the floating controls and, on a
+    // phone, above the bottom sheet (46dvh + the 57px tab bar). Desktop has a side panel.
+    const desktop = window.matchMedia("(min-width: 1024px)").matches;
     map.current.easeTo({
+      padding: { top: 160, bottom: desktop ? 0 : Math.round(window.innerHeight * 0.46) + 57, left: 0, right: 0 },
       center: [center.lng, center.lat],
       duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? 0
@@ -163,7 +163,6 @@ export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
           <p className="grove-map-notice">
             Pin preview · Map tiles unavailable
           </p>
-          <span className="grove-map-north">N ↑</span>
           <span className="grove-map-center">
             <MapPin size={20} aria-hidden="true" />
             Search center
@@ -178,7 +177,7 @@ export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
               className={`grove-map-previewPin ${pinClass(business)}`}
               style={{
                 left: `${50 + (business.lng - center.lng) * 1_500}%`,
-                top: `${50 - (business.lat - center.lat) * 1_600}%`,
+                top: `calc(var(--grove-map-mid) - ${(business.lat - center.lat) * 1_600}%)`,
               }}
             >
               <span className="grove-map-pinName" aria-hidden="true">{business.name}</span>
@@ -187,9 +186,6 @@ export function NearbyMap({ center, businesses, selectedId, onSelect }: Props) {
               <span className="grove-map-pinTail" />
             </button>
           ))}
-          <p className="grove-map-caption">
-            Approximate positions. Browse all spots below.
-          </p>
         </div>
       ) : (
         !ready && (
