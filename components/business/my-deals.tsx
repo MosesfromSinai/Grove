@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Tags } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -147,7 +148,7 @@ export function MyDeals() {
         ))}
       </div>
 
-      <section id="deals-panel" role="tabpanel" aria-labelledby={`deals-tab-${tab}`} tabIndex={0} className="min-w-0 rounded-card border border-border bg-surface-dashboard shadow-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green">
+      <section id="deals-panel" role="tabpanel" aria-labelledby={`deals-tab-${tab}`} tabIndex={0} className="min-w-0 rounded-card bg-surface-dashboard px-[22px] py-2 shadow-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green">
         {deals === null ? (!loadError && <p role="status" className="p-6 text-ink-muted">Loading your deals…</p>) : visibleDeals.length === 0 ? (
           <div className="flex min-h-64 flex-col items-center justify-center gap-3 p-6 text-center">
             <Tags aria-hidden="true" className="size-8 text-green" />
@@ -157,26 +158,26 @@ export function MyDeals() {
         ) : <ul className="divide-y divide-border-soft">
           {visibleDeals.map(deal => {
             const canEnd = deal.status === "live" || (deal.active_days !== null && deal.status === "scheduled" && Date.parse(deal.starts_at) < checkedAt);
-            return <li key={deal.id} className="grid min-w-0 gap-5 p-5 sm:p-6 xl:grid-cols-[minmax(0,1fr)_120px_auto] xl:items-center">
-              <div className="flex min-w-0 gap-4">
-                <span className="flex size-14 shrink-0 items-center justify-center rounded-button bg-peach-deep font-heading text-lg font-extrabold" aria-hidden="true">{initials(profile.business.name)}</span>
+            return <li key={deal.id} className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-4 py-[18px]">
+              <div className="flex min-w-0 flex-[999_1_240px] items-center gap-4">
+                <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-peach-deep font-heading text-base font-extrabold" aria-hidden="true">{initials(profile.business.name)}</span>
                 <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="break-words text-xl">{deal.title}</h2>
+                  <h2 className="font-sans text-lg font-extrabold tracking-normal break-words">{deal.title}</h2>
                   {deal.status === "live" && <span className="rounded-pill bg-green-tint px-2.5 py-0.5 text-xs font-bold text-green-dark">Live</span>}
                   {deal.students_only && <span className="rounded-pill bg-peach px-2.5 py-0.5 text-xs font-bold text-brown">UCR only</span>}
                   {deal.visibility === "link_only" && <span className="rounded-pill bg-border px-2.5 py-0.5 text-xs font-bold text-ink-muted">Link only</span>}
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted"><time dateTime={deal.starts_at}>{dateTime.format(new Date(deal.starts_at))}</time><span> – </span>{deal.ends_at ? <time dateTime={deal.ends_at}>{dateTime.format(new Date(deal.ends_at))}</time> : "Until turned off"}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted"><time dateTime={deal.starts_at}>{dateTime.format(new Date(deal.starts_at))}</time><span> – </span>{deal.ends_at ? <time dateTime={deal.ends_at}>{dateTime.format(new Date(deal.ends_at))}</time> : "Until turned off"}</p>
                 {deal.active_days && <p className="mt-1 text-sm text-ink-fine">Repeats {deal.active_days.join(", ")} · {deal.daily_start}–{deal.daily_end} campus time</p>}
                 </div>
               </div>
-              <p className="text-sm text-ink-muted"><span className="font-heading text-2xl font-extrabold tabular-nums text-ink">{deal.redemption_count.toLocaleString()}</span><span className="ml-2 xl:ml-0 xl:block">redeemed so far</span></p>
-              <div className="flex flex-wrap items-center gap-2 justify-self-start xl:justify-self-end">
+              <p className="flex flex-[1_1_120px] flex-col gap-0.5 text-[13px] text-ink-muted"><span className="font-heading text-[28px] leading-none font-extrabold text-ink tabular-nums">{deal.redemption_count.toLocaleString()}</span><span>{deal.status === "ended" ? "redeemed" : "redeemed so far"}</span></p>
+              <div className="flex flex-[1_1_200px] flex-wrap items-center justify-end gap-2">
                 {(deal.status === "live" || deal.status === "scheduled") && <DealShare deal={deal} />}
                 {canEnd ? <Button variant="destructive" disabled={busy} onClick={() => ask(deal, "end")} className="rounded-button">End now</Button>
                   : deal.status === "scheduled" ? (deal.redemption_count === 0 ? <Button variant="outline" disabled={busy} onClick={() => ask(deal, "cancel")} className="rounded-button">Cancel</Button> : <p className="text-xs text-ink-fine">Recorded visits prevent cancellation.</p>)
-                    : <span className="text-sm font-bold text-ink-fine">Ended</span>}
+                    : <Link href="/dashboard/deals/new" className="inline-flex min-h-11 items-center rounded-xl bg-green-tint px-4 text-sm font-extrabold text-green-dark">Post again</Link>}
               </div>
             </li>;
           })}
