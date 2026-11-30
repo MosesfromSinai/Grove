@@ -33,7 +33,7 @@ export function QuickChips({ filters, onToggle, className = "" }: Props) {
     <div className={`relative min-w-0 ${className}`}>
       <div ref={row} role="group" aria-label="Quick filters" onScroll={measure} onTouchStart={stop} onTouchMove={stop} onPointerDown={stop}
         className="touch-pan-x scroll-px-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] lg:scroll-px-0 [&::-webkit-scrollbar]:hidden">
-        <div className="flex w-max gap-2 px-4 pb-1 lg:px-0">
+        <div className="flex w-max gap-2 px-4 py-1 lg:px-0">
           {chips.map(({ key, label }) => (
             <button key={key} type="button" aria-pressed={filters[key]} onClick={() => onToggle(key)}
               className={`flex min-h-11 shrink-0 items-center rounded-pill border px-4 text-sm font-bold whitespace-nowrap shadow-card ${filters[key] ? "border-green bg-green text-white" : "border-border bg-surface text-ink"}`}>

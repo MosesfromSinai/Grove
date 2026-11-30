@@ -164,7 +164,7 @@ export function Scanner() {
       {/* One flowing column, so short screens never stack text on the PIN link; it scrolls
           if a long message needs more room. */}
       <div className="relative flex h-full flex-col items-center overflow-y-auto px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))]">
-      <div className="flex w-full items-center justify-between gap-2.5">
+      <div className="relative z-10 flex w-full items-center justify-between gap-2.5">
         <button type="button" onClick={goBack} aria-label="Close scanner" className={glass}>
           <svg width="20" height="20" viewBox="0 0 24 24" {...stroke} strokeWidth="2.4"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
@@ -182,13 +182,13 @@ export function Scanner() {
       </div>
 
       {position && (
-        <p className="mt-[clamp(16px,6dvh,56px)] flex max-w-full items-center gap-1.5 rounded-pill bg-green/90 px-3.5 py-2 text-[13px] font-bold whitespace-nowrap">
+        <p className="relative z-10 mt-[clamp(16px,6dvh,56px)] flex max-w-full items-center gap-1.5 rounded-pill bg-green/90 px-3.5 py-2 text-[13px] font-bold whitespace-nowrap">
           <svg width="14" height="14" viewBox="0 0 24 24" {...stroke} strokeWidth="2.4"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
           <span className="truncate">Location on{deal ? ` · at ${deal.business.name}` : ""}</span>
         </p>
       )}
 
-      <div className="relative mt-5 size-[min(260px,36dvh)] shrink-0 overflow-hidden rounded-[28px] shadow-[0_0_0_100vmax_rgba(8,10,8,0.55)]" aria-hidden="true">
+      <div className="relative z-0 mt-5 size-[min(260px,36dvh)] shrink-0 overflow-hidden rounded-[28px] shadow-[0_0_0_100vmax_rgba(8,10,8,0.55)]" aria-hidden="true">
         <span className="absolute top-0 left-0 size-11 rounded-tl-[28px] border-t-[5px] border-l-[5px] border-orange" />
         <span className="absolute top-0 right-0 size-11 rounded-tr-[28px] border-t-[5px] border-r-[5px] border-orange" />
         <span className="absolute bottom-0 left-0 size-11 rounded-bl-[28px] border-b-[5px] border-l-[5px] border-orange" />
@@ -196,7 +196,7 @@ export function Scanner() {
         {phase === "scanning" && <span className="grove-scan absolute inset-x-4 top-3 h-[3px] rounded-sm bg-orange-light shadow-[0_0_14px_3px_rgba(255,138,31,0.6)]" />}
       </div>
 
-      <div className="mt-6 flex flex-col items-center gap-2 px-2 text-center">
+      <div className="relative z-10 mt-6 flex flex-col items-center gap-2 px-2 text-center">
         <p className="font-heading text-2xl leading-[1.15] font-extrabold tracking-[-0.4px]">Scan the Grove code at the counter.</p>
         <p className="text-sm text-border-strong">Hold steady. It scans on its own.</p>
         {notSticker && <p role="status" className="text-sm font-semibold text-orange-light">That isn&apos;t a Grove sticker.</p>}
@@ -207,7 +207,7 @@ export function Scanner() {
       </div>
 
       <button type="button" onClick={() => setPinOpen(true)} disabled={!deal}
-        className="mt-auto h-11 shrink-0 px-4 pt-4 text-sm font-bold text-orange-light underline disabled:opacity-60">
+        className="relative z-10 mt-auto h-11 shrink-0 px-4 pt-4 text-sm font-bold text-orange-light underline disabled:opacity-60">
         No location? Ask staff for the store PIN.
       </button>
       </div>
