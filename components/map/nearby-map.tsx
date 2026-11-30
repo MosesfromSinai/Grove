@@ -124,9 +124,11 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
     const camera = map.current.cameraForBounds(bounds, { padding, maxZoom: 16 });
     // Ease to the middle of the spots with the same padding, so the open area stays centered
     // even when the zoom is clamped (a wide spread would otherwise zoom out past 13.5).
+    const zoom = camera?.zoom ?? 14;
     map.current.easeTo({
-      center: [(bounds[0][0] + bounds[1][0]) / 2, (bounds[0][1] + bounds[1][1]) / 2],
-      zoom: Math.min(16, Math.max(13.5, camera?.zoom ?? 14)),
+      // Too spread out to fit at zoom 13.5: keep campus (the origin) in the middle instead.
+      center: zoom < 13.5 ? [center.lng, center.lat] : [(bounds[0][0] + bounds[1][0]) / 2, (bounds[0][1] + bounds[1][1]) / 2],
+      zoom: Math.min(16, Math.max(13.5, zoom)),
       padding,
       duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500,
     });
