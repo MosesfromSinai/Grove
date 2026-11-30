@@ -1,6 +1,5 @@
-// Where "/" sends someone (#170, Nov 24 decision): signed-out visitors browse the public
-// feed, business accounts open the dashboard, and signed-in students land on the map.
-export function homePath(signedIn: boolean, role: string | null | undefined): "/feed" | "/dashboard" | "/map" {
-  if (!signedIn) return "/feed";
-  return role === "business" ? "/dashboard" : "/map";
+// Where "/" sends someone: business accounts open the dashboard; everyone else, signed in or
+// browsing as a guest, lands on the map (2026-12-01 decision, replacing the Nov 24 /feed rule).
+export function homePath(signedIn: boolean, role: string | null | undefined): "/dashboard" | "/map" {
+  return signedIn && role === "business" ? "/dashboard" : "/map";
 }

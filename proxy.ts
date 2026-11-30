@@ -47,6 +47,20 @@ export async function proxy(request: NextRequest) {
     return home;
   }
 
+  // A guest's "Sign in" button links to /sign-in?next=<page> so sign-in returns them there.
+  if (pathname === "/sign-in" && !user) {
+    const next = safeNextPath(request.nextUrl.searchParams.get("next"));
+    if (next) {
+      supabaseResponse.cookies.set(NEXT_COOKIE, next, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: request.nextUrl.protocol === "https:",
+        path: "/",
+        maxAge: 600,
+      });
+    }
+  }
+
   // Signed-out visitors can browse the feed, map and deal pages (#156); see lib/auth/public-paths.ts.
   if (!user && !isPublicPath(pathname)) {
     const redirect = NextResponse.redirect(new URL("/sign-in", request.url));
