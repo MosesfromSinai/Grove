@@ -3,7 +3,7 @@
 // Redeemed (docs/design/mockups/Redeemed.dc.html): moving stripes, pulsing check with a spinning
 // dashed ring, the cream card with a shine sweep and a live clock with seconds. These always
 // run, so staff can tell a live screen from a screenshot.
-import Link from "next/link";
+import { useGoBack } from "./back-button";
 import { useEffect, useState } from "react";
 import type { Redemption } from "@/lib/supabase";
 
@@ -11,6 +11,7 @@ const stripes = { backgroundImage: "repeating-linear-gradient(135deg, rgba(255,2
 
 export function RedeemedView({ redemption }: { redemption: Redemption }) {
   const [now, setNow] = useState(() => new Date());
+  const goBack = useGoBack();
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(t);
@@ -27,9 +28,9 @@ export function RedeemedView({ redemption }: { redemption: Redemption }) {
             </span>
             grove · verified visit
           </span>
-          <Link href="/map" aria-label="Close" className="flex size-11 items-center justify-center rounded-full bg-white/15 text-white">
+          <button type="button" onClick={goBack} aria-label="Close" className="flex size-11 items-center justify-center rounded-full bg-white/15 text-white">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
-          </Link>
+          </button>
         </div>
         <div className="mt-14 flex flex-col items-center gap-[18px]">
           <div className="relative size-[132px]">
@@ -70,9 +71,9 @@ export function RedeemedView({ redemption }: { redemption: Redemption }) {
         </section>
 
         <p className="mt-8 text-center font-heading text-2xl font-extrabold tracking-[-0.4px]">Show this to the cashier.</p>
-        <Link href="/map" className="mt-auto flex h-[54px] items-center justify-center rounded-2xl border-2 border-bg-student/60 font-extrabold text-bg-student">
+        <button type="button" onClick={goBack} className="mt-auto flex h-[54px] items-center justify-center rounded-2xl border-2 border-bg-student/60 font-extrabold text-bg-student">
           Done
-        </Link>
+        </button>
       </div>
     </div>
   );
