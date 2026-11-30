@@ -6,7 +6,7 @@ import type { BusinessProfile } from "@/lib/supabase/types";
 import { BusinessOnboarding } from "./business-onboarding";
 
 const state = vi.hoisted(() => ({ profile: null as BusinessProfile | null, save: vi.fn(), pin: vi.fn(), locations: vi.fn(), updateProfile: vi.fn() }));
-vi.mock("@/lib/supabase", () => ({ isMockData: false, saveBusiness: state.save, setPin: state.pin, getBusinessLocationOptions: state.locations }));
+vi.mock("@/lib/supabase", () => ({ BUSINESS_TAGS: ["halal", "vegetarian", "vegan"], isMockData: false, saveBusiness: state.save, setPin: state.pin, getBusinessLocationOptions: state.locations }));
 vi.mock("./business-context", () => ({ useBusiness: () => ({ profile: state.profile, updateProfile: state.updateProfile }), BusinessLoading: () => <p>Loading</p> }));
 let root: Root;
 let container: HTMLDivElement;
