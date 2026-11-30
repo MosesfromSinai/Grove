@@ -121,6 +121,7 @@ function toBusinessPublic(b: MockBusiness): BusinessPublic {
     hours: b.hours,
     logo_url: b.logo_url,
     is_truck: b.is_truck,
+    tags: [...b.tags],
     open_now: b.open_now,
     redemption_mode: b.redemption_mode,
   };
@@ -186,6 +187,7 @@ export async function getDealsNearby(input: {
       business_name: b.name,
       logo_url: b.logo_url,
       is_truck: b.is_truck,
+      tags: [...b.tags],
       lat: b.lat,
       lng: b.lng,
       distance_m,
@@ -347,6 +349,7 @@ export async function saveBusiness(input: SaveBusinessInput): Promise<SaveBusine
   Object.assign(b, {
     name: value.name, address: value.address, lat: value.lat, lng: value.lng,
     hours: value.hours, logo_url: value.logo_url, is_truck: value.is_truck,
+    ...(value.tags ? { tags: value.tags } : {}),
     open_now: openNow(value.hours),
   });
   return delay({ ok: true, profile: toBusinessProfile(b) });

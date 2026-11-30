@@ -17,7 +17,7 @@ beforeEach(() => {
   HTMLDialogElement.prototype.close = function () { this.open = false; this.dispatchEvent(new Event("close")); };
   state.mock = true; state.mode.mockReset().mockResolvedValue({ ok: true, redemption_mode: "staff_scan" });
   state.pin.mockReset().mockResolvedValue({ ok: true, pin: demoPin }); state.update.mockReset().mockImplementation(value => { state.profile = value; }); state.refresh.mockReset();
-  state.profile = { membership_role: "owner", pin_ready: null, business: { id: "b1", name: "Kitchen", address: "Address", lat: 33.97, lng: -117.32, hours: {}, logo_url: null, is_truck: false, open_now: true, redemption_mode: "sticker" } };
+  state.profile = { membership_role: "owner", pin_ready: null, business: { id: "b1", name: "Kitchen", address: "Address", lat: 33.97, lng: -117.32, hours: {}, logo_url: null, is_truck: false, tags: [], open_now: true, redemption_mode: "sticker" } };
   container = document.createElement("div"); document.body.append(container); root = createRoot(container);
 });
 afterEach(async () => { await act(async () => root.unmount()); container.remove(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });

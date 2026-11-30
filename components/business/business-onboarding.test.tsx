@@ -13,7 +13,7 @@ let container: HTMLDivElement;
 beforeEach(async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   state.save.mockReset(); state.pin.mockReset(); state.locations.mockReset(); state.updateProfile.mockReset();
-  state.profile = { membership_role: "owner", pin_ready: null, business: { id: "b1", name: "Test Kitchen", address: "Test address", lat: 33.97, lng: -117.32, hours: {}, logo_url: "https://storage.example/existing.png", is_truck: false, open_now: false, redemption_mode: "sticker" } };
+  state.profile = { membership_role: "owner", pin_ready: null, business: { id: "b1", name: "Test Kitchen", address: "Test address", lat: 33.97, lng: -117.32, hours: {}, logo_url: "https://storage.example/existing.png", is_truck: false, tags: [], open_now: false, redemption_mode: "sticker" } };
   container = document.createElement("div"); document.body.append(container); root = createRoot(container);
   await act(async () => root.render(<BusinessOnboarding />));
 });
