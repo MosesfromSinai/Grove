@@ -41,3 +41,39 @@ export function RedeemedView({ redemption }: { redemption: Redemption }) {
           </div>
           <h1 className="text-[46px] leading-none tracking-[-1.5px] text-bg-student">Redeemed!</h1>
         </div>
+
+        <section aria-label="Redemption details" className="relative mt-8 flex flex-col gap-3.5 overflow-hidden rounded-[28px] bg-bg-student p-[22px] text-ink shadow-[0_18px_40px_rgba(0,0,0,0.22)]">
+          <span className="grove-shine absolute -top-5 left-0 h-[300px] w-[70px] rotate-[18deg] bg-orange-light/20" aria-hidden="true" />
+          <div className="relative flex flex-col gap-1">
+            <span className="text-[13px] font-bold text-ink-muted">{redemption.business_name}</span>
+            <span className="font-heading text-[28px] leading-[1.05] font-extrabold tracking-[-0.6px]">{redemption.deal_title}</span>
+          </div>
+          <div className="relative h-px bg-border" />
+          <div className="relative flex items-end justify-between gap-3">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[11px] font-extrabold tracking-[1px] text-ink-muted">LIVE TIME</span>
+              <span aria-live="off" className="font-heading text-[34px] leading-none font-extrabold tracking-[-0.5px] whitespace-nowrap text-green-dark tabular-nums" suppressHydrationWarning>
+                {now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" })}
+              </span>
+              <span className="text-[13px] text-ink-muted" suppressHydrationWarning>
+                {now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })} · redeemed just now
+              </span>
+            </div>
+            <span className="flex items-center gap-1.5 rounded-pill bg-green-tint px-2.5 py-1.5 text-xs font-extrabold text-green-dark">
+              <span className="relative size-2"><span className="grove-pulse absolute inset-0 rounded-full bg-green" style={{ animationDuration: "1.2s" }} /><span className="absolute inset-0 rounded-full bg-green" /></span>LIVE
+            </span>
+          </div>
+          <p className="relative flex items-center gap-2 text-[13px] text-ink-nav">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="text-green" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></svg>
+            Verified UCR student
+          </p>
+        </section>
+
+        <p className="mt-8 text-center font-heading text-2xl font-extrabold tracking-[-0.4px]">Show this to the cashier.</p>
+        <Link href="/map" className="mt-auto flex h-[54px] items-center justify-center rounded-2xl border-2 border-bg-student/60 font-extrabold text-bg-student">
+          Done
+        </Link>
+      </div>
+    </div>
+  );
+}
