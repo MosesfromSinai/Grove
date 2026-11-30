@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <title>Grove</title>
-  <path fill="#1E7A46" d="M0 0h512v512H0z"/>
-  <path fill="#FBF7EF" d="M256 368c-3-93-106-74-108-162 76-12 123 22 108 87 20-99 29-148 112-149 16 104-74 126-99 176l-1 48z"/>
-  <path fill="none" stroke="#1E7A46" stroke-linecap="round" stroke-width="12" d="m256 318 68-115m-71 101-58-55"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><title>Grove</title><rect width="512" height="512" fill="#1E7A46"/><g transform="translate(256 256) scale(18.731707317073173) translate(-12 -12)" fill="none" stroke="#FBF7EF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19 13 11"/></g></svg>
