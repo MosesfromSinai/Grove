@@ -45,3 +45,32 @@ export function UsedToday({ deal }: { deal: DealDetail }) {
             <p className="text-[15px] leading-normal text-ink-muted">Each student can redeem this deal once a day. It&apos;ll be ready again tomorrow.</p>
           </div>
         </div>
+        <div className="mt-8 flex flex-col gap-3.5 px-1">
+          <div className="flex flex-col gap-3.5 rounded-[22px] bg-surface p-4">
+            <div className="flex items-center gap-3">
+              <span className="flex size-[52px] shrink-0 items-center justify-center rounded-2xl bg-peach-deep text-brown" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>
+              </span>
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-extrabold [overflow-wrap:anywhere]">{deal.title}</span>
+                <span className="text-[13px] text-ink-muted">{deal.business.name}</span>
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="flex flex-col gap-0.5 rounded-[14px] bg-border-soft px-3 py-2.5">
+                <span className="text-[11px] font-extrabold tracking-[0.8px] text-ink-muted">REDEEMED</span>
+                <span className="font-extrabold whitespace-nowrap">{redeemedAt ? redemptionWhenLabel(redeemedAt, now).replace(" · ", ", ") : "Today"}</span>
+              </div>
+              <div className="flex flex-col gap-0.5 rounded-[14px] bg-border-soft px-3 py-2.5">
+                <span className="text-[11px] font-extrabold tracking-[0.8px] text-ink-muted">AVAILABLE AGAIN IN</span>
+                <span className="font-extrabold tabular-nums" suppressHydrationWarning>{resetIn(now)}</span>
+              </div>
+            </div>
+          </div>
+          <Link href="/feed" className="flex h-14 items-center justify-center rounded-2xl bg-green font-extrabold text-white">See other deals</Link>
+          <Link href="/map" className="flex h-12 items-center justify-center rounded-2xl text-[15px] font-bold text-green-dark">Back to map</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
