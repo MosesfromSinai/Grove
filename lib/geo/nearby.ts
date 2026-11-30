@@ -20,6 +20,7 @@ export const WALKING_RADIUS_M = 800;
 export function groupNearbyBusinesses(rows: DealCard[]): MapBusiness[] {
   const businesses = new Map<string, MapBusiness>();
   for (const row of rows) {
+    if (isTestBusiness(row.business_name)) continue;
     let business = businesses.get(row.business_id);
     if (!business) {
       business = {
@@ -39,8 +40,18 @@ export function groupNearbyBusinesses(rows: DealCard[]): MapBusiness[] {
   return [...businesses.values()].sort((a, b) => a.distanceM - b.distanceM);
 }
 
+// Miles with one decimal, like the canvas ("0.5 mi").
 export function formatDistance(metres: number): string {
-  return metres < 1_000
-    ? `${Math.round(metres)} m`
-    : `${(metres / 1_000).toFixed(1)} km`;
+  return `${Math.max(0.1, metres / 1_609.34).toFixed(1)} mi`;
+}
+
+// Test businesses ("[test] ...") stay out of the student map, deals and spot lists.
+export function isTestBusiness(name: string): boolean {
+  return name.trim().toLowerCase().startsWith("[test]");
+}
+
+// Two-letter monogram for spot tiles: "Orange Peel Tacos" -> "OP".
+export function monogram(name: string): string {
+  const words = name.replace(/['’]/g, "").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean);
+  return ((words[0]?.[0] ?? "") + (words[1]?.[0] ?? words[0]?.[1] ?? "")).toUpperCase() || "?";
 }
