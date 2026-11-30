@@ -71,13 +71,13 @@ function StickerPanel({ businessId }: { businessId: string }) {
     finally { anchor.remove(); }
   }
 
-  if (loadError) return <section role="alert" className="rounded-card border border-border bg-surface-dashboard p-6"><p className="text-destructive">{loadError}</p><Button onClick={retryLoad} className="mt-4">Retry sticker</Button></section>;
+  if (loadError) return <section role="alert" className="rounded-card bg-surface-dashboard p-6 shadow-card"><p className="text-destructive">{loadError}</p><Button onClick={retryLoad} className="mt-4">Retry sticker</Button></section>;
   if (!result) return <p role="status" className="p-6 text-ink-muted">Loading your permanent sticker…</p>;
-  if (!sticker) return <section className="rounded-card border border-border bg-surface-dashboard p-6"><h2 className="text-xl">Sticker not available</h2><p className="mt-3 text-ink-muted">This business has no permanent sticker link available. Ask the Grove coordinator to check its setup, then retry.</p><Button onClick={retryLoad} className="mt-4">Retry sticker</Button></section>;
-  if (configurationError) return <section role="alert" className="rounded-card border border-border bg-surface-dashboard p-6"><h2 className="text-xl">Sticker link needs setup</h2><p className="mt-3 text-ink-muted">{configurationError}</p></section>;
+  if (!sticker) return <section className="rounded-card bg-surface-dashboard p-6 shadow-card"><h2 className="text-xl">Sticker not available</h2><p className="mt-3 text-ink-muted">This business has no permanent sticker link available. Ask the Grove coordinator to check its setup, then retry.</p><Button onClick={retryLoad} className="mt-4">Retry sticker</Button></section>;
+  if (configurationError) return <section role="alert" className="rounded-card bg-surface-dashboard p-6 shadow-card"><h2 className="text-xl">Sticker link needs setup</h2><p className="mt-3 text-ink-muted">{configurationError}</p></section>;
 
-  return <div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-    <section aria-label="Counter sticker preview" aria-busy={!current} className="min-w-0 rounded-card bg-border-soft p-5 sm:p-7">
+  return <div className="flex min-w-0 flex-wrap items-start gap-6">
+    <section aria-label="Counter sticker preview" aria-busy={!current} className="min-w-0 flex-[1_1_380px] rounded-[28px] bg-border p-5 sm:p-10">
       {current && "url" in current ? <Image src={current.url} alt={`Grove counter sticker for ${name}`} width={size * STICKER_DPI} height={size * STICKER_DPI} unoptimized className="mx-auto aspect-square h-auto w-full max-w-md" />
         : <div className="flex aspect-square flex-col items-center justify-center gap-4 rounded-card bg-bg-dashboard p-5 text-center">
           <QrCode aria-hidden="true" className="size-10 text-green" />
@@ -87,8 +87,8 @@ function StickerPanel({ businessId }: { businessId: string }) {
       <p className="mt-2 text-sm text-green-dark [overflow-wrap:anywhere]">{url}</p>
       {isMockData && <p className="mt-3 text-sm text-ink-fine">Demo sticker. Use this only to review the local preview; the printed image is marked DEMO.</p>}
     </section>
-    <section aria-labelledby="print-heading" className="min-w-0 rounded-card border border-border bg-surface-dashboard p-5 shadow-card sm:p-7">
-      <h2 id="print-heading" className="text-2xl">Print it</h2>
+    <section aria-labelledby="print-heading" className="min-w-0 flex-[1_1_340px] rounded-card bg-surface-dashboard p-6 shadow-card">
+      <h2 id="print-heading" className="text-[22px]">Print it</h2>
       <fieldset className="mt-5">
         <legend className="text-sm font-bold">Sticker size</legend>
         <div className="mt-3 flex flex-wrap gap-2">{STICKER_SIZES.map(inches => <label key={inches} className="relative cursor-pointer"><input type="radio" name="sticker-size" value={inches} checked={size === inches} onChange={() => { setSize(inches); setMessage(""); }} className="peer sr-only" /><span className="flex min-h-11 items-center justify-center rounded-pill border border-border-strong px-4 text-sm font-bold peer-checked:border-ink peer-checked:bg-ink peer-checked:text-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-green">{inches} × {inches} in</span></label>)}</div>

@@ -102,8 +102,8 @@ function Settings({ profile }: { profile: BusinessProfile }) {
   // Staff scan is a stretch goal (#20 not built), so it's offered only to a business already in
   // that mode, disabled, so it can switch back to Sticker.
   return <div className="mt-6 grid items-start gap-6 xl:grid-cols-2">
-    <section aria-labelledby="redemption-settings-heading" className="min-w-0 rounded-card border border-border bg-surface-dashboard p-5 shadow-card sm:p-7">
-      <div className="flex items-center gap-3"><span className="rounded-button bg-green-tint p-3 text-green"><ScanLine aria-hidden="true" className="size-5" /></span><h2 id="redemption-settings-heading" className="text-2xl">Redemption settings</h2></div>
+    <section aria-labelledby="redemption-settings-heading" className="min-w-0 rounded-card bg-surface-dashboard p-6 shadow-card">
+      <div className="flex items-center gap-3"><span className="rounded-button bg-green-tint p-3 text-green"><ScanLine aria-hidden="true" className="size-5" /></span><h2 id="redemption-settings-heading" className="text-[22px]">Redemption settings</h2></div>
       <p className="mt-4 text-sm leading-relaxed text-ink-muted">Choose how students verify a visit. Your permanent counter sticker link stays the same.</p>
       <p className="mt-3 text-sm font-bold">Current mode: {modeName[profile.business.redemption_mode]}</p>
       {!owner && <p className="mt-3 text-sm text-ink-muted">Only the business owner can change redemption settings or reset the PIN.</p>}
@@ -123,8 +123,8 @@ function Settings({ profile }: { profile: BusinessProfile }) {
       <p role="status" className="mt-3 text-sm text-green-dark">{modeMessage}</p>
       {(blocked || modeUncertain) && <Button variant="outline" onClick={refresh} className="mt-3">Reload business</Button>}
     </section>
-    <section aria-labelledby="backup-pin-heading" className="min-w-0 rounded-card border border-border bg-surface-dashboard p-5 shadow-card sm:p-7">
-      <div className="flex items-center gap-3"><span className="rounded-button bg-peach p-3 text-brown"><KeyRound aria-hidden="true" className="size-5" /></span><h2 id="backup-pin-heading" className="text-2xl">Backup store PIN</h2></div>
+    <section aria-labelledby="backup-pin-heading" className="min-w-0 rounded-card bg-surface-dashboard p-6 shadow-card">
+      <div className="flex items-center gap-3"><span className="rounded-button bg-peach p-3 text-brown"><KeyRound aria-hidden="true" className="size-5" /></span><h2 id="backup-pin-heading" className="text-[22px]">Backup store PIN</h2></div>
       <p className="mt-4 text-sm leading-relaxed text-ink-muted">If a student’s location is not working in Sticker mode, staff can tell them this PIN to redeem instead. Each successful redemption still counts as a visit.</p>
       <p className="mt-3 text-sm text-ink-fine">Existing PINs cannot be viewed. Reset only when you need a new one.</p>
       {newPin && <div className="mt-5 rounded-button border border-border-strong bg-bg-dashboard p-4"><label htmlFor="new-backup-pin" className="block text-sm font-bold">New backup PIN · shown once</label><output id="new-backup-pin" className="mt-3 block font-heading text-4xl font-extrabold tracking-[0.3em]">{newPin}</output><Button variant="outline" className="mt-4" onClick={() => { lifetime.current.pinVisible = false; setNewPin(null); setPinNotice("PIN hidden. It cannot be shown again."); }}>I’ve saved it — hide PIN</Button></div>}
