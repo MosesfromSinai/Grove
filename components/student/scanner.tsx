@@ -117,7 +117,7 @@ export function Scanner() {
       try {
         scanner?.stop().then(() => scanner?.clear()).catch(() => {});
       } catch {
-        scanner?.clear();
+        try { scanner?.clear(); } catch { /* nothing was rendered */ }
       }
     };
   }, [phase, dealId, position]);
