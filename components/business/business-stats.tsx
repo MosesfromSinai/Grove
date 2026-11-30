@@ -8,7 +8,7 @@ import { BusinessLoading, useBusiness } from "./business-context";
 import { hourLabel, hourRange, peakHour, quietestHour } from "./stats-format";
 
 const DAY_MS = 86_400_000;
-const card = "min-w-0 rounded-card border border-border bg-surface-dashboard p-6 shadow-card";
+const card = "min-w-0 rounded-card bg-surface-dashboard p-6 shadow-card";
 
 function PerDeal({ stats }: { stats: Stats }) {
   const top = stats.perDeal[0]?.count ?? 0;
