@@ -137,3 +137,25 @@
     @apply font-heading font-extrabold tracking-[-0.02em];
   }
 }
+
+/* Canvas animations (docs/design/mockups). The Redeemed screen's stripes, ring, pulse and shine
+   always run: they are how staff tell a live screen from a screenshot. */
+@keyframes groveFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes groveScan { 0% { translate: 0 0; } 50% { translate: 0 var(--grove-scan-travel, 236px); } 100% { translate: 0 0; } }
+@keyframes groveShine { 0% { translate: -160px 0; } 100% { translate: 520px 0; } }
+@keyframes groveSpin { to { rotate: 360deg; } }
+@keyframes groveStripes { from { background-position: 0 0; } to { background-position: 102px 0; } }
+@keyframes grovePulse { 0% { scale: 1; opacity: 0.55; } 100% { scale: 1.7; opacity: 0; } }
+@keyframes groveLive { 0% { box-shadow: 0 0 0 0 rgba(30, 122, 70, 0.5); } 100% { box-shadow: 0 0 0 10px rgba(30, 122, 70, 0); } }
+@layer utilities {
+  .grove-float { animation: groveFloat 4.5s ease-in-out infinite; }
+  .grove-scan { animation: groveScan 2.4s ease-in-out infinite; }
+  .grove-shine { animation: groveShine 2.8s ease-in-out infinite; }
+  .grove-spin { animation: groveSpin 8s linear infinite; }
+  .grove-stripes { animation: groveStripes 3s linear infinite; }
+  .grove-pulse { animation: grovePulse 1.6s ease-out infinite; }
+  .grove-live { animation: groveLive 1.4s ease-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .grove-float, .grove-scan { animation: none; }
+  }
+}
