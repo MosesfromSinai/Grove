@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { BackButton } from "@/components/student/back-button";
 
 export function DashboardBack() {
-  const home = usePathname() === "/dashboard";
-  return <BackButton fallback="/dashboard" onlyWithHistory={home} className="mb-4" />;
+  const pathname = usePathname();
+  // Keyed by page: the shell stays mounted between dashboard pages, the button shouldn't.
+  return <BackButton key={pathname} fallback="/dashboard" onlyWithHistory={pathname === "/dashboard"} className="mb-4" />;
 }

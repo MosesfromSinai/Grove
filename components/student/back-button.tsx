@@ -39,9 +39,9 @@ type BackProps = { label?: string; tone?: "light" | "dark"; className?: string; 
 // there is somewhere inside Grove to go back to. onBack: close something instead (the filter sheet).
 export function BackButton({ label = "Back", tone = "light", className = "", fallback = "/map", onlyWithHistory = false, onBack }: BackProps) {
   const goBack = useGoBack(fallback);
-  const pathname = usePathname();
   const [show, setShow] = useState(!onlyWithHistory);
-  useEffect(() => { if (onlyWithHistory) queueMicrotask(() => setShow(hasInAppHistory())); }, [onlyWithHistory, pathname]);
+  // Checked after mount (a new page mounts a new button), once NavTracker has counted the view.
+  useEffect(() => { if (onlyWithHistory) queueMicrotask(() => setShow(hasInAppHistory())); }, [onlyWithHistory]);
   if (!show) return null;
   return (
     <button type="button" onClick={onBack ?? goBack} aria-label={label}
