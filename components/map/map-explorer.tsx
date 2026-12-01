@@ -87,5 +87,46 @@ export function MapExplorer() {
     </div>
   );
 
-  return null; // layout follows
+  return (
+    <div className="lg:fixed lg:inset-0 lg:top-[72px] lg:overflow-auto lg:bg-student">
+      <div className="lg:mx-auto lg:flex lg:h-full lg:min-h-[608px] lg:max-w-[1280px] lg:gap-6 lg:p-6">
+        <div className="lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-3">
+          {/* Phone tiers: header (logo, Filters) and chips stay put while the page scrolls. */}
+          <div className="sticky top-0 z-20 -mx-4 -mt-[max(16px,env(safe-area-inset-top))] bg-bg-student pt-[env(safe-area-inset-top)] lg:hidden">
+            <div className="flex h-14 items-center justify-between gap-3 px-4">
+              <Logo compact />
+              {filtersButton(!desktop)}
+            </div>
+            <QuickChips filters={filters} onToggle={toggle} className="pb-2" />
+            {note && <p role="status" className="px-4 pb-2 text-xs text-ink-muted">{note}</p>}
+          </div>
+          {/* Desktop toolbar above the map card. */}
+          <div className="hidden items-center gap-2 lg:flex">
+            <QuickChips filters={filters} onToggle={toggle} className="flex-1" />
+            {filtersButton(desktop)}
+          </div>
+          {desktop && note && <p role="status" className="text-xs text-ink-muted">{note}</p>}
+
+          {/* As tall as possible while "Around campus" and the top of the first row still show
+              above the tab bar on first load: viewport − tiers (108) − gap (8) − tab bar (57)
+              − 96, never under 340px. */}
+          <div className="relative mt-2 h-[max(340px,calc(100dvh-269px-env(safe-area-inset-top)-env(safe-area-inset-bottom)))] overflow-hidden rounded-card border border-border shadow-card lg:mt-0 lg:h-auto lg:min-h-0 lg:flex-1">
+            <NearbyMap center={location.coordinates} fitKey={fitKey} businesses={spots} selectedId={selected?.id ?? null} onSelect={selectPin} onBackgroundClick={clearSelection} />
+            <div className={`absolute right-3 bottom-3 z-10 items-center gap-2 lg:right-4 lg:bottom-4 ${selected ? "hidden lg:flex" : "flex"}`}>
+              <span aria-label="Pin colors" className={`${pill} flex items-center gap-2.5 px-3 py-1.5 text-xs font-bold whitespace-nowrap text-ink-muted`}>
+                <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-orange" />Deal</span>
+                <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-green" />No deal</span>
+              </span>
+              <button type="button" onClick={() => { location.locate(); setFitKey((value) => value + 1); }} disabled={location.status === "locating"} aria-label="Center on my location"
+                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-green-dark shadow-card disabled:opacity-60">
+                <LocateFixed size={20} aria-hidden="true" />
+              </button>
+            </div>
+            {selected && !desktop && <SpotCard spot={selected} onClose={clearSelection} onViewSpot={() => viewSpot(selected.id)} className="absolute inset-x-3 bottom-3 z-10" />}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
 }
