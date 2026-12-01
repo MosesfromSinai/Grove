@@ -116,23 +116,24 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
     };
   }, []);
 
-  // Frame campus and the Grove spots (zoom 13.5–16) inside the card. Refits when the origin
-  // changes, when the first spots arrive, when the card resizes, and when asked (fitKey: the
-  // locate button and filter changes).
-  // Refit whenever the card changes size (rotation, the address bar, the desktop window).
-  const [size, setSize] = useState(0);
+  // A real resize (rotation, a desktop window) only resizes the canvas and keeps the current
+  // center and zoom. It never refits: iOS Safari's toolbar used to change the card height while
+  // scrolling, and the refit made the map zoom by itself.
   useEffect(() => {
     const el = container.current?.parentElement;
     if (!el || typeof ResizeObserver === "undefined") return;
     let frame = 0;
-    const observer = new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => setSize((n) => n + 1)); });
+    const observer = new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => map.current?.resize()); });
     observer.observe(el);
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, []);
+
+  // Frame campus and the Grove spots (zoom 13.5–16) inside the card. Refits only on first load,
+  // Locate (a new origin or fitKey) and filter changes (a new set of spots); never on scroll or resize.
   const fitted = useRef<string | null>(null);
   useEffect(() => {
     if (!ready || !map.current || failed) return;
-    const key = `${center.lat},${center.lng},${fitKey},${businesses.map((b) => b.id).join()},${size}`; // refits when the set of spots changes (filters)
+    const key = `${center.lat},${center.lng},${fitKey},${businesses.map((b) => b.id).join()}`; // first load, Locate (center, fitKey), filter changes (the set of spots)
     if (fitted.current === key) return;
     fitted.current = key;
     map.current.resize();
@@ -155,7 +156,7 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
       padding,
       duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500,
     });
-  }, [center, businesses, fitKey, size, ready, failed]);
+  }, [center, businesses, fitKey, ready, failed]);
 
   useEffect(() => {
     if (!ready || !map.current || failed) return;
