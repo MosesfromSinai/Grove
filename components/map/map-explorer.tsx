@@ -110,8 +110,9 @@ export function MapExplorer() {
 
           {/* As tall as possible while "Around campus" and the top of the first row still show
               above the tab bar on first load: viewport − tiers (108) − gap (8) − tab bar (57)
-              − 96, never under 340px. */}
-          <div className="relative mt-2 h-[max(340px,calc(100dvh-269px-env(safe-area-inset-top)-env(safe-area-inset-bottom)))] overflow-hidden rounded-card border border-border shadow-card lg:mt-0 lg:h-auto lg:min-h-0 lg:flex-1">
+              − 96, never under 340px. svh (the small viewport) doesn't change when Safari's
+              toolbar collapses while scrolling, so the card height (and the map) stays put. */}
+          <div className="relative mt-2 h-[max(340px,calc(100svh-269px-env(safe-area-inset-top)-env(safe-area-inset-bottom)))] overflow-hidden rounded-card border border-border shadow-card lg:mt-0 lg:h-auto lg:min-h-0 lg:flex-1">
             <NearbyMap center={location.coordinates} fitKey={fitKey} businesses={spots} selectedId={selected?.id ?? null} onSelect={selectPin} onBackgroundClick={clearSelection} />
             <div className={`absolute right-3 bottom-3 z-10 items-center gap-2 lg:right-4 lg:bottom-4 ${selected ? "hidden lg:flex" : "flex"}`}>
               <span aria-label="Pin colors" className={`${pill} flex items-center gap-2.5 px-3 py-1.5 text-xs font-bold whitespace-nowrap text-ink-muted`}>

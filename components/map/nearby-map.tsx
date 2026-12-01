@@ -144,6 +144,23 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, []);
 
+  // A tapped pin or list row brings that spot into view above the spot card, keeping the
+  // zoom (within 13.5–16). This is the only camera move besides the fit below and the user's own.
+  const panned = useRef<string | null>(null);
+  useEffect(() => {
+    if (!ready || !map.current || failed || !selectedId || panned.current === selectedId) return;
+    const spot = businesses.find((b) => b.id === selectedId);
+    if (!spot) return;
+    panned.current = selectedId;
+    const desktop = window.matchMedia("(min-width: 1024px)").matches;
+    map.current.easeTo({
+      center: [spot.lng, spot.lat],
+      zoom: Math.min(16, Math.max(13.5, map.current.getZoom())),
+      padding: desktop ? { top: 0, bottom: 0, left: 0, right: 0 } : { top: 24, bottom: 160, left: 24, right: 24 },
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 400,
+    });
+  }, [selectedId, businesses, ready, failed]);
+  useEffect(() => { if (!selectedId) panned.current = null; }, [selectedId]);
   // Frame campus and the Grove spots (zoom 13.5–16) inside the card. Refits only on first load,
   // Locate (a new origin or fitKey) and filter changes (a new set of spots); never on scroll or resize.
   const fitted = useRef<string | null>(null);
