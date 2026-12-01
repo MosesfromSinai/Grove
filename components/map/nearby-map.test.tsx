@@ -20,6 +20,7 @@ const mock = vi.hoisted(() => {
 });
 
 vi.mock("@/lib/supabase", () => ({ getDealsNearby: mock.nearby }));
+vi.mock("@/components/student/back-button", () => ({ BackButton: () => null }));
 
 vi.mock("mapbox-gl", () => ({
   default: {
