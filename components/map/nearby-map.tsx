@@ -89,6 +89,22 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
           if (target instanceof Element && target.closest(".grove-map-pin")) return;
           background.current?.();
         });
+        // Page scrolling must never zoom the map: wheel zoom is off on touch devices, and on
+        // desktop it's on only while the pointer is over the map.
+        instance.scrollZoom.disable();
+        if (!window.matchMedia("(pointer: coarse)").matches) {
+          const el = instance.getCanvasContainer();
+          el.addEventListener("mouseenter", () => instance?.scrollZoom.enable());
+          el.addEventListener("mouseleave", () => instance?.scrollZoom.disable());
+        }
+        // The current camera, for tests and debugging (read-only data attributes on the frame).
+        instance.on("moveend", () => {
+          const frame = container.current?.parentElement;
+          if (!frame || !instance) return;
+          const { lat, lng } = instance.getCenter();
+          frame.dataset.center = `${lat.toFixed(6)},${lng.toFixed(6)}`;
+          frame.dataset.zoom = instance.getZoom().toFixed(5);
+        });
         instance.on("load", () => {
           if (cancelled || !instance) return;
           hidePlaceIcons(instance);
