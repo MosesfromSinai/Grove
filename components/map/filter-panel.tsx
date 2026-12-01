@@ -6,6 +6,7 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { NO_FILTERS, type MapFilters } from "@/lib/geo/nearby";
+import { BackButton } from "@/components/student/back-button";
 
 const options: { key: keyof MapFilters; label: string; hint?: string }[] = [
   { key: "openNow", label: "Open now" },
@@ -48,7 +49,10 @@ export function FilterPanel({ filters, onChange, onClose, count }: Props) {
       <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="filters-h" tabIndex={-1}
         className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col rounded-t-[28px] bg-surface pb-[calc(16px+env(safe-area-inset-bottom))] shadow-card outline-none lg:absolute lg:inset-x-auto lg:top-14 lg:right-0 lg:bottom-auto lg:w-80 lg:rounded-card lg:pb-4">
         <div className="mx-auto mt-3 h-1 w-10 shrink-0 rounded-pill bg-border-strong lg:hidden" aria-hidden="true" />
-        <h2 id="filters-h" className="px-5 pt-3 pb-1 text-xl">Filters</h2>
+        <div className="flex items-center gap-3 px-4 pt-3 pb-1">
+          <BackButton label="Close filters" onBack={onClose} className="shadow-none ring-1 ring-border" />
+          <h2 id="filters-h" className="text-xl">Filters</h2>
+        </div>
         <ul className="min-h-0 overflow-y-auto px-2">
           {options.map(({ key, label, hint }) => (
             <li key={key}>
