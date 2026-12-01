@@ -72,7 +72,7 @@ export function MapExplorer() {
   const filtersButton = (owns: boolean) => (
     <div className="pointer-events-auto relative ml-auto shrink-0">
       <button type="button" onClick={() => setPanelOpen(true)} aria-haspopup="dialog" aria-expanded={panelOpen && owns}
-        className={`${pill} flex min-h-11 items-center gap-2 px-4 text-sm font-bold whitespace-nowrap text-ink`}>
+        className={`${pill} flex h-11 items-center gap-2 px-4 text-sm font-semibold whitespace-nowrap text-ink`}>
         <SlidersHorizontal size={16} className="text-green" aria-hidden="true" />Filters
         {count > 0 && <span className="flex size-5 items-center justify-center rounded-full bg-green text-xs font-extrabold text-white" aria-label={`${count} on`}>{count}</span>}
       </button>
@@ -95,7 +95,7 @@ export function MapExplorer() {
           {/* Phone: logo and Filters on top, quick chips below. Desktop uses the toolbar above. */}
           <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-2.5 pt-[max(12px,env(safe-area-inset-top))] lg:inset-x-4 lg:top-4 lg:pt-0">
             <div className="flex items-center justify-between gap-2 px-4 lg:hidden">
-              <span className={`${pill} pointer-events-auto py-1.5 pr-4 pl-1.5`}><Logo /></span>
+              <span className={`${pill} pointer-events-auto flex h-11 items-center pr-3.5 pl-1.5`}><Logo compact /></span>
               {filtersButton(!desktop)}
             </div>
             <QuickChips filters={filters} onToggle={toggle} className="pointer-events-auto lg:hidden" />
