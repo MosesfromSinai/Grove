@@ -7,6 +7,7 @@ import { campusClock, getMyProfile, getMyRedemptions, signOut, type MyProfile, t
 import { redemptionWhenLabel } from "./format";
 import { SpotTile } from "@/components/brand/spot-tile";
 import { InstallGuide } from "@/components/pwa/install-guide";
+import { BackButton } from "./back-button";
 
 type Loaded = { profile: MyProfile | null; redemptions: Redemption[]; now: number };
 
@@ -55,6 +56,7 @@ export function Profile() {
 
   return (
     <div className="flex flex-col gap-5">
+      <BackButton className="-mb-1" />
       <header className="flex items-center gap-3.5">
         <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-peach-deep font-heading text-xl font-extrabold">
           {initials(name)}

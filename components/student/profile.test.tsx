@@ -13,6 +13,7 @@ vi.mock("@/lib/supabase", async (original) => ({
   signOut: mock.signOut,
 }));
 vi.mock("@/components/pwa/install-guide", () => ({ InstallGuide: () => null }));
+vi.mock("./back-button", () => ({ BackButton: () => null }));
 
 const jordan = { full_name: "Jordan Reyes", email: "jordan.r@ucr.edu", campus_name: "UC Riverside", verified_student: true };
 const visit = (id: string, at: Date) => ({

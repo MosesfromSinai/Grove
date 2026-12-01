@@ -12,7 +12,7 @@ import { errorMessages } from "./error-messages";
 import { PinEntry } from "./pin-entry";
 import { RedeemedView } from "./redeemed-view";
 import { UsedToday } from "./used-today";
-import { useGoBack } from "./back-button";
+import { BackButton } from "./back-button";
 
 type Phase = "locating" | "denied" | "scanning" | "redeeming" | "done" | "error" | "failed" | "camera-error";
 type Torch = { on: boolean; set: (on: boolean) => Promise<void> } | null;
@@ -35,7 +35,6 @@ export function Scanner() {
   const [deal, setDeal] = useState<DealDetail | null>(null);
   const [pinOpen, setPinOpen] = useState(false);
   const [torch, setTorch] = useState<Torch>(null);
-  const goBack = useGoBack(dealId ? `/deals/${dealId}` : "/map");
 
   useEffect(() => {
     if (!dealId) return;
@@ -165,9 +164,7 @@ export function Scanner() {
           if a long message needs more room. */}
       <div className="relative flex h-full flex-col items-center overflow-y-auto px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))]">
       <div className="relative z-10 flex w-full items-center justify-between gap-2.5">
-        <button type="button" onClick={goBack} aria-label="Close scanner" className={glass}>
-          <svg width="20" height="20" viewBox="0 0 24 24" {...stroke} strokeWidth="2.4"><path d="M18 6 6 18M6 6l12 12" /></svg>
-        </button>
+        <BackButton tone="dark" label="Back" fallback={`/deals/${dealId}`} />
         <span className="flex min-w-0 flex-col items-center gap-0.5 rounded-[18px] bg-white/15 px-4 py-2 text-center">
           <span className="text-[11px] font-bold tracking-[0.8px] text-border-strong">REDEEMING</span>
           {deal && <span className="max-w-56 truncate text-[15px] font-extrabold">{deal.title}</span>}

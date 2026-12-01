@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/client";
 import { useSearchParams } from "next/navigation";
+import { BackButton } from "@/components/student/back-button";
 
 const ERROR_MESSAGES: Record<string, string> = {
   missing_code: "Sign-in failed. Please try again.",
@@ -41,6 +42,7 @@ export default function SignInForm() {
       <div className="relative flex flex-1 flex-col overflow-hidden px-7 pt-[max(16px,env(safe-area-inset-top))] pb-10 lg:min-h-dvh lg:justify-center lg:px-16">
         <span className="absolute -top-[70px] -left-[90px] size-[300px] rounded-full bg-green lg:size-[460px]" aria-hidden="true" />
         <span className="absolute top-[250px] -right-[60px] size-[200px] rounded-full bg-green lg:top-auto lg:-bottom-20 lg:size-[340px]" aria-hidden="true" />
+        <BackButton className="relative z-10 mb-2 lg:absolute lg:top-6 lg:left-6" />
         <div className="relative h-[200px] shrink-0 lg:absolute lg:inset-0 lg:h-auto" aria-hidden="true">
           <span className={`${tile} top-[30px] left-[6px] size-[72px] -rotate-[8deg] rounded-[24px] bg-peach lg:top-[14%] lg:left-[14%] lg:scale-125`} style={{ animationDuration: "4s" }}><TacoArt /></span>
           <span className={`${tile} top-[8px] right-[12px] size-16 rotate-[10deg] bg-green-tint lg:top-[12%] lg:right-[16%] lg:scale-125`} style={{ animationDuration: "5s" }}><DrinkArt /></span>

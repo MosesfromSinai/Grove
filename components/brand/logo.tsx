@@ -1,6 +1,6 @@
 // The Grove logo: white leaf in a green circle, next to the lowercase wordmark.
 // Used on the map pill, the desktop top bar, sign-in and the business dashboard.
-export function Logo({ className = "" }: { className?: string }) {
+export function Logo({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   return (
     <span className={`inline-flex items-center gap-2 whitespace-nowrap ${className}`}>
       <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-green">
@@ -9,7 +9,7 @@ export function Logo({ className = "" }: { className?: string }) {
           <path d="M5 19 13 11" />
         </svg>
       </span>
-      <span className="font-heading text-2xl leading-none font-extrabold tracking-[-0.5px] text-green-dark">grove</span>
+      <span className={`font-heading leading-none font-extrabold tracking-[-0.5px] text-green-dark ${compact ? "text-xl" : "text-2xl"}`}>grove</span>
     </span>
   );
 }

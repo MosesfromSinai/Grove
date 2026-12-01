@@ -27,6 +27,7 @@ How each session catches up on this file: `CLAUDE.md` → Session protocol, step
 - **2026-10-08:** Professor approved the reframed idea: campus marketing platform for food businesses near campuses.
 
 ## Moses
+- **2026-12-01:** **Decision** (affects Hikaru, Edward, Adolfo): compact map controls, lists scroll independently, back buttons on every page.
 - **2026-12-01:** **Decision** (affects everyone): Moses changed the first page for all visitors to the map; signed-out visitors browse as guests.
 - **2026-12-01:** **Decision** (affects Hikaru, Edward): map sheet and chips touch fixes, desktop filter toolbar, WebKit bug sweep.
 - **2026-12-01:** **Decision** (affects Hikaru, Edward, Celso, Adolfo): Moses overrode ownership for phone and desktop fixes: map sheet with snap points, Filters with dietary tags, Near campus removed, back buttons, desktop sign-in, slogan changed to "Where Small Kitchens Find Big Crowds."

@@ -8,6 +8,7 @@ import { groupNearbyBusinesses, isTestBusiness, type MapBusiness } from "@/lib/g
 import { SpotList } from "@/components/map/spot-list";
 import { DealCard, type LiveDeal } from "./deal-card";
 import { useSignedIn } from "./use-signed-in";
+import { BackButton } from "./back-button";
 
 // UC Riverside campus center. Same value as UCR_CENTER in mocks/data.ts, which
 // lib/supabase doesn't re-export. Module-level so the reference stays stable.
@@ -57,6 +58,7 @@ export function Feed() {
 
   return (
     <div>
+      <BackButton className="mb-3" />
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
           <h1 className="text-4xl">Deals</h1>

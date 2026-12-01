@@ -121,6 +121,11 @@ _Record things only you need to remember (gotchas, commands, links). Decisions t
 ## Session log
 _Newest at the top. One entry per session._
 
+### 2026-12-01 (chips and sheet scroll)
+- **Did:** Compact map controls (36px chips, 44px logo and Filters pills); all four chips fit at 390 and 393, scroll with 16px ends at 360. The sheet list scrolls on its own at half and full; only the handle and header move the sheet. Back buttons on every student and dashboard page (history, else /map or the dashboard; hidden on Map and the overview without history).
+- **Next:** Real-iPhone check of chips and sheet; demo script (#25) and pitch deck (#26).
+- **Blockers:** None.
+
 ### 2026-12-01 (map touch and filters)
 - **Did:** Map is the first page for everyone (guests browse; Sign in returns to the page). Rebuilt the places sheet's touch handling like Apple Maps (drag anywhere, momentum, native list scrolling, collapse from the list top). Chips row with 16px ends, a fade and pan-x; desktop chips and Filters moved to a toolbar above the map. WebKit and Chromium sweep at iPhone 14, 360x780, 1280 and 1440; fixed the scanner layout and the PIN sheet stacking found there.
 - **Next:** Real-iPhone check of the sheet, chips and scanner; demo script (#25) and pitch deck (#26).
