@@ -5,14 +5,16 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { dashboardLinks } from "@/components/business/dashboard-nav";
+import { BusinessIdentity } from "@/components/business/business-context";
+import { DashboardNav, dashboardLinks } from "@/components/business/dashboard-nav";
 
 export function DashboardTopBar() {
   const pathname = usePathname();
   const sheet = useRef<HTMLDialogElement>(null);
   const page = dashboardLinks.find((l) => l.href === pathname)?.label ?? "Dashboard";
+  const close = () => sheet.current?.close();
 
   return <>
     <header className="sticky top-0 z-40 grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-border-strong bg-surface-dashboard px-4 pt-[env(safe-area-inset-top)] lg:hidden">
@@ -25,5 +27,18 @@ export function DashboardTopBar() {
         <Menu aria-hidden="true" className="size-6" strokeWidth={2} />
       </button>
     </header>
+
+    <dialog ref={sheet} aria-label="Dashboard menu" onClick={(e) => e.target === sheet.current && close()}
+      className="m-0 mt-auto max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-card bg-surface-dashboard p-4 pb-[calc(16px+env(safe-area-inset-bottom))] text-ink shadow-card backdrop:bg-ink/40 lg:hidden">
+      <div className="flex items-center justify-between">
+        <p className="font-heading text-lg font-extrabold">Menu</p>
+        <button type="button" aria-label="Close menu" onClick={close}
+          className="flex size-11 items-center justify-center rounded-button hover:bg-green-tint/60 focus-visible:outline-2 focus-visible:outline-green">
+          <X aria-hidden="true" className="size-6" strokeWidth={2} />
+        </button>
+      </div>
+      <BusinessIdentity />
+      <DashboardNav onNavigate={close} />
+    </dialog>
   </>;
 }
