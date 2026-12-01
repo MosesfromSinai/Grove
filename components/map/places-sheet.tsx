@@ -1,9 +1,9 @@
 "use client";
 
-// "Around campus" bottom sheet with three snap points, like Apple Maps: peek (about 22% of the
-// screen), half and full. Drag anywhere on it to move it, following the finger, with momentum.
-// The list scrolls natively at half and full once it's scrolled; at its top, swipes move the
-// sheet (up expands, down collapses), and any swipe at peek moves the sheet. The map stays draggable above it.
+// "Around campus" bottom sheet with three snap points: peek (about 22% of the screen), half
+// and full. At peek, dragging anywhere moves it; at half and full the list scrolls natively
+// on its own and only the handle and header move the sheet (following the finger, with
+// momentum). Tapping the header steps peek → half → full → peek. The map stays draggable above it.
 // On desktop it is a plain card (no snapping).
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
@@ -63,6 +63,9 @@ export function PlacesSheet({ snap, onSnap, onHeight, header, children, busy }: 
     function start(e: TouchEvent) {
       if (desktop() || e.touches.length !== 1) return;
       const fromList = !!list.current?.contains(e.target as Node);
+      // At half and full the list scrolls natively on its own; only the handle and header move
+      // the sheet. At peek (one row showing) dragging anywhere moves it.
+      if (fromList && live.current.snap !== "peek") return;
       // Taps on header buttons ("Use campus") stay taps instead of resizing the sheet.
       if (!fromList && (e.target as Element).closest("button:not([data-handle]), a")) return;
       const y = e.touches[0].clientY;
@@ -73,14 +76,7 @@ export function PlacesSheet({ snap, onSnap, onHeight, header, children, busy }: 
       if (!g) return;
       const y = e.touches[0].clientY;
       const dy = y - g.y; // positive: finger moving down
-      if (g.mode === "undecided" && Math.abs(dy) > 6) {
-        const atTop = (list.current?.scrollTop ?? 0) <= 0;
-        // Like Apple Maps: at peek every swipe moves the sheet; with the list at its top, a
-        // downward swipe collapses it and an upward swipe at half expands it to full. Anything
-        // else (the list scrolled, or full and swiping up) scrolls the list natively.
-        const s = live.current.snap;
-        g.mode = s === "peek" || (atTop && (dy > 0 || s === "half")) ? "sheet" : "scroll";
-      }
+      if (g.mode === "undecided" && Math.abs(dy) > 6) g.mode = "sheet"; // a list drag at peek
       if (g.mode !== "sheet") return;
       if (e.cancelable) e.preventDefault();
       g.last = [...g.last.slice(-4), { y, t: e.timeStamp }];
