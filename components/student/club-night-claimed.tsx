@@ -2,6 +2,7 @@
 
 // After a claim: the link-only deal's link and QR for the club to share with members.
 // The link only shows the deal; members still redeem in the restaurant with the sticker.
+import { qrFileName } from "@/lib/deal-link";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Claimed } from "./club-nights";
@@ -66,7 +67,7 @@ export function ClubNightClaimed({ claimed }: { claimed: Claimed }) {
           <div className="mt-5 flex flex-col items-center">
             {/* eslint-disable-next-line @next/next/no-img-element -- generated data URL */}
             <img src={qr} alt={`QR code for ${title}`} className="h-56 w-56" />
-            <a href={qr} download={`${club}-night-qr.png`} className="mt-2 flex min-h-11 items-center font-semibold text-green-dark underline">
+            <a href={qr} download={qrFileName(`${club} night`)} className="mt-2 flex min-h-11 items-center font-semibold text-green-dark underline">
               Download QR
             </a>
           </div>
