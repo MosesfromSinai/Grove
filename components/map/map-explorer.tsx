@@ -8,6 +8,7 @@ import { useSearchParams } from "next/navigation";
 import { LocateFixed, SlidersHorizontal } from "lucide-react";
 import { getDealsNearby } from "@/lib/supabase";
 import { Logo } from "@/components/brand/logo";
+import { BackButton } from "@/components/student/back-button";
 import { activeFilterCount, filterSpots, groupNearbyBusinesses, NEARBY_RADIUS_M, NO_FILTERS, UCR_CENTER, WALKING_RADIUS_M, type MapBusiness, type MapFilters } from "@/lib/geo/nearby";
 import { useLocation } from "@/lib/geo/use-location";
 import { FilterPanel, useIsDesktop } from "./filter-panel";
@@ -86,6 +87,7 @@ export function MapExplorer() {
       <div className="h-full lg:mx-auto lg:flex lg:min-h-[608px] lg:max-w-[1280px] lg:gap-6 lg:p-6">
         <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-3">
         <div className="hidden items-center gap-2 lg:flex">
+          <BackButton onlyWithHistory />
           <QuickChips filters={filters} onToggle={toggle} className="flex-1" />
           {filtersButton(desktop)}
         </div>
@@ -95,7 +97,9 @@ export function MapExplorer() {
           {/* Phone: logo and Filters on top, quick chips below. Desktop uses the toolbar above. */}
           <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-2.5 pt-[max(12px,env(safe-area-inset-top))] lg:inset-x-4 lg:top-4 lg:pt-0">
             <div className="flex items-center justify-between gap-2 px-4 lg:hidden">
-              <span className={`${pill} pointer-events-auto flex h-11 items-center pr-3.5 pl-1.5`}><Logo compact /></span>
+              {/* Map is home: back shows only when there's somewhere inside Grove to return to. */}
+              <BackButton onlyWithHistory className="pointer-events-auto" />
+              <span className={`${pill} pointer-events-auto mr-auto flex h-11 items-center pr-3.5 pl-1.5`}><Logo compact /></span>
               {filtersButton(!desktop)}
             </div>
             <QuickChips filters={filters} onToggle={toggle} className="pointer-events-auto lg:hidden" />
