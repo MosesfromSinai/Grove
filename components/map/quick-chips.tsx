@@ -1,7 +1,7 @@
 "use client";
 
-// One row of compact quick filter chips (36px) that fits at 390pt and swipes sideways on
-// narrower phones; it never wraps. 16px of padding at both
+// One row of compact quick filter chips (36px, 1px outline + 13px padding = a 14px inset) that
+// fits at 390pt and swipes sideways on narrower phones; it never wraps. 16px of padding at both
 // ends (also when scrolled to the end), a cream fade on the right while more chips are
 // off-screen, and touch-action pan-x with events stopped so swiping it never drags the map.
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -43,7 +43,7 @@ export function QuickChips({ filters, onToggle, className = "" }: Props) {
         <div ref={content} className="flex w-max gap-1.5 px-4 py-1 lg:px-0">
           {chips.map(({ key, label }) => (
             <button key={key} type="button" aria-pressed={filters[key]} onClick={() => onToggle(key)}
-              className={`flex h-9 shrink-0 items-center rounded-pill px-3.5 text-sm font-semibold tracking-[-0.01em] whitespace-nowrap shadow-card ${filters[key] ? "bg-green text-white" : "bg-surface text-ink"}`}>
+              className={`flex h-9 shrink-0 items-center rounded-pill border px-[13px] text-sm font-semibold tracking-[-0.01em] whitespace-nowrap ${filters[key] ? "border-green bg-green text-white" : "border-border-strong bg-surface text-ink"}`}>
               {label}
             </button>
           ))}

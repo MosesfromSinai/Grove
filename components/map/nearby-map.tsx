@@ -45,6 +45,8 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
   const originMarker = useRef<Marker | null>(null);
 
   useEffect(() => { select.current = onSelect; }, [onSelect]);
+  const background = useRef(onBackgroundClick);
+  useEffect(() => { background.current = onBackgroundClick; }, [onBackgroundClick]);
   const initialCenter = useRef(center);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -123,8 +125,6 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
     observer.observe(el);
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, []);
-  const background = useRef(onBackgroundClick);
-  useEffect(() => { background.current = onBackgroundClick; }, [onBackgroundClick]);
   const fitted = useRef<string | null>(null);
   useEffect(() => {
     if (!ready || !map.current || failed) return;

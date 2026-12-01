@@ -9,7 +9,7 @@ export function Logo({ className = "", compact = false }: { className?: string; 
           <path d="M5 19 13 11" />
         </svg>
       </span>
-      <span className={`font-heading leading-none font-extrabold tracking-[-0.5px] text-green-dark ${compact ? "text-xl" : "text-2xl"}`}>grove</span>
+      <span className={`font-heading leading-none font-extrabold tracking-[-0.5px] text-green-dark ${compact ? "text-[22px]" : "text-2xl"}`}>grove</span>
     </span>
   );
 }
