@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { DashboardBack } from "@/components/business/dashboard-back";
 import { DashboardNav, DashboardTip } from "@/components/business/dashboard-nav";
+import { DashboardTopBar } from "@/components/business/dashboard-top-bar";
 import { BusinessIdentity, BusinessDataNotice } from "@/components/business/business-context";
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
@@ -14,7 +15,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
 
-      <aside className="border-b border-border-strong bg-surface-dashboard p-4 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto lg:border-r lg:border-b-0">
+      {/* Phones and tablets get the top bar and menu sheet; the sidebar is desktop only. */}
+      <DashboardTopBar />
+
+      <aside className="hidden bg-surface-dashboard p-4 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto lg:border-r lg:border-border-strong">
         <div className="flex flex-wrap items-center gap-2">
           <Link href="/dashboard" aria-label="Grove business dashboard" className="inline-flex min-h-11 items-center rounded-button focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green">
             <Logo />

@@ -2,7 +2,7 @@
 
 > Session rules: `CLAUDE.md` → Session protocol. Your next Claude session starts from this file, so keep it current.
 
-_Last updated: 2026-12-02_
+_Last updated: 2026-11-30_
 
 ---
 
@@ -120,6 +120,11 @@ _Record things only you need to remember (gotchas, commands, links). Decisions t
 
 ## Session log
 _Newest at the top. One entry per session._
+
+### 2026-11-30 (guest 404, phone dashboard nav)
+- **Did:** Guests with a bad link now get the Grove 404 page (404 status) instead of sign-in; the proxy redirects only an explicit private list, covered by a new proxy test. Phone dashboard: sticky top bar with the page name and a menu sheet (all links and Sign out) replaces the stacked sidebar; checked at 390x844 and 360x780 in Chromium and WebKit.
+- **Next:** Real-phone check of the dashboard menu; demo script (#25) and pitch deck (#26).
+- **Blockers:** None.
 
 ### 2026-12-02 (map stays still, bug sweep)
 - **Did:** Found why the map zoomed while scrolling on iPhone (Safari's toolbar changed the dvh card height and the resize refit the map). The card now uses svh and resizes never refit. Full sweep of every student and dashboard page in Chromium and WebKit at four sizes; fixed the bare 404, not-found back buttons, the setup select and the club night QR name.

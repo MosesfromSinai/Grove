@@ -27,6 +27,8 @@ How each session catches up on this file: `CLAUDE.md` → Session protocol, step
 - **2026-10-08:** Professor approved the reframed idea: campus marketing platform for food businesses near campuses.
 
 ## Moses
+- **2026-11-30:** **Decision** (affects Celso, Adolfo): unknown paths show the Grove 404 page to guests too; the proxy now redirects only an explicit private list (`/profile`, `/club-nights`, `/scan`, `/pin`, `/dashboard/*`) to sign-in, in `lib/auth/private-paths.ts`, which replaces the public allowlist.
+- **2026-11-30:** **Decision** (affects Adolfo): below 1024px the dashboard uses a sticky top bar (logo, page name, 44px menu button) with a menu sheet holding every dashboard link and Sign out, instead of the stacked sidebar; the desktop sidebar is unchanged.
 - **2026-12-02:** **Decision** (affects Hikaru, Edward, Adolfo): the map no longer refits on scroll or resize (only first load, Locate, filter changes and a picked pin move it), the card height uses svh, and a full bug sweep fixed the 404 page, missing back buttons on not-found states, the business setup address select, and the club night QR file name.
 - **2026-12-02:** **Decision** (affects Hikaru, Edward): the phone map is now a rounded card with the header and chips in their own sticky tiers above it and the spot list below in normal page scroll; the draggable bottom sheet was removed, and the map never shows a back button.
 - **2026-12-01:** **Decision** (affects Hikaru, Edward, Adolfo): compact map controls, lists scroll independently, back buttons on every page.
