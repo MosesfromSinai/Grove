@@ -90,7 +90,8 @@ export function MapExplorer() {
   return (
     <div className="lg:fixed lg:inset-0 lg:top-[72px] lg:overflow-auto lg:bg-student">
       <div className="lg:mx-auto lg:flex lg:h-full lg:min-h-[608px] lg:max-w-[1280px] lg:gap-6 lg:p-6">
-        <div className="lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-3">
+        {/* contents on phones, so the sticky tiers stay put for the whole page, list included. */}
+        <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-3">
           {/* Phone tiers: header (logo, Filters) and chips stay put while the page scrolls. */}
           <div className="sticky top-0 z-20 -mx-4 -mt-[max(16px,env(safe-area-inset-top))] bg-bg-student pt-[env(safe-area-inset-top)] lg:hidden">
             <div className="flex h-14 items-center justify-between gap-3 px-4">
