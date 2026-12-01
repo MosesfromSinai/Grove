@@ -47,7 +47,8 @@ function StickerContent() {
 
   if (!result) {
     return (
-      <div className="pt-10 text-center">
+      <div className="text-center">
+        <BackButton className="mb-6" />
         <h1 className="text-2xl">We couldn&apos;t find that restaurant</h1>
         <p className="mt-2 text-ink-muted">The sticker may be damaged or out of date.</p>
         <Link href="/feed" className="mt-6 inline-flex min-h-11 items-center rounded-button bg-ink px-6 font-semibold text-white">
