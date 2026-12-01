@@ -128,7 +128,7 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
   const fitted = useRef<string | null>(null);
   useEffect(() => {
     if (!ready || !map.current || failed) return;
-    const key = `${center.lat},${center.lng},${fitKey},${businesses.length > 0},${size}`;
+    const key = `${center.lat},${center.lng},${fitKey},${businesses.map((b) => b.id).join()},${size}`; // refits when the set of spots changes (filters)
     if (fitted.current === key) return;
     fitted.current = key;
     map.current.resize();
