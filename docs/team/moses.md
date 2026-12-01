@@ -126,7 +126,7 @@ _Newest at the top. One entry per session._
 - **Next:** Real-phone check of the dashboard menu; demo script (#25) and pitch deck (#26).
 - **Blockers:** None.
 
-### 2026-12-02 (map stays still, bug sweep)
+### 2026-11-30 (map stays still, bug sweep)
 - **Did:** Found why the map zoomed while scrolling on iPhone (Safari's toolbar changed the dvh card height and the resize refit the map). The card now uses svh and resizes never refit. Full sweep of every student and dashboard page in Chromium and WebKit at four sizes; fixed the bare 404, not-found back buttons, the setup select and the club night QR name.
 - **Next:** Real-iPhone check of scrolling with the map on screen; demo script (#25) and pitch deck (#26).
 - **Blockers:** None.
