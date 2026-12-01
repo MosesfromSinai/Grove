@@ -27,6 +27,7 @@ How each session catches up on this file: `CLAUDE.md` → Session protocol, step
 - **2026-10-08:** Professor approved the reframed idea: campus marketing platform for food businesses near campuses.
 
 ## Moses
+- **2026-12-02:** **Decision** (affects Hikaru, Edward, Adolfo): the map no longer refits on scroll or resize (only first load, Locate, filter changes and a picked pin move it), the card height uses svh, and a full bug sweep fixed the 404 page, missing back buttons on not-found states, the business setup address select, and the club night QR file name.
 - **2026-12-02:** **Decision** (affects Hikaru, Edward): the phone map is now a rounded card with the header and chips in their own sticky tiers above it and the spot list below in normal page scroll; the draggable bottom sheet was removed, and the map never shows a back button.
 - **2026-12-01:** **Decision** (affects Hikaru, Edward, Adolfo): compact map controls, lists scroll independently, back buttons on every page.
 - **2026-12-01:** **Decision** (affects everyone): Moses changed the first page for all visitors to the map; signed-out visitors browse as guests.
