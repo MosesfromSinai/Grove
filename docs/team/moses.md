@@ -2,7 +2,7 @@
 
 > Session rules: `CLAUDE.md` → Session protocol. Your next Claude session starts from this file, so keep it current.
 
-_Last updated: 2026-12-01_
+_Last updated: 2026-12-02_
 
 ---
 
@@ -120,6 +120,11 @@ _Record things only you need to remember (gotchas, commands, links). Decisions t
 
 ## Session log
 _Newest at the top. One entry per session._
+
+### 2026-12-02 (map card layout)
+- **Did:** Phone map is now a rounded card (as tall as possible while the list heading shows on load) with sticky header and chips tiers above and the spot list below in page scroll. Removed the bottom sheet. Tapped pins show a compact spot card in the map; list rows highlight and scroll back to the map. No back button on the map.
+- **Next:** Real-iPhone check of map pan vs page scroll; demo script (#25) and pitch deck (#26).
+- **Blockers:** None.
 
 ### 2026-12-01 (chips and sheet scroll)
 - **Did:** Compact map controls (36px chips, 44px logo and Filters pills); all four chips fit at 390 and 393, scroll with 16px ends at 360. The sheet list scrolls on its own at half and full; only the handle and header move the sheet. Back buttons on every student and dashboard page (history, else /map or the dashboard; hidden on Map and the overview without history).
