@@ -83,8 +83,12 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
         });
         map.current = instance;
         instance.addControl(new mapboxgl.AttributionControl({ compact: true }), "bottom-left");
-        // Marker buttons are DOM elements, so this only fires for taps on the map itself.
-        instance.on("click", () => background.current?.());
+        // A tap on the map itself, not a pin (marker clicks bubble up to the map's container).
+        instance.on("click", (e) => {
+          const target = e.originalEvent?.target;
+          if (target instanceof Element && target.closest(".grove-map-pin")) return;
+          background.current?.();
+        });
         instance.on("load", () => {
           if (cancelled || !instance) return;
           hidePlaceIcons(instance);
