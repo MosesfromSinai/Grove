@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { BackButton } from "@/components/student/back-button";
 
 export default function StudentNotFound() {
   return (
-    <div className="pt-10 text-center">
+    <div className="text-center">
+      <BackButton className="mb-6" />
       <h1 className="text-2xl">We couldn&apos;t find that</h1>
       <p className="mt-2 text-ink-muted">The deal may have ended, or the link is wrong.</p>
       <Link
