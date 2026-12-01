@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { BarChart3, CalendarDays, LayoutDashboard, Plus, QrCode, Store, Tags } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const items = [
+export const dashboardLinks = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/dashboard/deals/new", label: "Post a deal", icon: Plus },
   { href: "/dashboard/deals", label: "My deals", icon: Tags },
@@ -15,15 +15,16 @@ const items = [
   { href: "/dashboard/onboarding", label: "Business setup", icon: Store },
 ];
 
-export function DashboardNav() {
+export function DashboardNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Business dashboard" className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:flex lg:flex-col">
-      {items.map(({ href, label, icon: Icon }) => (
+    <nav aria-label="Business dashboard" className="flex flex-col gap-1.5">
+      {dashboardLinks.map(({ href, label, icon: Icon }) => (
         <Link
           key={href}
           href={href}
+          onClick={onNavigate}
           aria-current={pathname === href ? "page" : undefined}
           className={cn(
             "flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold text-ink-nav transition-colors hover:bg-green-tint/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green lg:px-4",
