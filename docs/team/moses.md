@@ -131,7 +131,7 @@ _Newest at the top. One entry per session._
 - **Next:** Real-iPhone check of scrolling with the map on screen; demo script (#25) and pitch deck (#26).
 - **Blockers:** None.
 
-### 2026-12-02 (map card layout)
+### 2026-11-30 (map card layout)
 - **Did:** Phone map is now a rounded card (as tall as possible while the list heading shows on load) with sticky header and chips tiers above and the spot list below in page scroll. Removed the bottom sheet. Tapped pins show a compact spot card in the map; list rows highlight and scroll back to the map. No back button on the map.
 - **Next:** Real-iPhone check of map pan vs page scroll; demo script (#25) and pitch deck (#26).
 - **Blockers:** None.
