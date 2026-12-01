@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
+import { DashboardBack } from "@/components/business/dashboard-back";
 import { DashboardNav, DashboardTip } from "@/components/business/dashboard-nav";
 import { BusinessIdentity, BusinessDataNotice } from "@/components/business/business-context";
 
@@ -31,6 +32,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       <div className="min-w-0">
         <BusinessDataNotice />
         <main id="dashboard-content" tabIndex={-1} className="mx-auto w-full max-w-7xl p-4 py-6 focus:outline-none sm:p-8 lg:p-10">
+          <DashboardBack />
           {children}
         </main>
       </div>
