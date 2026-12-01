@@ -7,9 +7,9 @@ import { SpotTile } from "@/components/brand/spot-tile";
 import { formatDistance, type MapBusiness } from "@/lib/geo/nearby";
 import { StatusPill } from "./status-pill";
 
-type Props = { spots: MapBusiness[]; onSelect?: (id: string) => void; hrefFor?: (spot: MapBusiness) => string };
+type Props = { spots: MapBusiness[]; onSelect?: (id: string) => void; hrefFor?: (spot: MapBusiness) => string; selectedId?: string | null };
 
-export function SpotList({ spots, onSelect, hrefFor }: Props) {
+export function SpotList({ spots, onSelect, hrefFor, selectedId = null }: Props) {
   return (
     <ul className="flex flex-col divide-y divide-border-soft">
       {spots.map((spot) => {
@@ -29,11 +29,12 @@ export function SpotList({ spots, onSelect, hrefFor }: Props) {
             </span>
           </>
         );
-        const row = "flex min-h-16 w-full items-center gap-3 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green";
+        const picked = spot.id === selectedId;
+        const row = `flex min-h-16 w-full items-center gap-3 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green ${picked ? "-mx-3 w-[calc(100%+24px)] rounded-2xl bg-green-tint px-3" : ""}`;
         return (
-          <li key={spot.id}>
+          <li key={spot.id} id={`spot-${spot.id}`} className="scroll-mt-40">
             {hrefFor ? <Link href={hrefFor(spot)} className={row}>{body}</Link>
-              : <button type="button" onClick={() => onSelect?.(spot.id)} className={row}>{body}</button>}
+              : <button type="button" aria-pressed={picked} onClick={() => onSelect?.(spot.id)} className={row}>{body}</button>}
           </li>
         );
       })}

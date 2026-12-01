@@ -2,7 +2,7 @@
 
 The project's live memory. Read this first every session. Overwrite it (don't append) whenever the current state changes, so it always describes **now**. History goes in `LOG.md`, not here.
 
-_Last updated: 2026-12-01 by Moses_
+_Last updated: 2026-12-02 by Moses_
 
 ---
 
@@ -63,6 +63,7 @@ Student app (feed, map, deal page, scanner, PIN backup, sticker page, club night
 - Businesses have a `tags` column (halal, vegetarian, vegan), set by owners in Business setup; only `supabase/seed.sql` tags the demo businesses.
 - Map first for everyone (2026-12-01, `moses/map-touch-fixes`, Moses overrode ownership): `/` sends every visitor to `/map` (business accounts to the dashboard), replacing the Nov 24 `/feed` rule; guests get "Sign in to redeem" that returns to the deal (`/sign-in?next=`). Files: `proxy.ts`, `lib/auth/home-path.ts`, Celso's auth routing; Edward's `app/(student)/deals/[id]/page.tsx`, `components/student/feed.tsx`, `scanner.tsx` (flowing layout, PIN sheet above content), `phone-only.tsx` (back button); Hikaru's `components/map/places-sheet.tsx` (drag from anywhere with momentum, native list scrolling), `quick-chips.tsx` (16px ends, fade, pan-x), `map-explorer.tsx` and `filter-panel.tsx` (desktop toolbar above the map).
 - Compact map controls, independent list scrolling, back buttons on every page (2026-12-01, `moses/map-sheet-scroll`, Moses overrode ownership; affects Hikaru, Edward, Adolfo): Hikaru's `components/map/quick-chips.tsx` (36px borderless chips; all four fit at 390pt), `map-explorer.tsx`, `places-sheet.tsx` (list scrolls on its own at half and full; only the handle and header move the sheet), `filter-panel.tsx`; Edward's `components/student/back-button.tsx`, `feed.tsx`, `profile.tsx`, `scanner.tsx`, `redeemed-view.tsx`, `components/brand/logo.tsx`; Celso's `app/(auth)/sign-in/sign-in-form.tsx`; Adolfo's `components/business/dashboard-shell.tsx` and new `dashboard-back.tsx`; `app/layout.tsx` (history tracking).
+- Map card layout (2026-12-02, `moses/map-card-layout`, Moses overrode ownership; affects Hikaru, Edward): phone map is a rounded card under sticky header and chips tiers, the list scrolls with the page, a tapped pin shows a compact spot card inside the map, and there's no back button on the map. Hikaru's `components/map/map-explorer.tsx`, `nearby-map.tsx`/`.css` (compact attribution bottom left, refit on resize and filter changes), new `spot-card.tsx`, `quick-chips.tsx` (1px outline), `spot-list.tsx` (picked-row highlight); `places-sheet.tsx` and its test removed. Edward's `components/brand/logo.tsx` (22px compact wordmark).
 
 ## Pilot owner setup (Moses, by hand)
 

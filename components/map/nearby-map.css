@@ -15,7 +15,7 @@
 }
 .grove-map-preview {
   /* Vertical middle of the open map area: above the phone sheet, full height on desktop. */
-  --grove-map-mid: 36%;
+  --grove-map-mid: 50%;
   position: relative;
   background-color: var(--color-green-tint);
   background-image:
@@ -138,12 +138,5 @@
 @media (min-width: 1024px) {
   .grove-map-preview {
     --grove-map-mid: 50%;
-  }
-}
-/* Keep the Mapbox logo and attribution visible above the phone bottom sheet (any snap). */
-@media (max-width: 1023px) {
-  .grove-map-frame .mapboxgl-ctrl-bottom-left,
-  .grove-map-frame .mapboxgl-ctrl-bottom-right {
-    bottom: calc(var(--grove-sheet, 22dvh) + 4px);
   }
 }

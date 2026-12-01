@@ -14,6 +14,7 @@ type Props = {
   businesses: MapBusiness[];
   selectedId: string | null;
   onSelect: (id: string) => void;
+  onBackgroundClick?: () => void; // a tap on the map itself (not a pin)
 };
 
 const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
@@ -34,7 +35,7 @@ function hidePlaceIcons(map: MapboxMap) {
   }
 }
 
-export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect }: Props) {
+export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect, onBackgroundClick }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<MapboxMap | null>(null);
   const markerButtons = useRef(new Map<string, HTMLButtonElement>());
@@ -44,6 +45,8 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
   const originMarker = useRef<Marker | null>(null);
 
   useEffect(() => { select.current = onSelect; }, [onSelect]);
+  const background = useRef(onBackgroundClick);
+  useEffect(() => { background.current = onBackgroundClick; }, [onBackgroundClick]);
   const initialCenter = useRef(center);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -74,10 +77,18 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
           center: [initialCenter.current.lng, initialCenter.current.lat],
           zoom: 14,
           minZoom: 12,
+          attributionControl: false, // re-added compact at the bottom left, clear of the legend
           // Panning stays within about 5 km of campus.
           maxBounds: [[UCR_CENTER.lng - 0.055, UCR_CENTER.lat - 0.045], [UCR_CENTER.lng + 0.055, UCR_CENTER.lat + 0.045]],
         });
         map.current = instance;
+        instance.addControl(new mapboxgl.AttributionControl({ compact: true }), "bottom-left");
+        // A tap on the map itself, not a pin (marker clicks bubble up to the map's container).
+        instance.on("click", (e) => {
+          const target = e.originalEvent?.target;
+          if (target instanceof Element && target.closest(".grove-map-pin")) return;
+          background.current?.();
+        });
         instance.on("load", () => {
           if (cancelled || !instance) return;
           hidePlaceIcons(instance);
@@ -105,13 +116,23 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
     };
   }, []);
 
-  // Frame campus and the Grove spots (zoom 13.5–16), clear of the floating controls and, on a
-  // phone, the bottom sheet at peek (22% of the screen) and the legend above it. Refits when the origin changes, when
-  // the first spots arrive, and when the locate button asks (fitKey); not on filter changes.
+  // Frame campus and the Grove spots (zoom 13.5–16) inside the card. Refits when the origin
+  // changes, when the first spots arrive, when the card resizes, and when asked (fitKey: the
+  // locate button and filter changes).
+  // Refit whenever the card changes size (rotation, the address bar, the desktop window).
+  const [size, setSize] = useState(0);
+  useEffect(() => {
+    const el = container.current?.parentElement;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    let frame = 0;
+    const observer = new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => setSize((n) => n + 1)); });
+    observer.observe(el);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, []);
   const fitted = useRef<string | null>(null);
   useEffect(() => {
     if (!ready || !map.current || failed) return;
-    const key = `${center.lat},${center.lng},${fitKey},${businesses.length > 0}`;
+    const key = `${center.lat},${center.lng},${fitKey},${businesses.map((b) => b.id).join()},${size}`; // refits when the set of spots changes (filters)
     if (fitted.current === key) return;
     fitted.current = key;
     map.current.resize();
@@ -119,7 +140,9 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
     const lngs = points.map((p) => p.lng);
     const lats = points.map((p) => p.lat);
     const desktop = window.matchMedia("(min-width: 1024px)").matches;
-    const padding = desktop ? { top: 120, bottom: 64, left: 64, right: 64 } : { top: 150, bottom: Math.round(window.innerHeight * 0.22) + 60, left: 40, right: 40 };
+    // The controls live outside the card now; only the legend and locate button sit inside,
+    // at the bottom right.
+    const padding = desktop ? { top: 56, bottom: 72, left: 56, right: 56 } : { top: 40, bottom: 72, left: 32, right: 32 };
     const bounds: [[number, number], [number, number]] = [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]];
     const camera = map.current.cameraForBounds(bounds, { padding, maxZoom: 16 });
     // Ease to the middle of the spots with the same padding, so the open area stays centered
@@ -132,7 +155,7 @@ export function NearbyMap({ center, fitKey = 0, businesses, selectedId, onSelect
       padding,
       duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500,
     });
-  }, [center, businesses, fitKey, ready, failed]);
+  }, [center, businesses, fitKey, size, ready, failed]);
 
   useEffect(() => {
     if (!ready || !map.current || failed) return;
