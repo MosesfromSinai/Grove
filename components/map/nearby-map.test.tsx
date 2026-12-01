@@ -43,6 +43,7 @@ vi.mock("mapbox-gl", () => ({
       }
     },
     NavigationControl: class {},
+    AttributionControl: class {},
     Marker: class {
       element: HTMLElement;
       constructor(options: { element: HTMLElement }) {
