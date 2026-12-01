@@ -136,17 +136,17 @@ _Newest at the top. One entry per session._
 - **Next:** Real-iPhone check of map pan vs page scroll; demo script (#25) and pitch deck (#26).
 - **Blockers:** None.
 
-### 2026-12-01 (chips and sheet scroll)
+### 2026-11-30 (chips and sheet scroll)
 - **Did:** Compact map controls (36px chips, 44px logo and Filters pills); all four chips fit at 390 and 393, scroll with 16px ends at 360. The sheet list scrolls on its own at half and full; only the handle and header move the sheet. Back buttons on every student and dashboard page (history, else /map or the dashboard; hidden on Map and the overview without history).
 - **Next:** Real-iPhone check of chips and sheet; demo script (#25) and pitch deck (#26).
 - **Blockers:** None.
 
-### 2026-12-01 (map touch and filters)
+### 2026-11-30 (map touch and filters)
 - **Did:** Map is the first page for everyone (guests browse; Sign in returns to the page). Rebuilt the places sheet's touch handling like Apple Maps (drag anywhere, momentum, native list scrolling, collapse from the list top). Chips row with 16px ends, a fade and pan-x; desktop chips and Filters moved to a toolbar above the map. WebKit and Chromium sweep at iPhone 14, 360x780, 1280 and 1440; fixed the scanner layout and the PIN sheet stacking found there.
 - **Next:** Real-iPhone check of the sheet, chips and scanner; demo script (#25) and pitch deck (#26).
 - **Blockers:** None.
 
-### 2026-12-01 (phone and desktop fixes, ownership override)
+### 2026-11-30 (phone and desktop fixes, ownership override)
 - **Did:** Found why students landed on Deals (the CDN cached `/`'s signed-out redirect) and moved home routing into `proxy.ts`. Added history-aware back buttons, the shared student shell for `/b/<slug>`, and a guest Sign in card on the feed. Rebuilt sign-in (flowing phone layout, desktop split, new slogan). Map: Filters pill and sheet/popover, quick chips, smaller pins, legend by the locate button, and a draggable Around campus sheet (peek, half, full). Added business `tags` (migration, `deals_nearby`, contract, mocks, seed demo tags, pgTAP test) and tag checkboxes in Business setup.
 - **Next:** Apply `20261130000000_business_tags.sql` to grove-dev; check the map drag and sheet on a real iPhone; demo script (#25) and pitch deck (#26).
 - **Blockers:** The migration must be on grove-dev before the PR's code reads `tags` on real data.
