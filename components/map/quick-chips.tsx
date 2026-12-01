@@ -43,7 +43,7 @@ export function QuickChips({ filters, onToggle, className = "" }: Props) {
         <div ref={content} className="flex w-max gap-1.5 px-4 py-1 lg:px-0">
           {chips.map(({ key, label }) => (
             <button key={key} type="button" aria-pressed={filters[key]} onClick={() => onToggle(key)}
-              className={`flex h-9 shrink-0 items-center rounded-pill border px-3.5 text-sm font-semibold whitespace-nowrap shadow-card ${filters[key] ? "border-green bg-green text-white" : "border-border bg-surface text-ink"}`}>
+              className={`flex h-9 shrink-0 items-center rounded-pill px-3.5 text-sm font-semibold tracking-[-0.01em] whitespace-nowrap shadow-card ${filters[key] ? "bg-green text-white" : "bg-surface text-ink"}`}>
               {label}
             </button>
           ))}
