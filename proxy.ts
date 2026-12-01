@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { NEXT_COOKIE, safeNextPath } from "@/lib/auth/next-path";
-import { isPublicPath } from "@/lib/auth/public-paths";
+import { isPrivatePath } from "@/lib/auth/private-paths";
 import { homePath } from "@/lib/auth/home-path";
 
 export async function proxy(request: NextRequest) {
@@ -61,8 +61,8 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  // Signed-out visitors can browse the feed, map and deal pages (#156); see lib/auth/public-paths.ts.
-  if (!user && !isPublicPath(pathname)) {
+  // Only the pages in lib/auth/private-paths.ts need a session; unknown paths reach the 404 page.
+  if (!user && isPrivatePath(pathname)) {
     const redirect = NextResponse.redirect(new URL("/sign-in", request.url));
     // Remember the page (e.g. a shared deal link) so the callback can return to it (#109).
     const next = safeNextPath(pathname + request.nextUrl.search);
