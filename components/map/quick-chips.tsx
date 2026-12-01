@@ -28,6 +28,7 @@ export function QuickChips({ filters, onToggle, className = "" }: Props) {
   // the fade only ever shows while chips are actually off-screen.
   useEffect(() => {
     measure();
+    if (typeof ResizeObserver === "undefined") return; // very old browsers and test DOMs
     const observer = new ResizeObserver(measure);
     if (row.current) observer.observe(row.current);
     if (content.current) observer.observe(content.current);
