@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { Check, Store } from "lucide-react";
+import { ChevronDown, Check, Store } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { BusinessLoading, useBusiness } from "@/components/business/business-context";
 import { readImage } from "@/components/business/read-image";
@@ -201,7 +201,7 @@ function BusinessSetupForm({ initialProfile }: { initialProfile: BusinessProfile
       <section aria-labelledby="location-heading" className="min-w-0 space-y-4">
         <div><h2 id="location-heading" className="text-xl">Where can students find you?</h2><p className="mt-1 text-sm text-ink-fine">{isMockData ? "Choose a sample address to fill its coordinates. For another location, enter its address, latitude, and longitude." : "Enter your address and exact coordinates. Automatic address lookup is not available."}</p></div>
         {lookupError && <p role="alert" className="text-sm text-ink-muted">{lookupError}</p>}
-        {isMockData && <div><label htmlFor="sample-address" className="text-sm font-bold">Sample address lookup</label><select id="sample-address" value={selectedAddress} onChange={event => { const address = event.target.value; setSelectedAddress(address); const selected = locations.find(item => item.address === address); if (selected) { setValues(current => ({ ...current, address: selected.address, lat: String(selected.lat), lng: String(selected.lng) })); clearError("address"); clearError("lat"); clearError("lng"); } }} className={control}><option value="">Enter a location manually</option>{locations.map((location, index) => <option key={`${location.address}-${index}`} value={location.address}>{location.address}</option>)}</select></div>}
+        {isMockData && <div className="relative"><label htmlFor="sample-address" className="text-sm font-bold">Sample address lookup</label><ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 bottom-3.5 size-5 text-ink-muted" /><select id="sample-address" value={selectedAddress} onChange={event => { const address = event.target.value; setSelectedAddress(address); const selected = locations.find(item => item.address === address); if (selected) { setValues(current => ({ ...current, address: selected.address, lat: String(selected.lat), lng: String(selected.lng) })); clearError("address"); clearError("lat"); clearError("lng"); } }} className={`${control} appearance-none pr-10`}><option value="">Enter a location manually</option>{locations.map((location, index) => <option key={`${location.address}-${index}`} value={location.address}>{location.address}</option>)}</select></div>}
         <div>
           <label htmlFor="business-address" className="text-sm font-bold">Address *</label>
           <input id="business-address" required value={values.address} onChange={event => { setSelectedAddress(""); setValues(current => ({ ...current, address: event.target.value, lat: "", lng: "" })); clearError("address"); }} aria-invalid={Boolean(errors.address)} aria-describedby={`location-help${errors.address ? " business-address-error" : ""}`} className={control} />

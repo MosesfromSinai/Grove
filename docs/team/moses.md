@@ -121,6 +121,11 @@ _Record things only you need to remember (gotchas, commands, links). Decisions t
 ## Session log
 _Newest at the top. One entry per session._
 
+### 2026-12-02 (map stays still, bug sweep)
+- **Did:** Found why the map zoomed while scrolling on iPhone (Safari's toolbar changed the dvh card height and the resize refit the map). The card now uses svh and resizes never refit. Full sweep of every student and dashboard page in Chromium and WebKit at four sizes; fixed the bare 404, not-found back buttons, the setup select and the club night QR name.
+- **Next:** Real-iPhone check of scrolling with the map on screen; demo script (#25) and pitch deck (#26).
+- **Blockers:** None.
+
 ### 2026-12-02 (map card layout)
 - **Did:** Phone map is now a rounded card (as tall as possible while the list heading shows on load) with sticky header and chips tiers above and the spot list below in page scroll. Removed the bottom sheet. Tapped pins show a compact spot card in the map; list rows highlight and scroll back to the map. No back button on the map.
 - **Next:** Real-iPhone check of map pan vs page scroll; demo script (#25) and pitch deck (#26).
