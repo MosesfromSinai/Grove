@@ -73,3 +73,29 @@ set verified_student = true, campus_id = k.id
 from public.campuses k
 where k.email_domain = 'ucr.edu' and p.id::text like 'a1000000-0000-4000-8000-0000000000%'
   and p.id <> 'a1000000-0000-4000-8000-000000000000';
+
+-- History only: an expired public lunch deal, and last week's NSU club night with its link-only deal.
+insert into public.deals (id, business_id, title, description, discount_type, discount_value, students_only,
+  starts_at, ends_at, visibility, created_at)
+values ('d1000000-0000-4000-8000-000000000001', 'b1000000-0000-4000-8000-000000000001', '$1 off Lunch Combo',
+  '$1 off any sandwich combo with chips and a drink. One per student per day.', 'amount_off', 1, true,
+  now() - interval '14 days', now() - interval '15 minutes', 'public', now() - interval '15 days');
+
+create temporary table demo_night on commit drop as
+select (now() at time zone 'America/Los_Angeles')::date - 7 as night_date;
+
+insert into public.deals (id, business_id, title, description, students_only, starts_at, ends_at, visibility, created_at)
+select 'd1000000-0000-4000-8000-000000000002', 'b1000000-0000-4000-8000-000000000001', 'NSU night',
+  '15% back to your club (to NSU).', true,
+  (night_date + time '18:00') at time zone 'America/Los_Angeles',
+  (night_date + time '21:00') at time zone 'America/Los_Angeles', 'link_only',
+  (night_date - 3 + time '15:20') at time zone 'America/Los_Angeles'
+from demo_night;
+
+insert into public.club_nights (id, business_id, night_date, start_time, end_time, giveback,
+  claimed_club_name, claimed_by, claimed_at, deal_id, created_at)
+select 'e1000000-0000-4000-8000-000000000001', 'b1000000-0000-4000-8000-000000000001', night_date,
+  '18:00', '21:00', '15% back to your club', 'NSU', 'a1000000-0000-4000-8000-000000000001',
+  (night_date - 3 + time '15:20') at time zone 'America/Los_Angeles', 'd1000000-0000-4000-8000-000000000002',
+  (night_date - 5 + time '10:00') at time zone 'America/Los_Angeles'
+from demo_night;
