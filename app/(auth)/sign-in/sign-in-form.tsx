@@ -29,6 +29,8 @@ export default function SignInForm() {
           // Show school accounts first; doesn't hard-restrict to .edu
           // (business owners may sign in with non-.edu accounts).
           hd: "*",
+          // From Profile's "Business sign in": let them pick another Google account.
+          ...(searchParams.get("account") === "choose" ? { prompt: "select_account" } : {}),
         },
       },
     });
