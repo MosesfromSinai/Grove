@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/client";
 import { useSearchParams } from "next/navigation";
 import { BackButton } from "@/components/student/back-button";
+import { OwnerTextLink } from "@/components/brand/owner-text-link";
 
 const ERROR_MESSAGES: Record<string, string> = {
   missing_code: "Sign-in failed. Please try again.",
@@ -78,6 +79,7 @@ export default function SignInForm() {
           Use your @ucr.edu email.
         </p>
         <p className="mt-2 text-center text-xs leading-normal text-ink-fine">Restaurant owners: sign in with the Google account Grove invited.</p>
+        <OwnerTextLink className="-mt-2" />
         </div>
       </section>
     </>

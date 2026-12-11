@@ -2,7 +2,7 @@
 
 The project's live memory. Read this first every session. Overwrite it (don't append) whenever the current state changes, so it always describes **now**. History goes in `LOG.md`, not here.
 
-_Last updated: 2026-11-30 by Moses_
+_Last updated: 2026-12-11 by Moses_
 
 ---
 
@@ -66,6 +66,7 @@ Student app (feed, map, deal page, scanner, PIN backup, sticker page, club night
 - Map card layout (2026-11-30, `moses/map-card-layout`, Moses overrode ownership; affects Hikaru, Edward): phone map is a rounded card under sticky header and chips tiers, the list scrolls with the page, a tapped pin shows a compact spot card inside the map, and there's no back button on the map. Hikaru's `components/map/map-explorer.tsx`, `nearby-map.tsx`/`.css` (compact attribution bottom left, refit on resize and filter changes), new `spot-card.tsx`, `quick-chips.tsx` (1px outline), `spot-list.tsx` (picked-row highlight); `places-sheet.tsx` and its test removed. Edward's `components/brand/logo.tsx` (22px compact wordmark).
 - Map stays still and bug sweep (2026-11-30, `moses/map-stays-put`, Moses overrode ownership; affects Hikaru, Edward, Adolfo): Hikaru's `components/map/nearby-map.tsx` (resize only resizes, no refit; wheel zoom only while a desktop pointer is over the map; a picked pin eases into view) and `map-explorer.tsx` (card height in svh); Edward's `components/student/club-night-claimed.tsx` (safe QR file name), `app/(student)/not-found.tsx` and the deal and sticker not-found states (back buttons); Adolfo's `components/business/business-onboarding.tsx` (sample address select styled for WebKit); new `app/not-found.tsx`.
 - Guest 404 and phone dashboard nav (2026-11-30, `moses/guest-404-dash-nav`, Moses overrode ownership; affects Celso, Adolfo): Celso's `proxy.ts` and `lib/auth/public-paths.ts` → `lib/auth/private-paths.ts` with its test (explicit private list; unknown paths reach the 404 page for guests), new `proxy.test.ts`; Adolfo's `components/business/dashboard-shell.tsx` (sidebar desktop only), `dashboard-nav.tsx` (shared link list, vertical layout, closes the sheet on tap) and new `dashboard-top-bar.tsx` (phone top bar and menu sheet with Sign out).
+- Demo day (2026-12-11, `moses/demo-day`; affects Celso): Celso's `app/(auth)/sign-in/sign-in-form.tsx` shows the shared `components/brand/owner-text-link.tsx` ("Own a restaurant near campus? Text us →") below the sign-in button.
 
 ## Pilot owner setup (Moses, by hand)
 
