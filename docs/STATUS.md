@@ -68,6 +68,7 @@ Student app (feed, map, deal page, scanner, PIN backup, sticker page, club night
 - Guest 404 and phone dashboard nav (2026-11-30, `moses/guest-404-dash-nav`, Moses overrode ownership; affects Celso, Adolfo): Celso's `proxy.ts` and `lib/auth/public-paths.ts` → `lib/auth/private-paths.ts` with its test (explicit private list; unknown paths reach the 404 page for guests), new `proxy.test.ts`; Adolfo's `components/business/dashboard-shell.tsx` (sidebar desktop only), `dashboard-nav.tsx` (shared link list, vertical layout, closes the sheet on tap) and new `dashboard-top-bar.tsx` (phone top bar and menu sheet with Sign out).
 - Demo day (2026-12-11, `moses/demo-day`; affects Celso): Celso's `app/(auth)/sign-in/sign-in-form.tsx` shows the shared `components/brand/owner-text-link.tsx` ("Own a restaurant near campus? Text us →") below the sign-in button.
 - Profile business sign in (2026-12-11, `moses/profile-owner-login`; affects Edward, Celso): Edward's `components/student/profile.tsx` and its test (owner card above Sign out); Celso's `app/(auth)/sign-in/sign-in-form.tsx` (`?account=choose` shows Google's account chooser).
+- Business login (2026-12-11, `moses/business-login`, Moses approved; affects Celso, Edward): Celso's `app/(auth)/sign-in/sign-in-form.tsx` (business log-in button replaces the owners' fine print; no `hd`, `prompt=select_account`) and new `sign-in-form.test.tsx`; Edward's `components/student/profile.tsx` and its test (business card from #183 removed).
 
 ## Pilot owner setup (Moses, by hand)
 

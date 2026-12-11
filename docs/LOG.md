@@ -27,6 +27,7 @@ How each session catches up on this file: `CLAUDE.md` → Session protocol, step
 - **2026-10-08:** Professor approved the reframed idea: campus marketing platform for food businesses near campuses.
 
 ## Moses
+- **2026-12-11:** Sign-in has "Already have a business account? Log in here" under the school button: Google sign-in with the account chooser forced and no `hd` hint, so owners can pick a personal account (e.g. gmail.com); the Profile business card from #183 is removed.
 - **2026-12-11:** Profile has an "Already a business owner with a login?" card: Business sign in signs the student out and opens sign-in with Google's account chooser (`/sign-in?account=choose` adds `prompt=select_account`).
 - **2026-12-11:** Added `supabase/seed_demo.sql` (demo data only, run after `seed.sql`): Michalis Sandwich Shop owned by mosesavila9@gmail.com, an expired "$1 off Lunch Combo", a claimed NSU club night and 50 visits from 25 fake students; plus a "Text us" link for restaurant owners on the sign-in screen (555-0142 is a fictional number to replace before launch).
 - **2026-11-30:** **Decision** (affects Celso, Adolfo): unknown paths show the Grove 404 page to guests too; the proxy now redirects only an explicit private list (`/profile`, `/club-nights`, `/scan`, `/pin`, `/dashboard/*`) to sign-in, in `lib/auth/private-paths.ts`, which replaces the public allowlist.
