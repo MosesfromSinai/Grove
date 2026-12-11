@@ -33,3 +33,43 @@ select 'a1000000-0000-4000-8000-000000000000', '00000000-0000-0000-0000-00000000
   '{"full_name": "Michalis placeholder owner"}', '', '', '', '', now(), now()
 where not exists (select 1 from public.profiles where email = 'mosesavila9@gmail.com');
 update public.profiles set role = 'business' where id = 'a1000000-0000-4000-8000-000000000000';
+
+create temporary table demo_owner on commit drop as
+select coalesce((select id from public.profiles where email = 'mosesavila9@gmail.com'),
+  'a1000000-0000-4000-8000-000000000000'::uuid) as id,
+  exists (select 1 from public.profiles where email = 'mosesavila9@gmail.com') as signed_in;
+
+-- An existing Gmail profile becomes a business account (the trigger only sets role on first sign-in).
+update public.profiles set role = 'business' where email = 'mosesavila9@gmail.com';
+
+-- About 0.5 mi west of the campus center; open 9 AM to 9 PM every day; sticker mode.
+insert into public.businesses (id, owner_id, name, campus_id, location, address, hours, qr_slug, redemption_mode, is_truck)
+select 'b1000000-0000-4000-8000-000000000001', o.id, 'Michalis Sandwich Shop', k.id,
+  extensions.st_setsrid(extensions.st_makepoint(-117.3365, 33.9755), 4326)::extensions.geography,
+  '1250 University Ave, Riverside, CA 92507',
+  (select jsonb_object_agg(day, '[["09:00", "21:00"]]'::jsonb)
+   from unnest(array['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']) day),
+  'michalis-sandwich-shop', 'sticker', false
+from demo_owner o, public.campuses k where k.email_domain = 'ucr.edu';
+
+-- The only member. user_id stays null until that Gmail account signs in for the first time.
+insert into public.business_members (business_id, user_id, email, role)
+select 'b1000000-0000-4000-8000-000000000001', case when signed_in then id end, 'mosesavila9@gmail.com', 'owner'
+from demo_owner;
+
+-- 25 fake verified students (no passwords; they can't sign in).
+insert into auth.users (id, instance_id, aud, role, email, raw_app_meta_data, raw_user_meta_data,
+  confirmation_token, recovery_token, email_change_token_new, email_change, created_at, updated_at)
+select ('a1000000-0000-4000-8000-0000000000' || lpad(n::text, 2, '0'))::uuid,
+  '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+  'demo.student' || lpad(n::text, 2, '0') || '@example.com', '{"provider": "email", "providers": ["email"]}',
+  jsonb_build_object('full_name', 'Demo Student ' || lpad(n::text, 2, '0')), '', '', '', '',
+  now() - interval '30 days', now() - interval '30 days'
+from generate_series(1, 25) n;
+
+-- The sign-in trigger made student profiles; mark them verified at UC Riverside.
+update public.profiles p
+set verified_student = true, campus_id = k.id
+from public.campuses k
+where k.email_domain = 'ucr.edu' and p.id::text like 'a1000000-0000-4000-8000-0000000000%'
+  and p.id <> 'a1000000-0000-4000-8000-000000000000';
