@@ -99,3 +99,39 @@ select 'e1000000-0000-4000-8000-000000000001', 'b1000000-0000-4000-8000-00000000
   (night_date - 3 + time '15:20') at time zone 'America/Los_Angeles', 'd1000000-0000-4000-8000-000000000002',
   (night_date - 5 + time '10:00') at time zone 'America/Los_Angeles'
 from demo_night;
+
+-- 36 lunch combo visits over the last 13 days: mostly 11 AM-1 PM campus time, a few evenings.
+-- Students rotate so no one redeems the same deal twice on one campus date.
+insert into public.redemptions (deal_id, business_id, student_id, redeemed_at, redeemed_on, method, student_location)
+select 'd1000000-0000-4000-8000-000000000001', 'b1000000-0000-4000-8000-000000000001',
+  ('a1000000-0000-4000-8000-0000000000' || lpad((1 + (d * 7 + k) % 25)::text, 2, '0'))::uuid,
+  at_time, (at_time at time zone 'America/Los_Angeles')::date,
+  case when k = 4 then 'pin' else 'sticker' end,
+  case when k = 4 then null else extensions.st_setsrid(extensions.st_makepoint(-117.3365 + k * 0.0001, 33.9756), 4326)::extensions.geography end
+from generate_series(1, 13) d
+cross join lateral generate_series(1, (array[3, 2, 4, 3, 2, 3, 2, 3, 4, 2, 3, 2, 3])[d]) k
+cross join lateral (select (((now() at time zone 'America/Los_Angeles')::date - d)
+  + (array['11:10', '12:05', '12:40', '11:35', '12:20', '18:45', '11:50', '12:55', '10:40', '12:15',
+           '11:25', '14:30', '12:35', '19:20'])[1 + (d * 3 + k) % 14]::time) at time zone 'America/Los_Angeles' as at_time) t;
+
+-- 6 visits today (campus date), the latest few just before the deal ended 15 minutes ago.
+-- If the seed runs just after midnight they bunch up right after midnight instead.
+insert into public.redemptions (deal_id, business_id, student_id, redeemed_at, redeemed_on, method, student_location)
+select 'd1000000-0000-4000-8000-000000000001', 'b1000000-0000-4000-8000-000000000001',
+  ('a1000000-0000-4000-8000-0000000000' || lpad((1 + k * 4 % 25)::text, 2, '0'))::uuid,
+  at_time, (at_time at time zone 'America/Los_Angeles')::date, 'sticker',
+  extensions.st_setsrid(extensions.st_makepoint(-117.3364, 33.9755 + k * 0.0001), 4326)::extensions.geography
+from generate_series(1, 6) k
+cross join lateral (select greatest(now() - interval '16 minutes' - (array[1, 4, 9, 40, 85, 130])[k] * interval '1 minute',
+  ((now() at time zone 'America/Los_Angeles')::date + time '00:00') at time zone 'America/Los_Angeles' + k * interval '1 minute') as at_time) t;
+
+-- 8 NSU members during the club night window (6-9 PM campus time).
+insert into public.redemptions (deal_id, business_id, student_id, redeemed_at, redeemed_on, method, student_location)
+select 'd1000000-0000-4000-8000-000000000002', 'b1000000-0000-4000-8000-000000000001',
+  ('a1000000-0000-4000-8000-0000000000' || lpad((9 + k)::text, 2, '0'))::uuid,
+  at_time, night_date, 'sticker',
+  extensions.st_setsrid(extensions.st_makepoint(-117.3366, 33.9754 + k * 0.0001), 4326)::extensions.geography
+from demo_night, generate_series(1, 8) k
+cross join lateral (select (night_date + time '18:05' + k * interval '19 minutes') at time zone 'America/Los_Angeles' as at_time) t;
+
+commit;
