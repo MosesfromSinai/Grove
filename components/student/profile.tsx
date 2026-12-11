@@ -22,14 +22,14 @@ export function Profile() {
   const [signingOut, setSigningOut] = useState(false);
   const [signOutFailed, setSignOutFailed] = useState(false);
 
-  // to: where the full reload lands. Business owners go to sign-in with Google's account chooser.
-  async function leave(to = "/sign-in") {
+  async function leave() {
     setSigningOut(true);
     setSignOutFailed(false);
     try {
       await signOut();
       // A full reload on purpose: no cached screen state survives, and the proxy sees no session.
-      window.location.assign(to);
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign("/sign-in");
     } catch {
       setSignOutFailed(true);
       setSigningOut(false);
@@ -108,18 +108,7 @@ export function Profile() {
 
       <InstallGuide />
 
-      <section aria-labelledby="owner-h" className="flex flex-col gap-3 rounded-card bg-surface p-4">
-        <div className="flex flex-col gap-1">
-          <h2 id="owner-h" className="text-base">Already a business owner with a login?</h2>
-          <p className="text-sm text-ink-muted">Sign out here, then sign in with the Google account Grove invited for your restaurant.</p>
-        </div>
-        <button onClick={() => leave("/sign-in?account=choose")} disabled={signingOut}
-          className="flex min-h-11 items-center justify-center rounded-button border-2 border-border-strong bg-surface font-extrabold text-green-dark disabled:opacity-50">
-          Business sign in
-        </button>
-      </section>
-
-      <button onClick={() => leave()} disabled={signingOut}
+      <button onClick={leave} disabled={signingOut}
         className="flex h-13 items-center justify-center gap-2 rounded-button border-2 border-border-strong bg-surface font-extrabold text-destructive disabled:opacity-50">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" />

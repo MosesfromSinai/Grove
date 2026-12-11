@@ -18,20 +18,17 @@ export default function SignInForm() {
     ? (ERROR_MESSAGES[errorKey] ?? "Something went wrong.")
     : null;
 
-  async function handleSignIn() {
+  // Students: hd "*" makes Google list only school and work accounts. Business owners: no
+  // domain hint, and the account chooser is forced so a personal account (e.g. gmail.com) can
+  // be picked. Either way the callback sends invited business accounts to /dashboard.
+  async function handleSignIn(business = false) {
     const supabase = createClient();
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
     await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
         redirectTo: `${siteUrl}/auth/callback`,
-        queryParams: {
-          // Show school accounts first; doesn't hard-restrict to .edu
-          // (business owners may sign in with non-.edu accounts).
-          hd: "*",
-          // From Profile's "Business sign in": let them pick another Google account.
-          ...(searchParams.get("account") === "choose" ? { prompt: "select_account" } : {}),
-        },
+        queryParams: business ? { prompt: "select_account" } : { hd: "*" },
       },
     });
   }
@@ -70,7 +67,7 @@ export default function SignInForm() {
         <h1 className="text-[26px] leading-[1.15] tracking-[-0.5px] lg:text-[34px]">Deals from the spots around campus, made for students.</h1>
         {errorMessage && <p role="alert" className="text-sm text-destructive">{errorMessage}</p>}
         <button
-          onClick={handleSignIn}
+          onClick={() => handleSignIn()}
           className="mt-2 flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-[18px] bg-ink px-3 text-[clamp(13px,3.9vw,15px)] leading-tight font-extrabold text-white hover:bg-ink/90"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 9 12 4l10 5-10 5z" /><path d="M6 11v5c3 2.5 9 2.5 12 0v-5" /><path d="M22 9v6" /></svg>
@@ -80,7 +77,10 @@ export default function SignInForm() {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="text-green" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m3 7 9 6 9-6" /></svg>
           Use your @ucr.edu email.
         </p>
-        <p className="mt-2 text-center text-xs leading-normal text-ink-fine">Restaurant owners: sign in with the Google account Grove invited.</p>
+        <button type="button" onClick={() => handleSignIn(true)}
+          className="flex min-h-12 w-full items-center justify-center rounded-[18px] border-2 border-border-strong bg-surface px-2 text-[clamp(12.5px,3.6vw,15px)] leading-tight font-extrabold text-green-dark hover:bg-green-tint/60 focus-visible:outline-2 focus-visible:outline-green">
+          Already have a business account? Log in here
+        </button>
         <OwnerTextLink className="-mt-2" />
         </div>
       </section>

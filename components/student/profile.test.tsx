@@ -77,15 +77,6 @@ test("sign out ends the session and reloads to sign-in", async () => {
   expect(assign).toHaveBeenCalledWith("/sign-in");
 });
 
-test("business sign in signs out and opens sign-in with the account chooser", async () => {
-  await render();
-  const button = [...container.querySelectorAll("button")].find((b) => b.textContent === "Business sign in")!;
-  expect(text()).toContain("Already a business owner with a login?");
-  await act(async () => button.click());
-  expect(mock.signOut).toHaveBeenCalledOnce();
-  expect(assign).toHaveBeenCalledWith("/sign-in?account=choose");
-});
-
 test("a failed sign out says so and stays", async () => {
   mock.signOut.mockRejectedValue(new Error("offline"));
   await render();
